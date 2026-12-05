@@ -20,7 +20,22 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [clock, setClock] = useState("SAST · --:--:--");
   const logoSrc = `${import.meta.env.BASE_URL}logo-light.png`;
+
+  useEffect(() => {
+    const tick = () => {
+      const now = new Date();
+      const sast = new Date(now.getTime() + 2 * 60 * 60 * 1000);
+      const hh = String(sast.getUTCHours()).padStart(2, "0");
+      const mm = String(sast.getUTCMinutes()).padStart(2, "0");
+      const ss = String(sast.getUTCSeconds()).padStart(2, "0");
+      setClock(`${hh}:${mm}:${ss}`);
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -78,6 +93,10 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
+            <span className="mr-1 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
+              24/7 DISPATCH ACTIVE · SAST {clock}
+            </span>
             <a
               href="tel:+27697823969"
               className="inline-flex items-center gap-2 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"

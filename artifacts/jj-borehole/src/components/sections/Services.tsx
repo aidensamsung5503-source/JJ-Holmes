@@ -80,6 +80,18 @@ export function Services() {
           </button>
         </div>
 
+        <div className="mt-8 flex flex-wrap gap-2">
+          <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+            Primary · Gauteng — 2-Hour Emergency
+          </span>
+          <span className="badge badge-secondary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+            Primary · North West — Full Drilling &amp; Solar
+          </span>
+          <span className="badge font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+            National — Emergency Callouts
+          </span>
+        </div>
+
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <article

@@ -916,7 +916,7 @@ export function SystemDesign() {
   return (
     <section
       id="system"
-      className="relative overflow-hidden bg-card py-20 lg:py-28"
+      className="relative overflow-hidden bg-card tech-grid py-20 lg:py-28"
       aria-labelledby="system-heading"
     >
       <div
@@ -940,6 +940,15 @@ export function SystemDesign() {
               }
               description="No shelf packages and no guessed numbers. We test the yield, log the strata and size every component to your water — then put the scope in writing."
             />
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+                SITE: JHB-001
+              </span>
+              <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+                CASING: 165mm PVC
+              </span>
+            </div>
 
             <div className="mt-8 border-t border-border pt-6">
               <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground">
