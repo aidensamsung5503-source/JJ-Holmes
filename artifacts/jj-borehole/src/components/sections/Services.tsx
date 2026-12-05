@@ -85,7 +85,7 @@ export function Services() {
             Primary · Gauteng — 2-Hour Emergency
           </span>
           <span className="badge badge-secondary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
-            Primary · North West — Full Drilling &amp; Solar
+            Primary · Surrounding Areas — Full Drilling &amp; Solar
           </span>
           <span className="badge font-mono text-[0.6rem] uppercase tracking-[0.14em]">
             National — Emergency Callouts

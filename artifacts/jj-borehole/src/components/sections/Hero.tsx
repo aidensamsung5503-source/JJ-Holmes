@@ -157,7 +157,7 @@ export function Hero() {
               className="inline-flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted-foreground"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true" />
-              Est. 1984 · Gauteng, South Africa
+              Est. 1984 · Gauteng & surrounds
             </motion.p>
 
             <motion.h1
@@ -178,7 +178,8 @@ export function Hero() {
             >
               Borehole drilling, premium pump installations and solar water systems for homes,
               farms and businesses. One specialist team, from the first survey to lifelong
-              maintenance.
+              maintenance. Based in Gauteng, we keep the whole water system — survey, drill, pump
+              and solar — under one roof across Gauteng and surrounding areas.
             </motion.p>
 
             <motion.div
