@@ -118,7 +118,7 @@ function SiteDiorama() {
       onPointerCancel={resetTilt}
     >
       <div
-        className="pointer-events-none absolute inset-[8%] rounded-full bg-primary/[0.14] blur-3xl"
+        className="pointer-events-none absolute inset-[8%] rounded-full bg-primary/[0.14] blur-3xl diorama-glow"
         aria-hidden="true"
       />
 
@@ -584,6 +584,13 @@ function SiteDiorama() {
               className="diorama-layer"
               style={{ "--sd-depth": "0.85" } as React.CSSProperties}
             >
+              {/* rising water bubbles */}
+              <g className="diorama-bubble" fill="hsl(190 70% 78% / 0.35)">
+                <circle cx="300" cy="540" r="3" />
+                <circle cx="430" cy="600" r="2.2" />
+                <circle cx="355" cy="500" r="2.6" />
+              </g>
+
               <polygon
                 points="170,580 360,675 360,693 170,598"
                 fill="url(#sd-left-rock)"

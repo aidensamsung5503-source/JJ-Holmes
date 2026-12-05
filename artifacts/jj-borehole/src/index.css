@@ -1768,6 +1768,17 @@ footer[id] {
   .diorama-scene { transform: none; }
 }
 
+.diorama-glow {
+  animation: diorama-glow 7s ease-in-out infinite;
+}
+@keyframes diorama-glow {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diorama-glow { animation: none; }
+}
+
 /* Interactive callout markers */
 .diorama-marker {
   transition: transform 180ms ease-out;
@@ -1807,4 +1818,18 @@ footer[id] {
 }
 @media (prefers-reduced-motion: reduce) {
   .diorama-layer { transform: none; }
+}
+
+/* Rising water bubbles in the aquifer */
+.diorama-bubble {
+  animation: diorama-bubble 6s ease-in infinite;
+}
+@keyframes diorama-bubble {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.55; }
+  85% { opacity: 0.35; }
+  100% { transform: translateY(-46px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diorama-bubble { animation: none; opacity: 0.35; }
 }
