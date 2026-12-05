@@ -118,7 +118,7 @@ function SiteDiorama() {
       onPointerCancel={resetTilt}
     >
       <div
-        className="pointer-events-none absolute inset-[8%] rounded-full bg-primary/[0.1] blur-3xl"
+        className="pointer-events-none absolute inset-[8%] rounded-full bg-primary/[0.14] blur-3xl"
         aria-hidden="true"
       />
 

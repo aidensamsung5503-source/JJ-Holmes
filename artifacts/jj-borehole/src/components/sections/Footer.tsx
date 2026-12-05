@@ -27,7 +27,7 @@ export function Footer() {
   const logoSrc = `${import.meta.env.BASE_URL}logo-light.png`;
 
   return (
-    <footer id="contact" className="bg-primary text-primary-foreground" role="contentinfo">
+    <footer id="contact" className="bg-primary/80 text-primary-foreground" role="contentinfo">
       <div className="section-container py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_0.8fr_1.2fr] lg:gap-10">
           <div>

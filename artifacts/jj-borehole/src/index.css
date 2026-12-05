@@ -1753,7 +1753,7 @@ footer[id] {
 }
 @keyframes diorama-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-11px); }
+  50% { transform: translateY(-13px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .diorama-float { animation: none; }
