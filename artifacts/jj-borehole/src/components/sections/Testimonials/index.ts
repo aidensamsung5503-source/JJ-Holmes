@@ -1,1 +1,0 @@
-export { FieldReportCard } from "./FieldReportCard";

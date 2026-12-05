@@ -1,0 +1,111 @@
+"use client";
+
+import {
+  ArrowRight,
+  Droplets,
+  Gauge,
+  Layers,
+  Sun,
+  Waves,
+  Wrench,
+} from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
+
+const services = [
+  {
+    title: "Borehole Drilling",
+    description:
+      "Geophysical siting, rotary and DTH drilling to 300 m, SABS casing and certified yield testing.",
+    icon: Droplets,
+    tags: ["60–300 m", "SABS casing", "Yield certified"],
+  },
+  {
+    title: "Pump Installation",
+    description:
+      "Grundfos, Lorentz and DAB systems sized to your duty point, with VSD control and a clean install.",
+    icon: Wrench,
+    tags: ["Submersible & surface", "Constant pressure", "5-year warranty"],
+  },
+  {
+    title: "Solar Pump Systems",
+    description:
+      "Off-grid water security with MPPT controllers and battery or tank storage sized to your demand.",
+    icon: Sun,
+    tags: ["Zero grid cost", "MPPT 98%+", "Hybrid ready"],
+  },
+  {
+    title: "Borehole Testing",
+    description:
+      "Step-drawdown, constant-rate and recovery testing with certificates accepted by banks and insurers.",
+    icon: Gauge,
+    tags: ["SANS 10299", "48-hour report", "5-year validity"],
+  },
+  {
+    title: "Repairs & Maintenance",
+    description:
+      "24/7 emergency response, motor rewinds, filtration upgrades and annual service contracts.",
+    icon: Waves,
+    tags: ["2-hour Gauteng", "All brands", "Priority SLA"],
+  },
+  {
+    title: "Water Tank Supply",
+    description:
+      "JoJo, SBS and custom steel tanks with booster pumps, filtration and level monitoring.",
+    icon: Layers,
+    tags: ["5,000–500,000 L", "Booster sets", "Level monitoring"],
+  },
+];
+
+export function Services() {
+  return (
+    <section id="services" className="bg-background py-20 lg:py-28" aria-labelledby="services-heading">
+      <div className="section-container">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            eyebrow="Core disciplines"
+            title={
+              <span id="services-heading">
+                One team for the whole water system.
+              </span>
+            }
+            description="Six specialised disciplines, delivered end to end. No subcontractors, no handovers — just one accountable team from survey to service."
+          />
+          <button
+            type="button"
+            onClick={() => document.getElementById("quote")?.scrollIntoView({ behavior: "smooth" })}
+            className="btn-outline h-11 shrink-0 gap-2 px-5 text-sm"
+          >
+            Request an assessment
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service) => (
+            <article
+              key={service.title}
+              className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)]"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/[0.07] text-primary">
+                <service.icon className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-foreground">
+                {service.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+
+              <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4">
+                {service.tags.map((tag) => (
+                  <li key={tag} className="flex items-center gap-1.5 font-mono text-[0.64rem] uppercase tracking-[0.1em] text-muted-foreground">
+                    <span className="h-1 w-1 rounded-full bg-secondary/70" aria-hidden="true" />
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

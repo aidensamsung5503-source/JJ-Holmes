@@ -1,148 +1,155 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Menu, X, Droplets, Phone } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
 
 const navLinks = [
   { name: "Services", id: "services" },
-  { name: "Why Us", id: "about" },
+  { name: "Approach", id: "about" },
   { name: "Projects", id: "projects" },
-  { name: "Telemetry", id: "telemetry" },
-  { name: "Pricing", id: "pricing" },
+  { name: "System", id: "system" },
   { name: "FAQ", id: "faq" },
-  { name: "Contact", id: "quote" },
+  { name: "Journal", id: "blog" },
 ];
 
+function scrollTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const logoSrc = `${import.meta.env.BASE_URL}logo.png`;
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      setIsScrolled(scrollY > 50);
-
-      // Calculate scroll progress
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
-      setScrollProgress(Math.min(100, Math.max(0, progress)));
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, y / max) : 0);
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // Initial calculation
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTo = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-    setMobileMenuOpen(false);
+  const go = (id: string) => {
+    setOpen(false);
+    scrollTo(id);
   };
 
   return (
-    <>
-      {/* Scroll Progress Bar */}
-      <motion.div
-        className="scroll-progress fixed top-0 left-0 right-0 h-1 z-[60] pointer-events-none"
-        style={{
-          transform: `scaleX(${scrollProgress / 100})`,
-          transformOrigin: "left",
-        }}
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: scrollProgress / 100 }}
-        transition={{ duration: 0.1, ease: "linear" }}
-        aria-hidden="true"
-      >
-        <div
-          className="h-full"
-          style={{
-            background: "linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)))",
-          }}
-        />
-      </motion.div>
-
-      <motion.nav
-        initial={{ y: -120 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-background/95 backdrop-blur-xl shadow-lg border-b border-border/40 py-2.5"
-            : "bg-transparent py-4"
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div
+        className={`transition-colors duration-300 ${
+          scrolled
+            ? "border-b border-border/70 bg-background/90 backdrop-blur-xl"
+            : "border-b border-transparent bg-background/60 backdrop-blur-sm"
         }`}
       >
-        <div className="container mx-auto px-4 md:px-6 flex items-center justify-between gap-6">
+        <div className="section-container flex h-16 items-center justify-between gap-6">
           <button
-            onClick={() => scrollTo("home")}
-            className="flex items-center gap-3 focus:outline-none"
-            aria-label="Scroll to top"
+            type="button"
+            onClick={() => go("home")}
+            className="flex items-center gap-3 text-left"
+            aria-label="JJ Holmes Borehole Pumps — back to top"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-secondary to-primary text-white shadow-lg shadow-secondary/20">
-              <Droplets className="h-6 w-6" />
-            </div>
-            <div className="text-left">
-              <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">JJ Holmes</p>
-              <p className={`text-base font-semibold tracking-tight ${isScrolled ? "text-foreground" : "text-white"}`}>
-                Borehole Pumps
-              </p>
-            </div>
+            <img
+              src={logoSrc}
+              alt=""
+              width={710}
+              height={314}
+              className="h-12 w-auto sm:h-14"
+            />
           </button>
 
-          <div className="hidden lg:flex items-center gap-10">
-            <div className="flex gap-6 lg:gap-7">
-              {navLinks.map((link) => (
-                <button
-                  key={link.name}
-                  onClick={() => scrollTo(link.id)}
-                  className={`text-sm font-medium transition-colors hover:text-secondary ${
-                    isScrolled ? "text-foreground/80" : "text-white/90"
-                  }`}
-                >
-                  {link.name}
-                </button>
-              ))}
-            </div>
-            <Button onClick={() => scrollTo("quote")} className="rounded-full bg-secondary text-secondary-foreground shadow-xl shadow-secondary/20 hover:bg-secondary/90">
-              Request Priority Call
-            </Button>
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+            {navLinks.map((link) => (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => go(link.id)}
+                className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
+              >
+                {link.name}
+              </button>
+            ))}
+          </nav>
+
+          <div className="hidden items-center gap-3 lg:flex">
+            <a
+              href="tel:+27697823969"
+              className="inline-flex items-center gap-2 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
+            >
+              <Phone className="h-4 w-4" />
+              069 782 3969
+            </a>
+            <button
+              type="button"
+              onClick={() => go("quote")}
+              className="btn-primary h-10 px-5 text-sm"
+            >
+              Get a quote
+            </button>
           </div>
 
-          <button className="lg:hidden p-2 text-foreground" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground lg:hidden"
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden bg-background border-t border-border"
-            >
-              <div className="px-4 py-6 flex flex-col gap-3">
+        {open && (
+          <>
+            <div
+              className="fixed inset-x-0 bottom-0 top-16 z-40 bg-foreground/25 backdrop-blur-[1px] lg:hidden"
+              onClick={() => setOpen(false)}
+              aria-hidden="true"
+            />
+            <div className="relative z-50 border-t border-border bg-background shadow-xl lg:hidden">
+              <div className="section-container flex flex-col py-4">
                 {navLinks.map((link) => (
                   <button
-                    key={link.name}
-                    onClick={() => scrollTo(link.id)}
-                    className="text-left text-lg font-semibold text-foreground py-3 border-b border-border/30"
+                    key={link.id}
+                    type="button"
+                    onClick={() => go(link.id)}
+                    className="border-b border-border/60 py-3 text-left text-base font-medium text-foreground"
                   >
                     {link.name}
                   </button>
                 ))}
-                <Button onClick={() => scrollTo("quote")} className="mt-4 w-full rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/90">
-                  Request Priority Call
-                </Button>
+                <a
+                  href="tel:+27697823969"
+                  className="flex items-center gap-2 py-4 text-base font-medium text-foreground"
+                >
+                  <Phone className="h-4 w-4" />
+                  069 782 3969
+                </a>
+                <button
+                  type="button"
+                  onClick={() => go("quote")}
+                  className="btn-primary w-full justify-center"
+                >
+                  Get a quote
+                </button>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.nav>
-    </>
+            </div>
+          </>
+        )}
+      </div>
+
+      <div className="h-px w-full bg-transparent" aria-hidden="true">
+        <div
+          className="h-px bg-secondary transition-[width] duration-150"
+          style={{ width: `${progress * 100}%` }}
+        />
+      </div>
+    </header>
   );
 }

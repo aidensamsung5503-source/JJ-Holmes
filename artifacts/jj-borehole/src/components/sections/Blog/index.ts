@@ -1,1 +1,0 @@
-export { TechnicalArticles } from "./TechnicalArticles";

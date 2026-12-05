@@ -1,1 +1,0 @@
-export { BoreholeCrossSection } from "./BoreholeCrossSection";

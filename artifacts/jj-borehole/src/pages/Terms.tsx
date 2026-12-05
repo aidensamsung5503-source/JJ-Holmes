@@ -29,7 +29,7 @@ export default function Terms() {
 
           <h2 className="font-display text-step-2 font-bold text-foreground">Quotes &amp; proposals</h2>
           <p>
-            Information on this site — including pricing tiers, response times and technical specifications —
+            Information on this site — including system descriptions, response times and technical specifications —
             is indicative. A binding quotation is only issued in writing after a site assessment or review of
             your commissioning form, and is valid for 30 days unless stated otherwise.
           </p>
