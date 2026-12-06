@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 const articles = [
@@ -70,6 +70,14 @@ export function Blog() {
                 <span>J. Holmes, Pr.Eng</span>
                 <span>{article.date}</span>
               </div>
+
+              <button
+                type="button"
+                className="mt-4 inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-primary transition-colors hover:text-primary/70"
+              >
+                Read full article
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
             </article>
           ))}
         </div>
