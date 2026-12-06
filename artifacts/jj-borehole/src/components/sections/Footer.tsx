@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "wouter";
-import { Clock, Mail, MapPin } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle } from "lucide-react";
 
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
@@ -29,6 +29,38 @@ export function Footer() {
   return (
     <footer id="contact" className="bg-primary/80 text-primary-foreground" role="contentinfo">
       <div className="section-container py-16 lg:py-20">
+        <div className="mb-14 flex flex-col gap-6 border-b border-white/12 pb-10 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-primary-foreground/45">
+              Direct contact
+            </p>
+            <p className="mt-2 max-w-md font-display text-2xl font-bold tracking-tight sm:text-3xl">
+              Talk to a specialist, not a call centre.
+            </p>
+            <p className="mt-2 text-sm text-primary-foreground/60">
+              WhatsApp or email reaches the team directly. Emergencies are answered 24/7.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="https://wa.me/27697823969"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary-foreground px-5 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              WhatsApp us
+            </a>
+            <a
+              href="mailto:jjholmesboreholepumps@co.za"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-primary-foreground/25 px-5 text-sm font-semibold text-primary-foreground transition-colors hover:border-primary-foreground/50"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Email the team
+            </a>
+          </div>
+        </div>
+
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_0.8fr_1.2fr] lg:gap-10">
           <div>
             <img
@@ -90,6 +122,17 @@ export function Footer() {
               Contact
             </h3>
             <ul className="mt-4 space-y-3.5 text-sm">
+              <li>
+                <a
+                  href="https://wa.me/27697823969"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-start gap-2.5 text-primary-foreground/75 transition-colors hover:text-primary-foreground"
+                >
+                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary-foreground/45" aria-hidden="true" />
+                  WhatsApp the team
+                </a>
+              </li>
               <li>
                 <a
                   href="mailto:jjholmesboreholepumps@co.za"

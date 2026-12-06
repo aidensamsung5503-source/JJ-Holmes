@@ -82,13 +82,13 @@ export function Services() {
 
         <div className="mt-8 flex flex-wrap gap-2">
           <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
-            Primary · Gauteng — 2-Hour Emergency
+            Core · Gauteng — 2-Hour Emergency
           </span>
           <span className="badge badge-secondary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
-            Primary · Surrounding Areas — Full Drilling &amp; Solar
+            Extended · Surrounding Provinces
           </span>
           <span className="badge font-mono text-[0.6rem] uppercase tracking-[0.14em]">
-            National — Emergency Callouts
+            National · Emergency Callouts
           </span>
         </div>
 
@@ -116,6 +116,69 @@ export function Services() {
               </ul>
             </article>
           ))}
+        </div>
+
+        {/* Where we work: core area vs. emergency coverage */}
+        <div id="coverage" className="mt-14">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <h3 className="font-mono text-[0.66rem] uppercase tracking-[0.2em] text-secondary">
+              Service coverage
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              Response times outside Gauteng are confirmed per site before dispatch.
+            </p>
+          </div>
+          <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+            {[
+              {
+                tier: "01 · Core area",
+                area: "Gauteng",
+                title: "2-hour emergency response",
+                detail: "Full drilling, pumps, solar and maintenance, with priority dispatch.",
+                places: "Johannesburg · Sandton · Pretoria · Midrand · Ekurhuleni · Edenvale",
+                solid: true,
+                accent: "bg-primary",
+              },
+              {
+                tier: "02 · Extended",
+                area: "Surrounding provinces",
+                title: "Full project delivery",
+                detail: "Drilling, installations and testing, scheduled with travel included in the quote.",
+                places: "North West · Mpumalanga · Limpopo · Free State",
+                solid: true,
+                accent: "bg-secondary",
+              },
+              {
+                tier: "03 · National",
+                area: "South Africa",
+                title: "Emergency callouts only",
+                detail: "Breakdowns and critical water loss. Scope and arrival time agreed on the call.",
+                places: "All provinces · on-call 24/7",
+                solid: false,
+                accent: "bg-muted-foreground",
+              },
+            ].map((tier) => (
+              <div key={tier.tier} className="bg-card p-5 sm:p-6">
+                <div className="flex items-center justify-between gap-3 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground">
+                  <span>{tier.tier}</span>
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      tier.solid ? tier.accent : "border border-muted-foreground/60"
+                    }`}
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-3 font-display text-lg font-bold leading-tight text-foreground">
+                  {tier.area}
+                </div>
+                <div className="mt-1 text-sm font-medium text-primary">{tier.title}</div>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{tier.detail}</p>
+                <p className="mt-4 border-t border-border pt-3 font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.08em] text-muted-foreground/70">
+                  {tier.places}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

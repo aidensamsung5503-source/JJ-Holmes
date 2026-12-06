@@ -62,20 +62,20 @@ export function FeaturedProjects() {
         </div>
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <article
               key={project.title}
               className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card"
               style={{ borderTopColor: project.accent, borderTopWidth: 3 }}
             >
               <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-secondary">
                     {project.type}
                   </span>
-                  <span className="flex items-center gap-1 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted-foreground">
-                    <MapPin className="h-3 w-3" aria-hidden="true" />
-                    {project.location}
+                  <span className="flex min-w-0 items-center gap-1 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted-foreground">
+                    <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span className="break-words">{project.location}</span>
                   </span>
                 </div>
 
@@ -103,12 +103,16 @@ export function FeaturedProjects() {
 
                 <div className="mt-5 flex gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
-                  <p className="text-sm font-medium leading-relaxed text-foreground/80">{project.outcome}</p>
+                  <p className="break-words text-sm font-medium leading-relaxed text-foreground/80">
+                    {project.outcome}
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-center justify-between border-t border-border px-6 py-3.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
-                <span>{project.date}</span>
+                <span>
+                  Report {String(index + 1).padStart(2, "0")} · {project.date}
+                </span>
                 <span>{project.duration} on site</span>
               </div>
             </article>

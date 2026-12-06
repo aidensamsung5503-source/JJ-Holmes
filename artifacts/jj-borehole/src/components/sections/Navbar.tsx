@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
 
 const navLinks = [
   { name: "Services", id: "services" },
@@ -93,10 +93,17 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <span className="mr-1 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
+            <a
+              href="https://wa.me/27697823969"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="24/7 dispatch on WhatsApp"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+            >
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" aria-hidden="true" />
-              24/7 DISPATCH ACTIVE · SAST {clock}
-            </span>
+              24/7 DISPATCH · SAST {clock}
+              <MessageCircle className="h-3 w-3 text-primary" aria-hidden="true" />
+            </a>
             <button
               type="button"
               onClick={() => go("quote")}
@@ -136,10 +143,34 @@ export function Navbar() {
                     {link.name}
                   </button>
                 ))}
+
+                <div className="mt-4 grid gap-2">
+                  <a
+                    href="https://wa.me/27697823969"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 py-3 text-sm font-medium text-foreground"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    WhatsApp the team
+                  </a>
+                  <a
+                    href="mailto:jjholmesboreholepumps@co.za"
+                    className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 py-3 text-sm font-medium text-foreground"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    <span className="break-all">jjholmesboreholepumps@co.za</span>
+                  </a>
+                  <div className="flex items-center gap-2.5 px-1 py-1 text-xs text-muted-foreground">
+                    <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    47 Van Riebeeck Ave, Edenvale, 1609
+                  </div>
+                </div>
+
                 <button
                   type="button"
                   onClick={() => go("quote")}
-                  className="btn-primary w-full justify-center"
+                  className="btn-primary mt-4 w-full justify-center"
                 >
                   Get a quote
                 </button>
