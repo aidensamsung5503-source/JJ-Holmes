@@ -1833,3 +1833,36 @@ footer[id] {
 @media (prefers-reduced-motion: reduce) {
   .diorama-bubble { animation: none; opacity: 0.35; }
 }
+
+/* ==========================================================================
+   PRELOADER — borehole boot sequence
+   ========================================================================== */
+@keyframes pl-scan {
+  0% { transform: translateY(-2vh); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateY(102vh); opacity: 0; }
+}
+@keyframes pl-drill {
+  to { stroke-dashoffset: -8; }
+}
+@keyframes pl-dust {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(-18px) scale(0.4); opacity: 0; }
+}
+@keyframes pl-flow {
+  to { stroke-dashoffset: -20; }
+}
+@keyframes pl-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes pl-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.55; }
+  94% { opacity: 1; }
+  97% { opacity: 0.7; }
+  98% { opacity: 1; }
+}
