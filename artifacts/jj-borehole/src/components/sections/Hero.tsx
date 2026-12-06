@@ -194,10 +194,9 @@ export function Hero() {
               <a href="tel:+27697823969" className="btn-outline h-12 gap-2 px-6 text-[0.95rem]">
                 <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300" />
                 </span>
                 <Phone className="h-4 w-4" />
-                069 782 3969
                 <span className="sr-only">Available Now</span>
               </a>
             </motion.div>

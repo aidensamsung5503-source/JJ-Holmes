@@ -50,6 +50,9 @@ export function About() {
               terrain taught us that reliable water is not about the biggest pump — it is about
               reading the ground, specifying honest materials and matching every component to the
               aquifer.
+
+              We also work alongside Stewards and Ljoyds and Alberton Pumps and Equipment — with
+              ACDC systems — for the jobs that need specialist kit.
             </p>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-3">

@@ -101,11 +101,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:technical@jjholmes.co.za"
+                  href="mailto:jjholmesboreholepumps@co.za"
                   className="flex items-start gap-2.5 break-all text-primary-foreground/75 transition-colors hover:text-primary-foreground"
                 >
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary-foreground/45" aria-hidden="true" />
-                  technical@jjholmes.co.za
+                  jjholmesboreholepumps@co.za
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-primary-foreground/75">

@@ -74,11 +74,11 @@ export function Faq() {
                 069 782 3969
               </a>
               <a
-                href="mailto:technical@jjholmes.co.za"
+                href="mailto:jjholmesboreholepumps@co.za"
                 className="mt-2 flex items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-primary"
               >
                 <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
-                technical@jjholmes.co.za
+                jjholmesboreholepumps@co.za
               </a>
               <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
                 Mon–Fri 07:00–17:00 · Sat 08:00–13:00 · 24/7 emergency line
