@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -21,12 +22,41 @@ function Router() {
 }
 
 function App() {
+  // Single-file export preview (opened directly from disk) has no server routes —
+  // render the home page directly instead of letting the router show 404.
+  // `__JJ_SINGLE_FILE__` is injected by scripts/build-singlefile.mjs.
+  const isFilePreview =
+    typeof window !== "undefined" &&
+    (window as unknown as { __JJ_SINGLE_FILE__?: boolean }).__JJ_SINGLE_FILE__ === true;
+
+  useEffect(() => {
+    if (!isFilePreview) return;
+    // Neutralise internal route links (privacy/terms) in the offline preview.
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement | null)?.closest?.("a");
+      const href = anchor?.getAttribute("href");
+      if (href && (href.startsWith("/") || href.startsWith("#"))) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (href.startsWith("#")) {
+          document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    };
+    window.addEventListener("click", onClick, true);
+    return () => window.removeEventListener("click", onClick, true);
+  }, [isFilePreview]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
+        {isFilePreview ? (
+          <Home />
+        ) : (
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+          </WouterRouter>
+        )}
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
