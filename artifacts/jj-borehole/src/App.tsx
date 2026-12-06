@@ -10,6 +10,21 @@ import Terms from "@/pages/Terms";
 
 const queryClient = new QueryClient();
 
+// GitHub Pages serves 404.html for client-side routes (/privacy, /terms);
+// public/404.html stashes the deep link here. Restore it before the router
+// reads the location so the right page renders instead of a 404.
+if (typeof window !== "undefined") {
+  try {
+    const pending = window.sessionStorage.getItem("spa-redirect");
+    if (pending) {
+      window.sessionStorage.removeItem("spa-redirect");
+      window.history.replaceState(null, "", pending);
+    }
+  } catch {
+    // sessionStorage unavailable — ignore.
+  }
+}
+
 function Router() {
   return (
     <Switch>
