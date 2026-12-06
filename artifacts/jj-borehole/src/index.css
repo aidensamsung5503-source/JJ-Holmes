@@ -1866,3 +1866,11 @@ footer[id] {
   97% { opacity: 0.7; }
   98% { opacity: 1; }
 }
+@keyframes pl-rotate {
+  to { transform: rotate(360deg); }
+}
+@keyframes pl-sweep {
+  0% { transform: translateX(-100%) skewX(-14deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateX(400%) skewX(-14deg); opacity: 0; }
+}
