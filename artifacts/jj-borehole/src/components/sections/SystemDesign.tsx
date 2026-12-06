@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowRight, Check, Phone } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 const surveyItems = [
@@ -973,13 +973,6 @@ export function SystemDesign() {
                 Request a site assessment
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <a
-                href="tel:+27697823969"
-                className="btn-outline h-12 gap-2 whitespace-nowrap px-6 text-[0.95rem]"
-              >
-                <Phone className="h-4 w-4" />
-                069 782 3969
-              </a>
             </div>
           </div>
 

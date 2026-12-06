@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "wouter";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin } from "lucide-react";
 
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
@@ -90,15 +90,6 @@ export function Footer() {
               Contact
             </h3>
             <ul className="mt-4 space-y-3.5 text-sm">
-              <li>
-                <a
-                  href="tel:+27697823969"
-                  className="flex items-start gap-2.5 text-primary-foreground/75 transition-colors hover:text-primary-foreground"
-                >
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary-foreground/45" aria-hidden="true" />
-                  069 782 3969
-                </a>
-              </li>
               <li>
                 <a
                   href="mailto:jjholmesboreholepumps@co.za"

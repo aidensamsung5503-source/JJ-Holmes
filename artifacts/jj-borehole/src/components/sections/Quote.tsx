@@ -9,7 +9,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Phone,
 } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
@@ -100,7 +99,7 @@ export function Quote() {
             <SectionHeading
               eyebrow="Start a project"
               title={<span id="quote-heading">Tell us about your site.</span>}
-              description="A few details are enough for us to come back with a realistic scope and an indicative price. If it is an emergency, call instead — we answer 24/7."
+              description="A few details are enough for us to come back with a realistic scope and an indicative price. If it is an emergency, message us and we will prioritise it — we answer 24/7."
             />
 
             <ul className="mt-8 space-y-3">
@@ -113,15 +112,6 @@ export function Quote() {
             </ul>
 
             <div className="mt-10 space-y-4 border-t border-border pt-8">
-              <a
-                href="tel:+27697823969"
-                className="flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-primary"
-              >
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/[0.07] text-primary">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                </span>
-                069 782 3969
-              </a>
               <a
                 href="https://wa.me/27697823969"
                 target="_blank"
@@ -161,8 +151,7 @@ export function Quote() {
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-bold text-foreground">Request received.</h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                  Thank you. A specialist will respond within one business day. For anything urgent,
-                  call 069 782 3969.
+                  Thank you. A specialist will respond within one business day. For anything urgent, message us on WhatsApp or email the team.
                 </p>
                 <button
                   type="button"
@@ -281,13 +270,9 @@ export function Quote() {
                         <p className="font-medium">We could not send that just now.</p>
                         <p className="mt-1 text-destructive/80">
                           Please try again, or{" "}
-                          {waUrl ? (
-                            <a href={waUrl} target="_blank" rel="noreferrer" className="font-semibold underline">
-                              send the same details on WhatsApp
-                            </a>
-                          ) : (
-                            "call 069 782 3969"
-                          )}
+                          <a href={waUrl ?? "https://wa.me/27697823969"} target="_blank" rel="noreferrer" className="font-semibold underline">
+                            send the same details on WhatsApp
+                          </a>
                           .
                         </p>
                       </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronDown, Mail, Phone } from "lucide-react";
+import { ChevronDown, Mail } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 const faqs = [
@@ -66,13 +66,6 @@ export function Faq() {
               <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted-foreground">
                 Speak to a specialist
               </p>
-              <a
-                href="tel:+27697823969"
-                className="mt-3 flex items-center gap-2.5 font-display text-lg font-bold text-foreground transition-colors hover:text-primary"
-              >
-                <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
-                069 782 3969
-              </a>
               <a
                 href="mailto:jjholmesboreholepumps@co.za"
                 className="mt-2 flex items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-primary"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { name: "Services", id: "services" },
@@ -94,16 +94,9 @@ export function Navbar() {
 
           <div className="hidden items-center gap-3 lg:flex">
             <span className="mr-1 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" aria-hidden="true" />
               24/7 DISPATCH ACTIVE · SAST {clock}
             </span>
-            <a
-              href="tel:+27697823969"
-              className="inline-flex items-center gap-2 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
-            >
-              <Phone className="h-4 w-4" />
-              069 782 3969
-            </a>
             <button
               type="button"
               onClick={() => go("quote")}
@@ -143,13 +136,6 @@ export function Navbar() {
                     {link.name}
                   </button>
                 ))}
-                <a
-                  href="tel:+27697823969"
-                  className="flex items-center gap-2 py-4 text-base font-medium text-foreground"
-                >
-                  <Phone className="h-4 w-4" />
-                  069 782 3969
-                </a>
                 <button
                   type="button"
                   onClick={() => go("quote")}

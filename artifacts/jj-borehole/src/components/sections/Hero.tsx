@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Phone } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 const credentials = ["SABS 10299", "SANS 241", "DWS registered", "CIDB Grade 4"];
 
@@ -191,14 +191,13 @@ export function Hero() {
                 Request a quote
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <a href="tel:+27697823969" className="btn-outline h-12 gap-2 px-6 text-[0.95rem]">
+              <div className="btn-outline inline-flex h-12 items-center gap-2 px-6 text-[0.95rem]">
                 <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-400" />
                 </span>
-                <Phone className="h-4 w-4" />
-                <span className="sr-only">Available Now</span>
-              </a>
+                Available Now
+              </div>
             </motion.div>
 
             <motion.ul
@@ -225,7 +224,7 @@ export function Hero() {
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-primary-foreground/50">
                 <span>System overview</span>
                 <span className="flex items-center gap-1.5 text-primary-foreground/70">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
                   Nominal
                 </span>
               </div>

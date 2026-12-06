@@ -1,14 +1,30 @@
 "use client";
 
-import { ArrowRight, Clock } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, Clock, X } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
-const articles = [
+type Article = {
+  category: string;
+  title: string;
+  excerpt: string;
+  body: string[];
+  date: string;
+  readTime: string;
+};
+
+const articles: Article[] = [
   {
     category: "Testing",
     title: "Step-drawdown vs constant rate: which yield test does your borehole need?",
     excerpt:
       "A practical comparison of SABS-compliant tests, when each is appropriate, and how to read the Jacob straight-line method for transmissivity.",
+    body: [
+      "A constant-rate test pumps at a steady rate until the water level stabilises, then reads the drawdown to calculate specific yield and transmissivity. It is the reference method in SABS 10299 reporting and the default for new boreholes.",
+      "Step-drawdown testing instead drops the pump rate in stages between observation points, which keeps pumping rates realistic during low-demand periods and gives a faster picture of aquifer response. The data still maps cleanly onto the Jacob straight-line method for transmissivity.",
+      "For most residential and small commercial boreholes the constant-rate test is sufficient. Step-drawdown earns its keep when recovery behaviour or screen type make steady-rate assumptions optimistic.",
+      "The practical rule we use on site: run the constant-rate test for the certified report, then add step-drawdown stages when the strata or screen type make steady rate unrealistic.",
+    ],
     date: "15 Jun 2024",
     readTime: "12 min",
   },
@@ -17,6 +33,12 @@ const articles = [
     title: "Sizing a solar pump array: MPPT voltage windows and the pump curve",
     excerpt:
       "Why a 5 kW array might deliver only 3 kW to the pump, and how to find the real intersection of the solar I-V curve with your pump power curve.",
+    body: [
+      "Solar pump sizing is an intersection problem, not a capacity problem. The array must deliver enough voltage and current to stay inside the pump controller's MPPT window while still satisfying the pump's power requirement.",
+      "A 5 kW array sounds straightforward until you check the Vmp. Arrays with a low maximum power point voltage can clip early, so the effective array output at the pump terminals can fall well short of nameplate — in practice 5 kW of panels sometimes yields only about 3 kW at the controller.",
+      "The fix is to size the array around the pump curve: find the operating point where the pump's power draw intersects the curve the array can sustain, then derate for real-world losses.",
+      "We log the measured I-V curve from each install and compare it against the pump's duty point before signing off on the array, so the system is engineered rather than hoped for.",
+    ],
     date: "28 May 2024",
     readTime: "15 min",
   },
@@ -25,12 +47,28 @@ const articles = [
     title: "Borehole rehabilitation ROI: when to clean, re-drill or walk away",
     excerpt:
       "A decision framework from 200+ rehabilitation jobs, including specific-capacity recovery thresholds and the 60% rule for re-drilling.",
+    body: [
+      "Rehabilitation is only worth it when the existing borehole is close to its design capacity. Specific-capacity recovery below roughly 60% of design typically justifies cleaning or deepening rather than replacement.",
+      "We start with sand cleaning and screen re-sieving, then step up to liner replacement or re-drilling only when cleaning fails to restore yield. Every step is measured against specific capacity, not intuition.",
+      "The decision framework we apply: clean, retest, re-drill if specific capacity stays below threshold. Walking away is a legitimate outcome — forcing a borehole is how you end up paying for a new well you did not need.",
+    ],
     date: "30 Jan 2024",
     readTime: "11 min",
   },
 ];
 
 export function Blog() {
+  const [openArticle, setOpenArticle] = useState<Article | null>(null);
+
+  useEffect(() => {
+    if (!openArticle) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenArticle(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openArticle]);
+
   return (
     <section id="blog" className="bg-background py-20 lg:py-28" aria-labelledby="blog-heading">
       <div className="section-container">
@@ -73,6 +111,7 @@ export function Blog() {
 
               <button
                 type="button"
+                onClick={() => setOpenArticle(article)}
                 className="mt-4 inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-primary transition-colors hover:text-primary/70"
               >
                 Read full article
@@ -82,6 +121,61 @@ export function Blog() {
           ))}
         </div>
       </div>
+
+      {openArticle ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/70 p-4 backdrop-blur-sm"
+          onClick={() => setOpenArticle(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={openArticle.title}
+            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border bg-background p-6 shadow-2xl sm:p-8"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="rounded-full bg-primary/[0.07] px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary">
+                  {openArticle.category}
+                </span>
+                <h3 className="mt-4 font-display text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl">
+                  {openArticle.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpenArticle(null)}
+                className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
+                aria-label="Close article"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground">
+              <span className="flex items-center gap-1.5">
+                <Clock className="h-3 w-3" aria-hidden="true" />
+                {openArticle.readTime}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{openArticle.date}</span>
+            </div>
+
+            <div className="mt-6 space-y-4">
+              {openArticle.body.map((paragraph, index) => (
+                <p key={index} className="text-sm leading-relaxed text-foreground/80">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            <div className="mt-8 border-t border-border pt-5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground">
+              <span>J. Holmes, Pr.Eng</span>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
