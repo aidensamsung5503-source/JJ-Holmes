@@ -11,7 +11,7 @@ const navLinks = [
   { name: "System", href: "#system", page: false },
   { name: "FAQ", href: "#faq", page: false },
   { name: "Journal", href: "#blog", page: false },
-  { name: "Configurator", href: "/configurator", page: true },
+  { name: "Configurator", href: "#configurator", page: false },
   { name: "Insurance work", href: "/insurance", page: true },
 ];
 

@@ -1,6 +1,6 @@
-import { Link } from "wouter";
 import { ArrowRight, ShieldCheck, BadgeCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SubPageHeader, SubPageFooter } from "@/components/SubPageHeader";
 
 /*
  * INSURANCE WORK — client relationships
@@ -64,12 +64,9 @@ const insuranceWaText =
 export default function Insurance() {
   return (
     <main id="main" className="min-h-screen bg-background relative overflow-hidden">
+      <SubPageHeader />
       <div className="absolute inset-0 tech-grid opacity-[0.02] pointer-events-none" />
       <div className="container mx-auto section-py relative z-10 max-w-4xl">
-        <Link href="/" className="btn-ghost gap-2 inline-flex mb-lg">
-          <span className="w-4 h-4">←</span>
-          Back to site
-        </Link>
 
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-12">
           <div>
@@ -191,6 +188,7 @@ export default function Insurance() {
           </a>
         </div>
       </div>
+      <SubPageFooter />
     </main>
   );
 }
