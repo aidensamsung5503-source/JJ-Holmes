@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { SubPageHeader, SubPageFooter } from "@/components/SubPageHeader";
 
 /*
- * INSURANCE WORK — client relationships
+ * INSURANCE WORK — JJ Holmes Borehole Pumps
  *
  * Images are the providers' own online assets, downloaded from their
  * official websites:
@@ -70,11 +70,11 @@ export default function Insurance() {
       <div className="absolute inset-0 tech-grid opacity-[0.02] pointer-events-none" />
       <div className="container mx-auto section-py relative z-10 max-w-4xl">
 
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-12">
+        <div className="flex flex-col lg:flex-row gap-4 lg:items-end lg:justify-between mb-6">
           <div>
             <span className="section-header-eyebrow">
               <ShieldCheck className="w-4 h-4" />
-              Insurance work
+              Borehole work for insurers
             </span>
             <h1 className="font-display text-step-6 lg:text-step-7 font-bold tracking-tightest mb-sm text-foreground">
               Insurance-related installations
@@ -86,14 +86,7 @@ export default function Insurance() {
           </div>
         </div>
 
-        <p className="mb-14 max-w-2xl text-step-0 text-muted-foreground leading-relaxed">
-          JJ Holmes Borehole Pumps carries out borehole drilling, pump
-          installation, testing and remediation work for insurers and their
-          policyholders. Every job is done to insurer specification with full
-          documentation — borehole log, yield certificate and pump curve —
-          suitable for claim settlement.
-        </p>
-
+        {/* Client cards — brought higher, right after the section header */}
         <div className="grid gap-8 md:grid-cols-2">
           {insuranceClients.map((client) => (
             <figure

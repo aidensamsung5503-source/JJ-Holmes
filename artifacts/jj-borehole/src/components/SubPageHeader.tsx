@@ -5,7 +5,7 @@ import { ArrowLeft, MessageCircle } from "lucide-react";
 export function SubPageHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
-      <div className="section-container flex h-16 items-center justify-between gap-4">
+      <div className="section-container flex h-20 items-center justify-between gap-4">
         <Link
           href="/"
           className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/40"
@@ -17,10 +17,10 @@ export function SubPageHeader() {
         <Link href="/" aria-label="JJ Holmes Borehole Pumps — home" className="hidden sm:block">
           <img
             src={`${import.meta.env.BASE_URL}logo-light.png`}
-            alt=""
+            alt="JJ Holmes Borehole Pumps"
             width={710}
             height={314}
-            className="h-11 w-auto"
+            className="h-16 w-auto object-contain transition-transform duration-300 hover:scale-[1.05]"
           />
         </Link>
 

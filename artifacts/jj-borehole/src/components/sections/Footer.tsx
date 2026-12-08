@@ -86,10 +86,10 @@ export function Footer() {
           <div>
             <img
               src={logoSrc}
-              alt="JJ Holmes Borehole Pumps (Pty) Ltd"
+              alt="JJ Holmes Borehole Pumps"
               width={710}
               height={314}
-              className="h-20 w-auto"
+              className="h-24 w-auto object-contain transition-transform duration-300 hover:scale-[1.05]"
             />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-foreground/80">
               Borehole drilling, pump systems and solar water infrastructure for homes, farms and
