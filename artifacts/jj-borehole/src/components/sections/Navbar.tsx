@@ -49,6 +49,20 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   const go = (id: string) => {
     setOpen(false);
     scrollTo(id);
@@ -81,14 +95,13 @@ export function Navbar() {
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
             {navLinks.map((link) => (
-              <button
+              <a
                 key={link.id}
-                type="button"
-                onClick={() => go(link.id)}
+                href={`#${link.id}`}
                 className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
               >
                 {link.name}
-              </button>
+              </a>
             ))}
           </nav>
 
@@ -118,6 +131,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground lg:hidden"
             aria-expanded={open}
+            aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -126,22 +140,27 @@ export function Navbar() {
 
         {open && (
           <>
-            <div
-              className="fixed inset-x-0 bottom-0 top-16 z-40 bg-foreground/25 backdrop-blur-[1px] lg:hidden"
-              onClick={() => setOpen(false)}
+            <button
+              type="button"
+              tabIndex={-1}
               aria-hidden="true"
+              className="fixed inset-x-0 bottom-0 top-16 z-40 cursor-default bg-foreground/25 backdrop-blur-[1px] lg:hidden"
+              onClick={() => setOpen(false)}
             />
-            <div className="relative z-50 border-t border-border bg-background shadow-xl lg:hidden">
+            <div
+              id="mobile-menu"
+              className="relative z-50 border-t border-border bg-background shadow-xl lg:hidden"
+            >
               <div className="section-container flex flex-col py-4">
                 {navLinks.map((link) => (
-                  <button
+                  <a
                     key={link.id}
-                    type="button"
-                    onClick={() => go(link.id)}
+                    href={`#${link.id}`}
+                    onClick={() => setOpen(false)}
                     className="border-b border-border/60 py-3 text-left text-base font-medium text-foreground"
                   >
                     {link.name}
-                  </button>
+                  </a>
                 ))}
 
                 <div className="mt-4 grid gap-2">
@@ -155,11 +174,11 @@ export function Navbar() {
                     WhatsApp the team
                   </a>
                   <a
-                    href="mailto:jjholmesboreholepumps@co.za"
+                    href="mailto:info@jjholmes.co.za"
                     className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 py-3 text-sm font-medium text-foreground"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span className="break-all">jjholmesboreholepumps@co.za</span>
+                    <span className="break-all">info@jjholmes.co.za</span>
                   </a>
                   <div className="flex items-center gap-2.5 px-1 py-1 text-xs text-muted-foreground">
                     <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />

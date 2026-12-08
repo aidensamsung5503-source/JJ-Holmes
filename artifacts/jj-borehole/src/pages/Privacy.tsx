@@ -3,7 +3,7 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 export default function Privacy() {
   return (
-    <main className="min-h-screen bg-background relative overflow-hidden">
+    <main id="main" className="min-h-screen bg-background relative overflow-hidden">
       <div className="absolute inset-0 tech-grid opacity-[0.02] pointer-events-none" />
       <div className="container mx-auto section-py relative z-10 max-w-3xl">
         <Link href="/" className="btn-ghost gap-2 inline-flex mb-lg">
@@ -55,7 +55,7 @@ export default function Privacy() {
             Under POPIA you may request access to, correction of, or deletion of your personal information,
             and object to processing. To exercise these rights, or if you have a complaint, contact our
             information officer at{" "}
-            <a href="mailto:jjholmesboreholepumps@co.za" className="text-primary hover:underline">jjholmesboreholepumps@co.za</a>. You may
+            <a href="mailto:info@jjholmes.co.za" className="text-primary hover:underline">info@jjholmes.co.za</a>. You may
             also lodge a complaint with the Information Regulator (South Africa).
           </p>
 

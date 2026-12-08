@@ -23,6 +23,8 @@ const initialForm = {
   message: "",
 };
 
+type FieldErrors = Partial<Record<keyof typeof initialForm, string>>;
+
 const serviceOptions = [
   { value: "drilling", label: "Borehole drilling" },
   { value: "installation", label: "Pump installation" },
@@ -39,7 +41,7 @@ const assurances = [
 ];
 
 const inputClass =
-  "h-11 w-full rounded-lg border border-border bg-card px-3.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/15";
+  "h-11 w-full rounded-lg border border-border bg-card px-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-destructive/60";
 const labelClass =
   "mb-1.5 block font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground";
 
@@ -47,9 +49,34 @@ export function Quote() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState<Status>("idle");
   const [waUrl, setWaUrl] = useState<string | null>(null);
+  const [errors, setErrors] = useState<FieldErrors>({});
 
-  const update = (field: keyof typeof initialForm, value: string) =>
+  const update = (field: keyof typeof initialForm, value: string) => {
     setForm((current) => ({ ...current, [field]: value }));
+    setErrors((current) => {
+      if (!current[field]) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+  };
+
+  const validate = (): FieldErrors => {
+    const next: FieldErrors = {};
+    if (!form.name.trim()) {
+      next.name = "Enter your name so we know who to call.";
+    }
+    if (!form.phone.trim()) {
+      next.phone = "Add a phone number — mobile or WhatsApp is fine.";
+    } else if (form.phone.replace(/\D/g, "").length < 9) {
+      next.phone = "That number looks short. Include the area code.";
+    }
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
+      next.email = "Check the email — it needs an @ and a domain.";
+    }
+    setErrors(next);
+    return next;
+  };
 
   const buildWhatsApp = () => {
     const label = serviceOptions.find((option) => option.value === form.serviceType)?.label ?? form.serviceType;
@@ -67,6 +94,12 @@ export function Quote() {
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const validation = validate();
+    const firstInvalid = Object.keys(validation)[0];
+    if (firstInvalid) {
+      document.getElementById(`quote-${firstInvalid}`)?.focus();
+      return;
+    }
     setStatus("submitting");
     setWaUrl(null);
 
@@ -124,13 +157,13 @@ export function Quote() {
                 WhatsApp the team
               </a>
               <a
-                href="mailto:jjholmesboreholepumps@co.za"
+                href="mailto:info@jjholmes.co.za"
                 className="flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-primary"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/[0.07] text-primary">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </span>
-                jjholmesboreholepumps@co.za
+                info@jjholmes.co.za
               </a>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-foreground/70">
@@ -145,7 +178,11 @@ export function Quote() {
             className="rounded-2xl border border-border bg-background p-6 sm:p-8"
           >
             {status === "success" ? (
-              <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex min-h-[420px] flex-col items-center justify-center text-center"
+              >
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/[0.08] text-primary">
                   <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                 </span>
@@ -162,7 +199,7 @@ export function Quote() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="space-y-5">
+              <form onSubmit={onSubmit} noValidate className="space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="quote-name" className={labelClass}>
@@ -174,10 +211,17 @@ export function Quote() {
                       required
                       value={form.name}
                       onChange={(event) => update("name", event.target.value)}
-                      placeholder="Your name"
+                      placeholder="Your name…"
                       className={inputClass}
                       autoComplete="name"
+                      aria-invalid={errors.name ? true : undefined}
+                      aria-describedby={errors.name ? "quote-name-error" : undefined}
                     />
+                    {errors.name ? (
+                      <p id="quote-name-error" role="alert" className="mt-1.5 text-xs font-medium text-destructive">
+                        {errors.name}
+                      </p>
+                    ) : null}
                   </div>
                   <div>
                     <label htmlFor="quote-phone" className={labelClass}>
@@ -187,13 +231,21 @@ export function Quote() {
                       id="quote-phone"
                       name="phone"
                       type="tel"
+                      inputMode="tel"
                       required
                       value={form.phone}
                       onChange={(event) => update("phone", event.target.value)}
                       placeholder="082 000 0000"
                       className={inputClass}
                       autoComplete="tel"
+                      aria-invalid={errors.phone ? true : undefined}
+                      aria-describedby={errors.phone ? "quote-phone-error" : undefined}
                     />
+                    {errors.phone ? (
+                      <p id="quote-phone-error" role="alert" className="mt-1.5 text-xs font-medium text-destructive">
+                        {errors.phone}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
 
@@ -206,12 +258,22 @@ export function Quote() {
                       id="quote-email"
                       name="email"
                       type="email"
+                      inputMode="email"
                       value={form.email}
                       onChange={(event) => update("email", event.target.value)}
                       placeholder="you@example.co.za"
                       className={inputClass}
                       autoComplete="email"
+                      spellCheck={false}
+                      autoCapitalize="none"
+                      aria-invalid={errors.email ? true : undefined}
+                      aria-describedby={errors.email ? "quote-email-error" : undefined}
                     />
+                    {errors.email ? (
+                      <p id="quote-email-error" role="alert" className="mt-1.5 text-xs font-medium text-destructive">
+                        {errors.email}
+                      </p>
+                    ) : null}
                   </div>
                   <div>
                     <label htmlFor="quote-service" className={labelClass}>
@@ -258,12 +320,16 @@ export function Quote() {
                     value={form.message}
                     onChange={(event) => update("message", event.target.value)}
                     placeholder="New borehole, pump replacement, solar upgrade — tell us what you know about the site."
-                    className="w-full resize-none rounded-lg border border-border bg-card px-3.5 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                    className="w-full resize-none rounded-lg border border-border bg-card px-3.5 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
                   />
                 </div>
 
                 {status === "error" ? (
-                  <div className="rounded-lg border border-destructive/30 bg-destructive/[0.06] p-3.5 text-sm text-destructive">
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="rounded-lg border border-destructive/30 bg-destructive/[0.06] p-3.5 text-sm text-destructive"
+                  >
                     <div className="flex items-start gap-2">
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <div>
@@ -288,7 +354,7 @@ export function Quote() {
                   {status === "submitting" ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      Sending request
+                      Sending request…
                     </>
                   ) : (
                     <>

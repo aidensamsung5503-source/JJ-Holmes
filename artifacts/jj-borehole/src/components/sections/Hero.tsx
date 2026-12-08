@@ -191,13 +191,13 @@ export function Hero() {
                 Request a quote
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <div className="btn-outline inline-flex h-12 items-center gap-2 px-6 text-[0.95rem]">
+              <p className="m-0 inline-flex h-12 items-center gap-2.5 rounded-lg border border-primary/25 bg-primary/[0.07] px-4 text-[0.9rem] font-medium text-foreground/85">
                 <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-400" />
                 </span>
-                Available Now
-              </div>
+                Available now
+              </p>
             </motion.div>
 
             <motion.ul
@@ -221,9 +221,9 @@ export function Hero() {
             className="relative"
           >
             <div className="overflow-hidden rounded-3xl bg-primary shadow-[0_30px_60px_-30px_hsl(190_60%_22%_/_0.5)] ring-1 ring-primary/20">
-              <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-primary-foreground/50">
+              <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-primary-foreground/85">
                 <span>System overview</span>
-                <span className="flex items-center gap-1.5 text-primary-foreground/70">
+                <span className="flex items-center gap-1.5 text-primary-foreground/85">
                   <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
                   Nominal
                 </span>
@@ -239,7 +239,7 @@ export function Hero() {
                 ].map((stat) => (
                   <div key={stat.label} className="px-4 py-4">
                     <div className="font-display text-lg font-bold text-primary-foreground">{stat.value}</div>
-                    <div className="mt-0.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-primary-foreground/45">
+                    <div className="mt-0.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-primary-foreground/85">
                       {stat.label}
                     </div>
                   </div>

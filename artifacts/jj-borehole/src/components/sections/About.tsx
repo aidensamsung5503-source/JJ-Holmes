@@ -31,7 +31,7 @@ export function About() {
         <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
             <p
-              className="flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.24em] text-[hsl(28_55%_74%)]"
+              className="flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.24em] text-primary-foreground/85"
             >
               <span className="h-px w-8 bg-[hsl(28_55%_74%_/_0.5)]" aria-hidden="true" />
               Our approach
@@ -44,7 +44,7 @@ export function About() {
             </h2>
 
             <p
-              className="mt-5 max-w-xl text-[1.02rem] leading-relaxed text-primary-foreground/65"
+              className="mt-5 max-w-xl text-[1.02rem] leading-relaxed text-primary-foreground/90"
             >
               JJ Holmes has drilled and equipped boreholes since 1984. Four decades in the same
               terrain taught us that reliable water is not about the biggest pump — it is about
@@ -62,14 +62,14 @@ export function About() {
                   className="border-t border-white/15 pt-4"
                 >
                   <h3 className="font-display text-base font-bold">{principle.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-primary-foreground/55">{principle.body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85">{principle.body}</p>
                 </div>
               ))}
             </div>
 
             <a
               href="#projects"
-              className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-[hsl(28_60%_78%)] transition-colors hover:text-[hsl(28_70%_86%)]"
+              className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-primary-foreground underline decoration-primary-foreground/40 underline-offset-4 transition-colors hover:decoration-primary-foreground/80"
             >
               See how it looks on site
               <ArrowRight className="h-4 w-4" />
@@ -80,10 +80,10 @@ export function About() {
             className="self-start rounded-2xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-primary-foreground/45">
+              <span className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-primary-foreground/85">
                 The field standard
               </span>
-              <span className="font-mono text-[0.64rem] uppercase tracking-[0.18em] text-[hsl(28_55%_74%_/_0.8)]">
+              <span className="font-mono text-[0.64rem] uppercase tracking-[0.18em] text-primary-foreground/85">
                 04 stages
               </span>
             </div>
@@ -96,16 +96,16 @@ export function About() {
                     index !== steps.length - 1 ? "border-b border-white/10" : ""
                   }`}
                 >
-                  <span className="font-mono text-sm font-medium text-[hsl(28_60%_76%)]">{step.number}</span>
+                  <span className="font-mono text-sm font-medium text-primary-foreground/85">{step.number}</span>
                   <div>
                     <div className="font-display text-lg font-bold">{step.title}</div>
-                    <div className="mt-1 text-sm text-primary-foreground/55">{step.detail}</div>
+                    <div className="mt-1 text-sm text-primary-foreground/85">{step.detail}</div>
                   </div>
                 </li>
               ))}
             </ol>
 
-            <p className="mt-4 border-t border-white/10 pt-5 text-sm leading-relaxed text-primary-foreground/50">
+            <p className="mt-4 border-t border-white/10 pt-5 text-sm leading-relaxed text-primary-foreground/85">
               Every installation is handed over with a digital pack: borehole log, yield
               certificate, pump curve, wiring diagram and warranty.
             </p>

@@ -3,7 +3,7 @@ import { ArrowLeft, FileText } from "lucide-react";
 
 export default function Terms() {
   return (
-    <main className="min-h-screen bg-background relative overflow-hidden">
+    <main id="main" className="min-h-screen bg-background relative overflow-hidden">
       <div className="absolute inset-0 tech-grid opacity-[0.02] pointer-events-none" />
       <div className="container mx-auto section-py relative z-10 max-w-3xl">
         <Link href="/" className="btn-ghost gap-2 inline-flex mb-lg">
@@ -57,7 +57,7 @@ export default function Terms() {
           <h2 className="font-display text-step-2 font-bold text-foreground">Contact</h2>
           <p>
             Questions about these terms:{" "}
-            <a href="mailto:jjholmesboreholepumps@co.za" className="text-primary hover:underline">jjholmesboreholepumps@co.za</a>
+            <a href="mailto:info@jjholmes.co.za" className="text-primary hover:underline">info@jjholmes.co.za</a>
           </p>
         </div>
       </div>

@@ -14,7 +14,7 @@ import { FloatingWhatsApp } from "@/components/sections/FloatingWhatsApp";
 
 export default function Home() {
   return (
-    <main className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-background">
+    <main id="main" className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-background">
       <Navbar />
       <Hero />
       <Stats />

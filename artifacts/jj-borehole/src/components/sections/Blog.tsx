@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight, Clock, X } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
@@ -60,15 +61,11 @@ const articles: Article[] = [
 export function Blog() {
   const [openArticle, setOpenArticle] = useState<Article | null>(null);
 
-  useEffect(() => {
-    if (!openArticle) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenArticle(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [openArticle]);
-
+  // Focus trap, Escape, scroll lock and background inert-ing are owned by
+  // Radix Dialog. Radix only auto-restores focus to a DialogPrimitive.Trigger,
+  // and the triggers here live outside the Root, so remember the opener's
+  // button ourselves and restore it when the dialog closes.
+  const openerRef = useRef<HTMLButtonElement | null>(null);
   return (
     <section id="blog" className="bg-background py-20 lg:py-28" aria-labelledby="blog-heading">
       <div className="section-container">
@@ -111,7 +108,10 @@ export function Blog() {
 
               <button
                 type="button"
-                onClick={() => setOpenArticle(article)}
+                onClick={(event) => {
+                  openerRef.current = event.currentTarget;
+                  setOpenArticle(article);
+                }}
                 className="mt-4 inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-primary transition-colors hover:text-primary/70"
               >
                 Read full article
@@ -122,35 +122,40 @@ export function Blog() {
         </div>
       </div>
 
-      {openArticle ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/70 p-4 backdrop-blur-sm"
-          onClick={() => setOpenArticle(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={openArticle.title}
-            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border bg-background p-6 shadow-2xl sm:p-8"
-            onClick={(event) => event.stopPropagation()}
+      <DialogPrimitive.Root
+        open={openArticle !== null}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) setOpenArticle(null);
+        }}
+      >
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-foreground/70 backdrop-blur-sm" />
+          <DialogPrimitive.Content
+            aria-labelledby="article-title"
+            aria-describedby={undefined}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              openerRef.current?.focus();
+            }}
+            className="fixed left-1/2 top-1/2 z-50 max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-background p-6 shadow-2xl focus:outline-none sm:p-8"
           >
+            {openArticle ? (
+              <>
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="rounded-full bg-primary/[0.07] px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary">
                   {openArticle.category}
                 </span>
-                <h3 className="mt-4 font-display text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl">
+                <h3 id="article-title" className="mt-4 font-display text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl">
                   {openArticle.title}
                 </h3>
               </div>
-              <button
-                type="button"
-                onClick={() => setOpenArticle(null)}
+              <DialogPrimitive.Close
                 className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
                 aria-label="Close article"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </DialogPrimitive.Close>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground">
@@ -173,9 +178,11 @@ export function Blog() {
             <div className="mt-8 border-t border-border pt-5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground">
               <span>J. Holmes, Pr.Eng</span>
             </div>
-          </div>
-        </div>
-      ) : null}
+              </>
+            ) : null}
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>
     </section>
   );
 }
