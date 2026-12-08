@@ -46,7 +46,7 @@ function SiteVisual() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative mx-auto w-full max-w-5xl rounded-[20px] bg-gradient-to-br from-white/20 via-white/5 to-cyan-300/20 p-px shadow-[0_36px_72px_-36px_rgba(0,16,32,0.6)]"
+      className="group relative mx-auto w-full max-w-5xl rounded-[20px] bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-xs shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]"
     >
       <div className="relative overflow-hidden rounded-[19px] bg-muted">
         <img
@@ -58,11 +58,15 @@ function SiteVisual() {
           decoding="async"
           className="block w-full transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/10 to-transparent" aria-hidden="true" />
-        <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/45" aria-hidden="true" />
-        <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/45" aria-hidden="true" />
-        <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/45" aria-hidden="true" />
-        <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-white/45" aria-hidden="true" />
+        {/* Blueprint corner ticks — subtle technical identity */}
+        <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/40" aria-hidden="true" />
+        <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-white/40" aria-hidden="true" />
+        {/* Soft top sheen for depth, keeps focus on the image */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/5 to-transparent" aria-hidden="true" />
+        {/* Bottom scrim ensures caption/grid remain readable over the image */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
       </div>
     </motion.figure>
   );

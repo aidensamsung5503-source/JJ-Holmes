@@ -25,8 +25,9 @@ const insuranceClients = [
     sector: "Commercial banking & insurance",
     relationship: "25+ years",
     status: "Ongoing",
+    statusLabel: "Long-term partner",
     work:
-      "Borehole reinstatement, pump supply and yield testing for bank-owned and financed properties nationwide. Full claim documentation provided — borehole logs, yield certificates and pump curves.",
+      "Borehole reinstatement, pump supply and yield testing for bank-owned and financed properties nationwide. Full claim documentation provided — borehole logs, yield certificates and pump curves, suitable for claim settlement.",
     photo: `${base}images/insurance/standard-bank-photo.jpg`,
     photoAlt: "Standard Bank shield on blue",
     photoCredit: "Photo: standardbank.co.za",
@@ -42,8 +43,9 @@ const insuranceClients = [
     sector: "Home loans & property finance",
     relationship: "10+ years",
     status: "Ongoing",
+    statusLabel: "Trusted collaborator",
     work:
-      "Borehole drilling and solar pump installations for financed homes. Emergency reinstatement after collapse, with same-week turnaround on assessment and quote.",
+      "Borehole drilling and solar pump installations for financed homes. Emergency reinstatement after collapse, with same-week turnaround on assessment and quote. Full borehole log and pump curve documentation provided for claim adjustment.",
     photo: `${base}images/insurance/sa-home-loans-brand.jpg`,
     photoAlt: "SA Home Loans brand artwork",
     photoCredit: "Artwork: sahomeloans.com",
@@ -96,23 +98,26 @@ export default function Insurance() {
           {insuranceClients.map((client) => (
             <figure
               key={client.name}
-              className="group relative rounded-2xl border border-border bg-card overflow-hidden flex flex-col"
+              className="group relative rounded-2xl border border-border bg-card overflow-hidden flex flex-col h-full"
             >
-              {/* Provider photo (from their official website) */}
-              <div className="relative h-48 sm:h-52 overflow-hidden bg-muted">
+              {/* Provider photo with premium framing */}
+              <div className="relative h-48 sm:h-52 overflow-hidden bg-muted flex-shrink-0">
                 <img
                   src={client.photo}
                   alt={client.photoAlt}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  style={{ objectFit: "cover" }}
                 />
+                {/* Soft top sheen for depth */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/10 to-transparent" aria-hidden="true" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
+                {/* Bottom scrim to keep text readable */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/35 to-transparent" aria-hidden="true" />
               </div>
 
-              {/* Official provider logo */}
-              <div className="relative z-10 -mt-9 flex justify-center px-6">
+              {/* Official provider logo with ring */}
+              <div className="relative z-10 -mt-6 flex justify-center px-6">
                 <div
                   className={cn(
                     "flex h-20 items-center justify-center rounded-xl px-6 shadow-[0_16px_32px_-16px_rgba(0,16,32,0.45)] ring-1 ring-border",
@@ -125,6 +130,7 @@ export default function Insurance() {
                     width={client.logoWidth}
                     height={client.logoHeight}
                     loading="lazy"
+                    decoding="async"
                     className="h-12 w-auto max-w-[190px] object-contain"
                   />
                 </div>
@@ -134,21 +140,17 @@ export default function Insurance() {
                 <div className="font-display text-lg font-bold text-foreground">
                   {client.name}
                 </div>
-                <div className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
-                  {client.sector}
-                </div>
-
-                <div className="mt-3 flex items-center justify-center gap-2">
+                <div className="mt-1 flex items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-cyan-400">
                     <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
                     {client.status}
                   </span>
-                  <span className="font-mono text-[0.58rem] text-muted-foreground">
+                  <span className="text-xs font-mono text-muted-foreground/60">
                     {client.relationship}
                   </span>
                 </div>
 
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground/60">
                   {client.work}
                 </p>
 
@@ -156,7 +158,7 @@ export default function Insurance() {
                   href={client.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary hover:underline"
+                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary hover:underline"
                 >
                   Visit {client.name}
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />

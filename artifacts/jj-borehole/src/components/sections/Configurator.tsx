@@ -218,10 +218,15 @@ export function ConfiguratorSection() {
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
-            {/* soft sheen + bottom scrim; credit sits below the card, image stays clean */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/10 to-transparent" aria-hidden="true" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-14 bg-gradient-to-l from-card/70 to-transparent lg:block" aria-hidden="true" />
+            {/* Blueprint corner ticks — subtle technical identity, same motif as other sections */}
+            <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/40" aria-hidden="true" />
+            <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
+            <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
+            <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-white/40" aria-hidden="true" />
+            {/* Soft top sheen for depth */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/5 to-transparent" aria-hidden="true" />
+            {/* Bottom scrim keeps caption text readable over the image */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
           </div>
 
           {/* Controls + result */}

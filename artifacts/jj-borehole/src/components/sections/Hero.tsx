@@ -100,7 +100,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.16, ease: "easeOut" }}
             className="relative"
           >
-            <figure className="group relative rounded-[20px] bg-gradient-to-br from-white/25 via-white/5 to-cyan-300/25 p-px shadow-[0_36px_72px_-32px_rgba(0,16,32,0.65)]">
+            <figure className="group relative rounded-[20px] bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-xs shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]">
               <div className="relative overflow-hidden rounded-[19px] bg-muted">
                 <img
                   src={`${import.meta.env.BASE_URL}images/borehole-cutaway.jpg`}
@@ -108,25 +108,18 @@ export function Hero() {
                   width={1113}
                   height={944}
                   fetchPriority="high"
+                  decoding="async"
                   className="block w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
-                {/* soft top sheen + bottom scrim (craft, not chrome) */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/10 to-transparent" aria-hidden="true" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/35 to-transparent" aria-hidden="true" />
-                {/* blueprint corner ticks */}
-                <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/50" aria-hidden="true" />
-                <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/50" aria-hidden="true" />
-                <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/50" aria-hidden="true" />
-                <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-white/50" aria-hidden="true" />
-                {/* minimal glass stat chips */}
-                <div className="absolute bottom-4 left-4 flex flex-wrap gap-2">
-                  <span className="rounded-full bg-black/35 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/95 ring-1 ring-white/20 backdrop-blur-md">
-                    180 m typical depth
-                  </span>
-                  <span className="rounded-full bg-black/35 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/95 ring-1 ring-white/20 backdrop-blur-md">
-                    18 m³/h tested yield
-                  </span>
-                </div>
+                {/* blueprint corner ticks — subtle technical identity */}
+                <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/40" aria-hidden="true" />
+                <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
+                <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
+                <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-white/40" aria-hidden="true" />
+                {/* Soft top sheen for depth */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/5 to-transparent" aria-hidden="true" />
+                {/* Bottom scrim keeps overlay text readable */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
               </div>
             </figure>
           </motion.div>
