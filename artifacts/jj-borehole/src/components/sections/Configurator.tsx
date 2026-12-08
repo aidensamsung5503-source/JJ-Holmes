@@ -217,9 +217,7 @@ export function ConfiguratorSection() {
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
-            <span className="absolute bottom-3 left-3 rounded-md bg-black/55 px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/90">
-              Water strike — clear borehole water · Photo: P.J. Kradolfer, CC BY-SA 4.0
-            </span>
+{/* Photo credit sits below the card (keeps the image clean) */}
           </div>
 
           {/* Controls + result */}
@@ -285,7 +283,11 @@ export function ConfiguratorSection() {
           </div>
         </div>
 
-        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-right text-[0.62rem] text-muted-foreground/60">
+          Water strike photo: P.J. Kradolfer · CC BY-SA 4.0 · Wikimedia Commons
+        </p>
+
+        <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
           <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
           <span>
             <strong className="text-foreground">Estimate only:</strong> no prices, no binding quote and no

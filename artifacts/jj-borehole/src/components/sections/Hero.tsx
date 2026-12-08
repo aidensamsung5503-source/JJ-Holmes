@@ -100,14 +100,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.16, ease: "easeOut" }}
             className="relative"
           >
-            <div className="overflow-hidden rounded-3xl bg-primary shadow-[0_30px_60px_-30px_hsl(190_60%_22%_/_0.5)] ring-1 ring-primary/20">
-              <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-primary-foreground/85">
-                <span>System overview</span>
-                <span className="flex items-center gap-1.5 text-primary-foreground/85">
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
-                  Nominal
-                </span>
-              </div>
+            <figure className="overflow-hidden rounded-3xl shadow-[0_24px_48px_-24px_rgba(0,0,0,0.45)] ring-1 ring-border">
               <img
                 src={`${import.meta.env.BASE_URL}images/borehole-cutaway.jpg`}
                 alt="Solar borehole system cutaway: solar array and storage tank at ground level, borehole casing through soil and rock past the 60 metre water table to a submersible pump in the aquifer at 180 metres"
@@ -116,21 +109,7 @@ export function Hero() {
                 fetchPriority="high"
                 className="block w-full"
               />
-              <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10">
-                {[
-                  { value: "180 m", label: "Typical depth" },
-                  { value: "18 m³/h", label: "Tested yield" },
-                  { value: "Zero", label: "Grid cost" },
-                ].map((stat) => (
-                  <div key={stat.label} className="px-4 py-4">
-                    <div className="font-display text-lg font-bold text-primary-foreground">{stat.value}</div>
-                    <div className="mt-0.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-primary-foreground/85">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            </figure>
           </motion.div>
         </div>
       </div>

@@ -106,9 +106,7 @@ export default function Insurance() {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute bottom-2 right-3 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-white/70 [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
-                  {client.photoCredit}
-                </span>
+{/* clean photo — sourcing is credited in the note below the cards */}
               </div>
 
               {/* Official provider logo */}

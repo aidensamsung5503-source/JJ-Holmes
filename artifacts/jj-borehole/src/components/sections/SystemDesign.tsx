@@ -39,22 +39,15 @@ const systemParts = [
 
 function SiteVisual() {
   return (
-    <figure className="relative mx-auto w-full max-w-5xl">
-      <div
-        className="pointer-events-none absolute inset-[10%] rounded-full bg-primary/[0.14] blur-3xl"
-        aria-hidden="true"
-      />
+    <figure className="mx-auto w-full max-w-5xl">
       <img
         src={`${import.meta.env.BASE_URL}images/full-borehole-setup.jpg`}
         alt="Full borehole setup: solar array, pump controller and inverter, borehole wellhead, filtration and storage tank on the surface, with casing, submersible pump and motor, screened intake and the water-bearing aquifer underground"
         width={1600}
         height={654}
         loading="lazy"
-        className="relative w-full rounded-2xl border border-border shadow-[0_24px_48px_-24px_rgba(0,0,0,0.5)]"
+        className="w-full rounded-2xl ring-1 ring-border"
       />
-      <figcaption className="mt-3 text-center font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
-        Full borehole setup — from solar array to aquifer
-      </figcaption>
     </figure>
   );
 }
@@ -90,14 +83,6 @@ export function SystemDesign() {
             description="No shelf packages and no guessed numbers. We test the yield, log the strata and size every component to your water — then put the scope in writing."
           />
 
-          <div className="mt-5 flex flex-wrap gap-2">
-            <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
-              SITE: JHB-001
-            </span>
-            <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
-              CASING: 165mm PVC
-            </span>
-          </div>
         </div>
 
         <div className="mt-10">
@@ -145,9 +130,6 @@ export function SystemDesign() {
           ))}
         </ul>
 
-        <p className="mt-8 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted-foreground">
-          Illustrative system · final specification follows the survey
-        </p>
       </div>
     </section>
   );
