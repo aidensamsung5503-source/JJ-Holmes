@@ -210,15 +210,15 @@ export function ConfiguratorSection() {
           {/* System graphic (ground level → aquifer) */}
           <div className="relative min-h-56 lg:min-h-full">
             <img
-              src={`${import.meta.env.BASE_URL}images/borehole-cutaway.jpg`}
-              alt="Borehole system cutaway: solar array and storage tank at ground level, borehole casing through the soil and rock to a submersible pump in the water-bearing aquifer"
-              width={1113}
-              height={944}
+              src={`${import.meta.env.BASE_URL}images/configurator-water.jpg`}
+              alt="Clear borehole water spraying from a borehole drilling rig at the moment of the water strike"
+              width={653}
+              height={869}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-top"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
             <span className="absolute bottom-3 left-3 rounded-md bg-black/55 px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/90">
-              Ground level → aquifer · 0–180 m
+              Water strike — clear borehole water · Photo: P.J. Kradolfer, CC BY-SA 4.0
             </span>
           </div>
 
