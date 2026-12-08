@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, Check } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { SectionHeading } from "./SectionHeading";
 
 const surveyItems = [
@@ -38,17 +39,32 @@ const systemParts = [
 ];
 
 function SiteVisual() {
+  const reduceMotion = useReducedMotion();
   return (
-    <figure className="mx-auto w-full max-w-5xl">
-      <img
-        src={`${import.meta.env.BASE_URL}images/full-borehole-setup.jpg`}
-        alt="Full borehole setup: solar array, pump controller and inverter, borehole wellhead, filtration and storage tank on the surface, with casing, submersible pump and motor, screened intake and the water-bearing aquifer underground"
-        width={1600}
-        height={654}
-        loading="lazy"
-        className="w-full rounded-2xl ring-1 ring-border"
-      />
-    </figure>
+    <motion.figure
+      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="group relative mx-auto w-full max-w-5xl rounded-[20px] bg-gradient-to-br from-white/20 via-white/5 to-cyan-300/20 p-px shadow-[0_36px_72px_-36px_rgba(0,16,32,0.6)]"
+    >
+      <div className="relative overflow-hidden rounded-[19px] bg-muted">
+        <img
+          src={`${import.meta.env.BASE_URL}images/full-borehole-setup.jpg`}
+          alt="Full borehole setup: solar array, pump controller and inverter, borehole wellhead, filtration and storage tank on the surface, with casing, submersible pump and motor, screened intake and the water-bearing aquifer underground"
+          width={1600}
+          height={654}
+          loading="lazy"
+          decoding="async"
+          className="block w-full transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/10 to-transparent" aria-hidden="true" />
+        <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/45" aria-hidden="true" />
+        <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/45" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/45" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-white/45" aria-hidden="true" />
+      </div>
+    </motion.figure>
   );
 }
 

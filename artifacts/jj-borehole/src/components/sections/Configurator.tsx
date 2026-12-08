@@ -208,16 +208,20 @@ export function ConfiguratorSection() {
 
         <div className="mt-8 grid overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-[0.85fr_1.15fr]">
           {/* System graphic (ground level → aquifer) */}
-          <div className="relative min-h-56 lg:min-h-full">
+          <div className="group relative min-h-56 overflow-hidden lg:min-h-full">
             <img
               src={`${import.meta.env.BASE_URL}images/configurator-water.jpg`}
               alt="Clear borehole water spraying from a borehole drilling rig at the moment of the water strike"
               width={653}
               height={869}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
-{/* Photo credit sits below the card (keeps the image clean) */}
+            {/* soft sheen + bottom scrim; credit sits below the card, image stays clean */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/10 to-transparent" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-14 bg-gradient-to-l from-card/70 to-transparent lg:block" aria-hidden="true" />
           </div>
 
           {/* Controls + result */}

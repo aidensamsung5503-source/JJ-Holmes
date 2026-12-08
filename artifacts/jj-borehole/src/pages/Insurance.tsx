@@ -104,16 +104,18 @@ export default function Insurance() {
                   src={client.photo}
                   alt={client.photoAlt}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
-{/* clean photo — sourcing is credited in the note below the cards */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/10 to-transparent" aria-hidden="true" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
               </div>
 
               {/* Official provider logo */}
               <div className="relative z-10 -mt-9 flex justify-center px-6">
                 <div
                   className={cn(
-                    "flex h-20 items-center justify-center rounded-xl border border-border px-6 shadow-md",
+                    "flex h-20 items-center justify-center rounded-xl px-6 shadow-[0_16px_32px_-16px_rgba(0,16,32,0.45)] ring-1 ring-border",
                     client.logoClassName,
                   )}
                 >
