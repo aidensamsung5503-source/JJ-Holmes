@@ -32,6 +32,8 @@ const insuranceClients = [
     photoCredit: "Photo: standardbank.co.za",
     logo: `${base}images/insurance/standard-bank-logo.svg`,
     logoAlt: "Standard Bank logo",
+    logoWidth: 208,
+    logoHeight: 53,
     logoClassName: "bg-[#002445]",
     website: "https://www.standardbank.co.za",
   },
@@ -47,6 +49,8 @@ const insuranceClients = [
     photoCredit: "Artwork: sahomeloans.com",
     logo: `${base}images/insurance/sa-home-loans-logo.svg`,
     logoAlt: "SA Home Loans logo",
+    logoWidth: 1065,
+    logoHeight: 548,
     logoClassName: "bg-white",
     website: "https://www.sahomeloans.com",
   },
@@ -114,15 +118,17 @@ export default function Insurance() {
               <div className="relative z-10 -mt-9 flex justify-center px-6">
                 <div
                   className={cn(
-                    "flex h-16 items-center justify-center rounded-xl border border-border px-5 shadow-md",
+                    "flex h-20 items-center justify-center rounded-xl border border-border px-6 shadow-md",
                     client.logoClassName,
                   )}
                 >
                   <img
                     src={client.logo}
                     alt={client.logoAlt}
+                    width={client.logoWidth}
+                    height={client.logoHeight}
                     loading="lazy"
-                    className="max-h-10 w-auto max-w-[180px] object-contain"
+                    className="h-12 w-auto max-w-[190px] object-contain"
                   />
                 </div>
               </div>
