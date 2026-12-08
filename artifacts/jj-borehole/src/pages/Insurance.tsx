@@ -5,110 +5,57 @@ import { cn } from "@/lib/utils";
 /*
  * INSURANCE WORK — client relationships
  *
- * Swap in real logo files from /public/logo-<client>.png when available.
- * Until then, clean inline SVG marks are used so the page looks finished.
+ * Images are the providers' own online assets, downloaded from their
+ * official websites:
+ *   - Standard Bank shield photo + header logo: standardbank.co.za
+ *     (https://www.standardbank.co.za/file_source/assets/icons/header-full.svg)
+ *   - SA Home Loans logo: sahomeloans.com
+ *     (themes/custom/sahl/static/images/sa-logo.svg)
+ *     Brand artwork cropped (text-free) from their homepage banner.
+ *
+ * Logos/trademarks belong to the respective companies and are shown only
+ * to identify the working relationships described.
  */
+
+const base = import.meta.env.BASE_URL;
+
 const insuranceClients = [
   {
     name: "Standard Bank",
     sector: "Commercial banking & insurance",
     relationship: "25+ years",
     status: "Ongoing",
-    statusVariant: "active",
     work:
       "Borehole reinstatement, pump supply and yield testing for bank-owned and financed properties nationwide. Full claim documentation provided — borehole logs, yield certificates and pump curves.",
-    logo: (
-      <svg
-        viewBox="0 0 200 200"
-        className="h-16 w-auto"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="sb-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1955A5" />
-            <stop offset="100%" stopColor="#0E3E78" />
-          </linearGradient>
-        </defs>
-        <rect width="200" height="200" rx="40" fill="#0B2A4A" />
-        <path
-          d="M56 56 L56 144 L80 112 L104 144 L104 56 Z"
-          fill="url(#sb-gradient)"
-        />
-        <path d="M80 56 L80 144" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
-        <path d="M56 100 L104 100" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
-        <text
-          x="100"
-          y="170"
-          textAnchor="middle"
-          fill="rgba(255,255,255,0.5)"
-          fontSize="12"
-          fontFamily="Inter, sans-serif"
-          fontWeight="600"
-          letterSpacing="2"
-        >
-          STANDARD BANK
-        </text>
-      </svg>
-    ),
+    photo: `${base}images/insurance/standard-bank-photo.jpg`,
+    photoAlt: "Standard Bank shield on blue",
+    photoCredit: "Photo: standardbank.co.za",
+    logo: `${base}images/insurance/standard-bank-logo.svg`,
+    logoAlt: "Standard Bank logo",
+    logoClassName: "bg-[#002445]",
+    website: "https://www.standardbank.co.za",
   },
   {
     name: "SA Home Loans",
     sector: "Home loans & property finance",
     relationship: "10+ years",
     status: "Ongoing",
-    statusVariant: "active",
     work:
       "Borehole drilling and solar pump installations for financed homes. Emergency reinstatement after collapse, with same-week turnaround on assessment and quote.",
-    logo: (
-      <svg
-        viewBox="0 0 200 200"
-        className="h-16 w-auto"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="sah-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#F5A623" />
-            <stop offset="100%" stopColor="#D97706" />
-          </linearGradient>
-        </defs>
-        <rect width="200" height="200" rx="40" fill="#1A2433" />
-        <path
-          d="M60 110 L100 60 L140 110 Z"
-          fill="url(#sah-gradient)"
-        />
-        <path
-          d="M60 110 L100 140 L140 110"
-          fill="rgba(245,166,35,0.15)"
-        />
-        <rect x="70" y="120" width="60" height="20" rx="4" fill="url(#sah-gradient)" />
-        <text
-          x="100"
-          y="172"
-          textAnchor="middle"
-          fill="rgba(255,255,255,0.5)"
-          fontSize="12"
-          fontFamily="Inter, sans-serif"
-          fontWeight="600"
-          letterSpacing="2"
-        >
-          SA HOME LOANS
-        </text>
-      </svg>
-    ),
+    photo: `${base}images/insurance/sa-home-loans-brand.jpg`,
+    photoAlt: "SA Home Loans brand artwork",
+    photoCredit: "Artwork: sahomeloans.com",
+    logo: `${base}images/insurance/sa-home-loans-logo.svg`,
+    logoAlt: "SA Home Loans logo",
+    logoClassName: "bg-white",
+    website: "https://www.sahomeloans.com",
   },
 ];
 
-interface InsuranceClient {
-  name: string;
-  sector: string;
-  relationship: string;
-  status: string;
-  statusVariant: "active" | "past";
-  work: string;
-  logo: React.ReactNode;
-}
+const insuranceWaText =
+  "Insurance borehole claim enquiry\n" +
+  "We need borehole reinstatement / pump work assessed for an insurance claim.\n" +
+  "Please advise on next steps and documentation required.";
 
 export default function Insurance() {
   return (
@@ -144,65 +91,98 @@ export default function Insurance() {
           suitable for claim settlement.
         </p>
 
-        <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
-          {(insuranceClients as InsuranceClient[]).map((client) => (
+        <div className="grid gap-8 md:grid-cols-2">
+          {insuranceClients.map((client) => (
             <figure
               key={client.name}
-              className="group relative rounded-2xl border border-border bg-card p-6 sm:p-8 overflow-hidden"
+              className="group relative rounded-2xl border border-border bg-card overflow-hidden flex flex-col"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
-              <div className="relative z-10 flex flex-col items-center">
-                <div className="mb-4 flex h-18 w-18 items-center justify-center rounded-2xl border border-border bg-muted/30 group-hover:border-primary/30 group-hover:shadow-[0_0_20px_hsl(var(--primary)_/_0.15)] transition-all duration-300">
-                  {client.logo}
-                </div>
-                <div className="text-center">
-                  <div className="font-display text-base font-bold text-foreground">
-                    {client.name}
-                  </div>
-                  <div className="mt-1 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
-                    {client.sector}
-                  </div>
-                  <div className="mt-3 flex items-center justify-center gap-2">
-                    <span
-                      className={cn(
-                        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em]",
-                        client.statusVariant === "active"
-                          ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-400"
-                          : "border-border text-muted-foreground",
-                      )}
-                    >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-cyan-400"
-                        aria-hidden="true"
-                      />
-                      {client.status}
-                    </span>
-                    <span className="font-mono text-[0.58rem] text-muted-foreground">
-                      {client.relationship}
-                    </span>
-                  </div>
-                  <p className="mt-4 text-[0.7rem] leading-relaxed text-muted-foreground/80 text-center max-w-xs">
-                    {client.work}
-                  </p>
-                  <BadgeCheck className="mt-4 h-3 w-3 text-primary" aria-hidden="true" />
+              {/* Provider photo (from their official website) */}
+              <div className="relative h-48 sm:h-52 overflow-hidden bg-muted">
+                <img
+                  src={client.photo}
+                  alt={client.photoAlt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <span className="absolute bottom-2 right-3 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-white/70 [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
+                  {client.photoCredit}
+                </span>
+              </div>
+
+              {/* Official provider logo */}
+              <div className="relative z-10 -mt-9 flex justify-center px-6">
+                <div
+                  className={cn(
+                    "flex h-16 items-center justify-center rounded-xl border border-border px-5 shadow-md",
+                    client.logoClassName,
+                  )}
+                >
+                  <img
+                    src={client.logo}
+                    alt={client.logoAlt}
+                    loading="lazy"
+                    className="max-h-10 w-auto max-w-[180px] object-contain"
+                  />
                 </div>
               </div>
+
+              <figcaption className="flex flex-1 flex-col items-center px-6 pb-7 pt-4 text-center sm:px-8">
+                <div className="font-display text-lg font-bold text-foreground">
+                  {client.name}
+                </div>
+                <div className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
+                  {client.sector}
+                </div>
+
+                <div className="mt-3 flex items-center justify-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-cyan-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
+                    {client.status}
+                  </span>
+                  <span className="font-mono text-[0.58rem] text-muted-foreground">
+                    {client.relationship}
+                  </span>
+                </div>
+
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {client.work}
+                </p>
+
+                <a
+                  href={client.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-5 inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary hover:underline"
+                >
+                  Visit {client.name}
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </figcaption>
             </figure>
           ))}
         </div>
 
-        <div className="mt-16 border-t border-border pt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="mt-6 text-xs text-muted-foreground/70">
+          Logos and imagery are trademarks/assets of Standard Bank and SA Home
+          Loans respectively, sourced from their official websites and shown
+          to identify our working relationships with them.
+        </p>
+
+        <div className="mt-14 border-t border-border pt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground font-mono leading-relaxed max-w-md">
             Insurance claim work includes borehole reinstatement after collapse,
             pump failure assessment, yield testing for loss adjustment, and
             solar pump installation where grid power is unavailable.
           </p>
-          <Link
-            href="/quote"
+          <a
+            href={`https://wa.me/27697823969?text=${encodeURIComponent(insuranceWaText)}`}
+            target="_blank"
+            rel="noreferrer"
             className="btn-primary h-11 justify-center gap-2 text-sm shrink-0"
           >
             Start an insurance claim quote <ArrowRight className="h-4 w-4" />
-          </Link>
+          </a>
         </div>
       </div>
     </main>
