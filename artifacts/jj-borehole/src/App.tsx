@@ -8,6 +8,8 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
+import Configurator from "@/pages/Configurator";
+import Insurance from "@/pages/Insurance";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +34,8 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
+      <Route path="/configurator" component={Configurator} />
+      <Route path="/insurance" component={Insurance} />
       <Route component={NotFound} />
     </Switch>
   );

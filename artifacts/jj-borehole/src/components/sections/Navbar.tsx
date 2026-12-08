@@ -2,14 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
+import { Link } from "wouter";
 
 const navLinks = [
-  { name: "Services", id: "services" },
-  { name: "Approach", id: "about" },
-  { name: "Projects", id: "projects" },
-  { name: "System", id: "system" },
-  { name: "FAQ", id: "faq" },
-  { name: "Journal", id: "blog" },
+  { name: "Services", href: "#services", page: false },
+  { name: "Approach", href: "#about", page: false },
+  { name: "Projects", href: "#projects", page: false },
+  { name: "System", href: "#system", page: false },
+  { name: "FAQ", href: "#faq", page: false },
+  { name: "Journal", href: "#blog", page: false },
+  { name: "Configurator", href: "/configurator", page: true },
+  { name: "Insurance work", href: "/insurance", page: true },
 ];
 
 function scrollTo(id: string) {
@@ -63,9 +66,9 @@ export function Navbar() {
     };
   }, [open]);
 
-  const go = (id: string) => {
+  const go = (href: string) => {
     setOpen(false);
-    scrollTo(id);
+    scrollTo(href.replace(/^#/, ""));
   };
 
   return (
@@ -80,7 +83,7 @@ export function Navbar() {
         <div className="section-container flex h-16 items-center justify-between gap-6">
           <button
             type="button"
-            onClick={() => go("home")}
+            onClick={() => go("#home")}
             className="flex items-center gap-3 text-left"
             aria-label="JJ Holmes Borehole Pumps — back to top"
           >
@@ -95,13 +98,24 @@ export function Navbar() {
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
             {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
-              >
-                {link.name}
-              </a>
+              link.page ? (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
+                >
+                  {link.name}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => go(link.href)}
+                  className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
+                >
+                  {link.name}
+                </a>
+              )
             ))}
           </nav>
 
@@ -119,7 +133,7 @@ export function Navbar() {
             </a>
             <button
               type="button"
-              onClick={() => go("quote")}
+              onClick={() => go("#quote")}
               className="btn-primary h-10 px-5 text-sm"
             >
               Get a quote
@@ -153,14 +167,25 @@ export function Navbar() {
             >
               <div className="section-container flex flex-col py-4">
                 {navLinks.map((link) => (
-                  <a
-                    key={link.id}
-                    href={`#${link.id}`}
-                    onClick={() => setOpen(false)}
-                    className="border-b border-border/60 py-3 text-left text-base font-medium text-foreground"
-                  >
-                    {link.name}
-                  </a>
+                  link.page ? (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="border-b border-border/60 py-3 text-left text-base font-medium text-foreground hover:text-foreground"
+                    >
+                      {link.name}
+                    </Link>
+                  ) : (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => go(link.href)}
+                      className="border-b border-border/60 py-3 text-left text-base font-medium text-foreground"
+                    >
+                      {link.name}
+                    </a>
+                  )
                 ))}
 
                 <div className="mt-4 grid gap-2">
@@ -188,7 +213,7 @@ export function Navbar() {
 
                 <button
                   type="button"
-                  onClick={() => go("quote")}
+                  onClick={() => go("#quote")}
                   className="btn-primary mt-4 w-full justify-center"
                 >
                   Get a quote
