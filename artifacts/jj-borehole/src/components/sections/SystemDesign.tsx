@@ -39,7 +39,7 @@ const systemParts = [
 
 function SiteVisual() {
   return (
-    <figure className="relative mx-auto w-full max-w-[680px]">
+    <figure className="relative mx-auto w-full max-w-5xl">
       <div
         className="pointer-events-none absolute inset-[10%] rounded-full bg-primary/[0.14] blur-3xl"
         aria-hidden="true"
@@ -79,54 +79,54 @@ export function SystemDesign() {
       />
 
       <div className="section-container relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+        <div className="max-w-3xl">
+          <SectionHeading
+            eyebrow="System design"
+            title={
+              <span id="system-heading">
+                Every quote starts with the ground.
+              </span>
+            }
+            description="No shelf packages and no guessed numbers. We test the yield, log the strata and size every component to your water — then put the scope in writing."
+          />
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+              SITE: JHB-001
+            </span>
+            <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+              CASING: 165mm PVC
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <SiteVisual />
+        </div>
+
+        <div className="mt-10 grid items-start gap-8 border-t border-border pt-8 lg:grid-cols-[1fr_auto]">
           <div>
-            <SectionHeading
-              eyebrow="System design"
-              title={
-                <span id="system-heading">
-                  Every quote starts with the ground.
-                </span>
-              }
-              description="No shelf packages and no guessed numbers. We test the yield, log the strata and size every component to your water — then put the scope in writing."
-            />
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
-                SITE: JHB-001
-              </span>
-              <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
-                CASING: 165mm PVC
-              </span>
-            </div>
-
-            <div className="mt-8 border-t border-border pt-6">
-              <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground">
-                The survey establishes
-              </p>
-              <ul className="mt-4 space-y-3">
-                {surveyItems.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/80">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-              <button
-                type="button"
-                onClick={() => go("quote")}
-                className="btn-primary h-12 gap-2 whitespace-nowrap px-6 text-[0.95rem]"
-              >
-                Request a site assessment
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
+            <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground">
+              The survey establishes
+            </p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+              {surveyItems.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/80">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <SiteVisual />
+          <button
+            type="button"
+            onClick={() => go("quote")}
+            className="btn-primary h-12 gap-2 whitespace-nowrap px-6 text-[0.95rem]"
+          >
+            Request a site assessment
+            <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
 
         <ul className="mt-14 grid gap-x-8 gap-y-6 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-5">
