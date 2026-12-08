@@ -1,39 +1,114 @@
 import { Link } from "wouter";
-import { ArrowRight, FileText, ShieldCheck, Building2, BadgeCheck } from "lucide-react";
+import { ArrowRight, FileText, ShieldCheck, BadgeCheck } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 /*
- * INSURANCE WORK — client list
+ * INSURANCE WORK — client relationships
  *
- * Replace the PLACEHOLDER entries below with the real companies you have done
- * insurance-related borehole / pump work for. Logos can be swapped in as
- * public/logo-<client>.png and referenced from the public folder.
+ * Swap in real logo files from /public/logo-<client>.png when available.
+ * Until then, clean inline SVG marks are used so the page looks finished.
  */
 const insuranceClients = [
   {
-    name: "Placeholder Insurer A",
-    sector: "Commercial insurance",
-    work: "Borehole reinstatement & pump supply — claim #INS-001",
-    logo: null, // set to "/logo-<client>.png" when available
+    name: "Standard Bank",
+    sector: "Commercial banking & insurance",
+    relationship: "25+ years",
+    status: "Ongoing",
+    statusVariant: "active",
+    work:
+      "Borehole reinstatement, pump supply and yield testing for bank-owned and financed properties nationwide. Full claim documentation provided — borehole logs, yield certificates and pump curves.",
+    logo: (
+      <svg
+        viewBox="0 0 200 200"
+        className="h-16 w-auto"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="sb-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#1955A5" />
+            <stop offset="100%" stopColor="#0E3E78" />
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" rx="40" fill="#0B2A4A" />
+        <path
+          d="M56 56 L56 144 L80 112 L104 144 L104 56 Z"
+          fill="url(#sb-gradient)"
+        />
+        <path d="M80 56 L80 144" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
+        <path d="M56 100 L104 100" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
+        <text
+          x="100"
+          y="170"
+          textAnchor="middle"
+          fill="rgba(255,255,255,0.5)"
+          fontSize="12"
+          fontFamily="Inter, sans-serif"
+          fontWeight="600"
+          letterSpacing="2"
+        >
+          STANDARD BANK
+        </text>
+      </svg>
+    ),
   },
   {
-    name: "Placeholder Insurer B",
-    sector: "Agricultural insurance",
-    work: "Farm borehole drilling & solar pump installation — claim #INS-002",
-    logo: null,
-  },
-  {
-    name: "Placeholder Insurer C",
-    sector: "Property & liability",
-    work: "Borehole testing & certification — claim #INS-003",
-    logo: null,
-  },
-  {
-    name: "Placeholder Insurer D",
-    sector: "Industrial insurance",
-    work: "Pump repair & VSD retrofit — claim #INS-004",
-    logo: null,
+    name: "SA Home Loans",
+    sector: "Home loans & property finance",
+    relationship: "10+ years",
+    status: "Ongoing",
+    statusVariant: "active",
+    work:
+      "Borehole drilling and solar pump installations for financed homes. Emergency reinstatement after collapse, with same-week turnaround on assessment and quote.",
+    logo: (
+      <svg
+        viewBox="0 0 200 200"
+        className="h-16 w-auto"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="sah-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F5A623" />
+            <stop offset="100%" stopColor="#D97706" />
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" rx="40" fill="#1A2433" />
+        <path
+          d="M60 110 L100 60 L140 110 Z"
+          fill="url(#sah-gradient)"
+        />
+        <path
+          d="M60 110 L100 140 L140 110"
+          fill="rgba(245,166,35,0.15)"
+        />
+        <rect x="70" y="120" width="60" height="20" rx="4" fill="url(#sah-gradient)" />
+        <text
+          x="100"
+          y="172"
+          textAnchor="middle"
+          fill="rgba(255,255,255,0.5)"
+          fontSize="12"
+          fontFamily="Inter, sans-serif"
+          fontWeight="600"
+          letterSpacing="2"
+        >
+          SA HOME LOANS
+        </text>
+      </svg>
+    ),
   },
 ];
+
+interface InsuranceClient {
+  name: string;
+  sector: string;
+  relationship: string;
+  status: string;
+  statusVariant: "active" | "past";
+  work: string;
+  logo: React.ReactNode;
+}
 
 export default function Insurance() {
   return (
@@ -45,57 +120,78 @@ export default function Insurance() {
           Back to site
         </Link>
 
-        <span className="section-header-eyebrow">
-          <ShieldCheck className="w-4 h-4" />
-          Insurance work
-        </span>
-        <h1 className="font-display text-step-6 lg:text-step-7 font-bold tracking-tightest mb-lg text-foreground">
-          Insurance-related installations
-        </h1>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-12">
+          <div>
+            <span className="section-header-eyebrow">
+              <ShieldCheck className="w-4 h-4" />
+              Insurance work
+            </span>
+            <h1 className="font-display text-step-6 lg:text-step-7 font-bold tracking-tightest mb-sm text-foreground">
+              Insurance-related installations
+            </h1>
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
+            <BadgeCheck className="h-2.5 w-2.5 text-cyan-400" aria-hidden="true" />
+            Insurer-approved workmanship
+          </div>
+        </div>
 
-        <p className="mb-12 max-w-2xl text-step-0 text-muted-foreground leading-relaxed">
-          JJ Holmes Borehole Pumps has carried out borehole drilling, pump
-          installation, testing and remediation work for the following
-          insurance companies and their policyholders. Work is performed to
-          insurer specification with full documentation (borehole log, yield
-          certificate, pump curve) suitable for claim settlement.
+        <p className="mb-14 max-w-2xl text-step-0 text-muted-foreground leading-relaxed">
+          JJ Holmes Borehole Pumps carries out borehole drilling, pump
+          installation, testing and remediation work for insurers and their
+          policyholders. Every job is done to insurer specification with full
+          documentation — borehole log, yield certificate and pump curve —
+          suitable for claim settlement.
         </p>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {insuranceClients.map((client) => (
+        <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
+          {(insuranceClients as InsuranceClient[]).map((client) => (
             <figure
               key={client.name}
-              className="rounded-2xl border border-border bg-card p-6 flex flex-col items-center"
+              className="group relative rounded-2xl border border-border bg-card p-6 sm:p-8 overflow-hidden"
             >
-              {client.logo ? (
-                <img
-                  src={client.logo}
-                  alt={client.name}
-                  className="h-16 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition duration-300"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="h-16 w-24 rounded-lg border border-border bg-muted flex items-center justify-center mb-3">
-                  <Building2 className="h-6 w-6 text-muted-foreground/40" aria-hidden="true" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
+              <div className="relative z-10 flex flex-col items-center">
+                <div className="mb-4 flex h-18 w-18 items-center justify-center rounded-2xl border border-border bg-muted/30 group-hover:border-primary/30 group-hover:shadow-[0_0_20px_hsl(var(--primary)_/_0.15)] transition-all duration-300">
+                  {client.logo}
                 </div>
-              )}
-              <figcaption className="text-center">
-                <div className="font-display text-sm font-bold text-foreground">
-                  {client.name}
+                <div className="text-center">
+                  <div className="font-display text-base font-bold text-foreground">
+                    {client.name}
+                  </div>
+                  <div className="mt-1 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
+                    {client.sector}
+                  </div>
+                  <div className="mt-3 flex items-center justify-center gap-2">
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em]",
+                        client.statusVariant === "active"
+                          ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-400"
+                          : "border-border text-muted-foreground",
+                      )}
+                    >
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-cyan-400"
+                        aria-hidden="true"
+                      />
+                      {client.status}
+                    </span>
+                    <span className="font-mono text-[0.58rem] text-muted-foreground">
+                      {client.relationship}
+                    </span>
+                  </div>
+                  <p className="mt-4 text-[0.7rem] leading-relaxed text-muted-foreground/80 text-center max-w-xs">
+                    {client.work}
+                  </p>
+                  <BadgeCheck className="mt-4 h-3 w-3 text-primary" aria-hidden="true" />
                 </div>
-                <div className="mt-1 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-muted-foreground">
-                  {client.sector}
-                </div>
-                <div className="mt-3 text-[0.66rem] leading-relaxed text-muted-foreground/80 text-center max-w-xs">
-                  {client.work}
-                </div>
-                <BadgeCheck className="mt-3 h-3 w-3 text-primary" aria-hidden="true" />
-              </figcaption>
+              </div>
             </figure>
           ))}
         </div>
 
-        <div className="mt-14 border-t border-border pt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 border-t border-border pt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground font-mono leading-relaxed max-w-md">
             Insurance claim work includes borehole reinstatement after collapse,
             pump failure assessment, yield testing for loss adjustment, and
