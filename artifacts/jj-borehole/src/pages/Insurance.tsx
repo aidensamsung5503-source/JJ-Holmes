@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, FileText, ShieldCheck, BadgeCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck, BadgeCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /*

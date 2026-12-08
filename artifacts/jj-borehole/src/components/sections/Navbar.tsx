@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 
 const navLinks = [
   { name: "Services", href: "#services", page: false },
@@ -25,6 +25,7 @@ export function Navbar() {
   const [progress, setProgress] = useState(0);
   const [clock, setClock] = useState("SAST · --:--:--");
   const logoSrc = `${import.meta.env.BASE_URL}logo-light.png`;
+  const [, navigate] = useLocation();
 
   useEffect(() => {
     const tick = () => {
@@ -171,7 +172,10 @@ export function Navbar() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      onClick={() => setOpen(false)}
+                      onClick={() => {
+                        setOpen(false);
+                        navigate(link.href);
+                      }}
                       className="border-b border-border/60 py-3 text-left text-base font-medium text-foreground hover:text-foreground"
                     >
                       {link.name}

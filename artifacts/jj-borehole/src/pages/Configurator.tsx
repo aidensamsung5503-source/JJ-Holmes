@@ -228,20 +228,20 @@ export default function Configurator() {
                       { label: "Power", value: result.power, icon: Sun },
                       { label: "Storage tank", value: result.tank, icon: Waves },
                       { label: "Casing", value: result.casing, icon: Gauge },
-                    ].map((item) => (
-                      <div
-                        key={item.label}
-                        className="flex flex-col gap-1.5"
-                      >
-                        <dt className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-muted-foreground">
-                          {item.label}
-                        </dt>
-                        <dd className="font-display text-sm font-bold leading-tight text-foreground">
-                          {item.value}
-                        </dd>
-                        <item.icon className="h-4 w-4 shrink-0 text-primary/30" aria-hidden="true" />
-                      </div>
-                    ))}
+                    ].map((item) => {
+                      const Icon = item.icon as React.ComponentType<any>;
+                      return (
+                        <div key={item.label} className="flex flex-col gap-1.5">
+                          <dt className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-muted-foreground">
+                            {item.label}
+                          </dt>
+                          <dd className="font-display text-sm font-bold leading-tight text-foreground">
+                            {item.value}
+                          </dd>
+                          <Icon className="h-4 w-4 shrink-0 text-primary/30" aria-hidden="true" />
+                        </div>
+                      );
+                    })}
                   </dl>
 
                   <p className="mt-5 text-xs text-muted-foreground/70 font-mono leading-relaxed">
