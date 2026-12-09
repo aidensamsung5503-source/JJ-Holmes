@@ -1,22 +1,31 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # JJ Holmes Borehole Pumps — Apache / LiteSpeed config
-# Upload this file next to index.html (Afrihost shared hosting, public_html).
+# Domain: jjholmesboreholepumps.co.za (Afrihost shared hosting, cPanel)
+# Upload this file next to index.html, inside public_html.
 # ─────────────────────────────────────────────────────────────────────────────
 
 Options -MultiViews
 DirectoryIndex index.html
 
-# Keep ACME / AutoSSL validation reachable no matter what.
-RewriteEngine On
-RewriteRule ^\.well-known/ - [L]
-
-# ── Single-page app routing ──────────────────────────────────────────────────
-# Real files (assets, images, sitemap) are served directly. Anything else
-# (/privacy, /terms, /configurator, /insurance) loads the app shell, so deep
-# links work without a 404.
 <IfModule mod_rewrite.c>
+  RewriteEngine On
   RewriteBase /
 
+  # ACME / AutoSSL validation must never be redirected, or renewals fail.
+  RewriteRule ^\.well-known/ - [L]
+
+  # ── One canonical origin ──────────────────────────────────────────────────
+  # Force HTTPS and drop the www. prefix. SSL is already active on this
+  # account, so this is safe; if the certificate ever lapses, comment these
+  # three lines out until it is reissued.
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://jjholmesboreholepumps.co.za%{REQUEST_URI} [L,R=301]
+
+  # ── Single-page app routing ───────────────────────────────────────────────
+  # Real files (assets, images, sitemap) are served directly. Anything else
+  # (/privacy, /terms, /configurator, /insurance) loads the app shell, so deep
+  # links work without a 404.
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
@@ -52,12 +61,3 @@ RewriteRule ^\.well-known/ - [L]
   AddOutputFilterByType DEFLATE application/javascript application/json
   AddOutputFilterByType DEFLATE application/xml image/svg+xml
 </IfModule>
-
-# ── Optional: force HTTPS ────────────────────────────────────────────────────
-# Uncomment only AFTER the SSL certificate is active (Afrihost → SSL/TLS),
-# otherwise the site will loop or fail to load.
-#
-# <IfModule mod_rewrite.c>
-#   RewriteCond %{HTTPS} !=on
-#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-# </IfModule>
