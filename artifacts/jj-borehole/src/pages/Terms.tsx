@@ -57,7 +57,7 @@ export default function Terms() {
           <h2 className="font-display text-step-2 font-bold text-foreground">Contact</h2>
           <p>
             Questions about these terms:{" "}
-            <a href="mailto:info@jjholmes.co.za" className="text-primary hover:underline">info@jjholmes.co.za</a>
+            <a href="mailto:william@jjholmesboreholepumps.co.za" className="text-primary hover:underline">william@jjholmesboreholepumps.co.za</a>
           </p>
         </div>
       </div>

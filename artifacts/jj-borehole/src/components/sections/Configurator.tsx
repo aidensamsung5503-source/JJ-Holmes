@@ -282,7 +282,7 @@ export function ConfiguratorSection() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="mailto:jjholmesboreholepumps@co.za"
+                  href="mailto:william@jjholmesboreholepumps.co.za"
                   className="btn-outline inline-flex h-11 items-center justify-center px-5 text-sm"
                 >
                   Email instead

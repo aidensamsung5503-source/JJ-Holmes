@@ -67,11 +67,11 @@ export function Faq() {
                 Speak to a specialist
               </p>
               <a
-                href="mailto:info@jjholmes.co.za"
-                className="mt-2 flex items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-primary"
+                href="mailto:william@jjholmesboreholepumps.co.za"
+                className="mt-2 flex items-center gap-2.5 break-all text-sm text-muted-foreground transition-colors hover:text-primary"
               >
-                <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
-                info@jjholmes.co.za
+                <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                william@jjholmesboreholepumps.co.za
               </a>
               <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
                 Mon–Fri 07:00–17:00 · Sat 08:00–13:00 · 24/7 emergency line

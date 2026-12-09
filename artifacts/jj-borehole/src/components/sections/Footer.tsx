@@ -29,8 +29,8 @@ const contactItems = [
   },
   {
     icon: Mail,
-    label: "info@jjholmes.co.za",
-    href: "mailto:info@jjholmes.co.za",
+    label: "william@jjholmesboreholepumps.co.za",
+    href: "mailto:william@jjholmesboreholepumps.co.za",
     external: false,
   },
 ] as const;
@@ -73,7 +73,7 @@ export function Footer() {
               WhatsApp us
             </a>
             <a
-              href="mailto:info@jjholmes.co.za"
+              href="mailto:william@jjholmesboreholepumps.co.za"
               className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 bg-white/[0.06] px-5 text-sm font-semibold text-foreground transition-colors hover:border-[hsl(168_55%_64%)] hover:bg-white/[0.12]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />

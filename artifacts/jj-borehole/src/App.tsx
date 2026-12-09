@@ -10,8 +10,34 @@ import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import Configurator from "@/pages/Configurator";
 import Insurance from "@/pages/Insurance";
+import ComingSoon from "@/pages/ComingSoon";
 
 const queryClient = new QueryClient();
+
+/**
+ * SITE LAUNCH SWITCH
+ * ------------------
+ * true  → the public site opens on the premium "Coming Soon" page.
+ * false → the full website renders normally.
+ *
+ * While it is true, the full site stays reachable at `?site=1`
+ * (the "View full site" link on the placeholder points there), and the
+ * single-file offline export always renders the full site.
+ *
+ * Flip this one line when the Google Business profile is sorted and you're
+ * ready to go live.
+ */
+const SHOW_COMING_SOON = true;
+
+/** Escape hatch so the owner can inspect the finished site before launch. */
+function isFullSiteRequested() {
+  if (typeof window === "undefined") return false;
+  try {
+    return new URLSearchParams(window.location.search).get("site") === "1";
+  } catch {
+    return false;
+  }
+}
 
 // GitHub Pages serves 404.html for client-side routes (/privacy, /terms);
 // public/404.html stashes the deep link here. Restore it before the router
@@ -49,6 +75,10 @@ function App() {
     typeof window !== "undefined" &&
     (window as unknown as { __JJ_SINGLE_FILE__?: boolean }).__JJ_SINGLE_FILE__ === true;
 
+  // Offline export and `?site=1` always show the real site; the placeholder is
+  // only for the public URL while the launch switch is on.
+  const showComingSoon = SHOW_COMING_SOON && !isFilePreview && !isFullSiteRequested();
+
   useEffect(() => {
     if (!isFilePreview) return;
     // Neutralise internal route links (privacy/terms) in the offline preview.
@@ -75,9 +105,11 @@ function App() {
       >
         Skip to content
       </a>
-      <Preloader />
+      {!showComingSoon && <Preloader />}
       <TooltipProvider>
-        {isFilePreview ? (
+        {showComingSoon ? (
+          <ComingSoon />
+        ) : isFilePreview ? (
           <Home />
         ) : (
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>

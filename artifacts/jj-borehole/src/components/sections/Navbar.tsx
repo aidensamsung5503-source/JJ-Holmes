@@ -203,11 +203,11 @@ export function Navbar() {
                     WhatsApp the team
                   </a>
                   <a
-                    href="mailto:info@jjholmes.co.za"
+                    href="mailto:william@jjholmesboreholepumps.co.za"
                     className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 py-3 text-sm font-medium text-foreground"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span className="break-all">info@jjholmes.co.za</span>
+                    <span className="break-all">william@jjholmesboreholepumps.co.za</span>
                   </a>
                   <div className="flex items-center gap-2.5 px-1 py-1 text-xs text-muted-foreground">
                     <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />

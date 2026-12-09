@@ -157,13 +157,13 @@ export function Quote() {
                 WhatsApp the team
               </a>
               <a
-                href="mailto:info@jjholmes.co.za"
-                className="flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-primary"
+                href="mailto:william@jjholmesboreholepumps.co.za"
+                className="flex min-w-0 items-center gap-3 break-all text-sm font-medium text-foreground transition-colors hover:text-primary"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/[0.07] text-primary">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/[0.07] text-primary">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </span>
-                info@jjholmes.co.za
+                william@jjholmesboreholepumps.co.za
               </a>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-foreground/70">

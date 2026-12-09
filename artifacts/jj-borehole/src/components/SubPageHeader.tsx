@@ -50,8 +50,8 @@ export function SubPageFooter() {
           © {year} JJ Holmes Borehole Pumps · Edenvale, Gauteng
         </p>
         <div className="flex items-center gap-5 text-xs text-muted-foreground">
-          <a href="mailto:jjholmesboreholepumps@co.za" className="transition-colors hover:text-foreground">
-            jjholmesboreholepumps@co.za
+          <a href="mailto:william@jjholmesboreholepumps.co.za" className="transition-colors hover:text-foreground">
+            william@jjholmesboreholepumps.co.za
           </a>
           <Link href="/privacy" className="transition-colors hover:text-foreground">
             Privacy
