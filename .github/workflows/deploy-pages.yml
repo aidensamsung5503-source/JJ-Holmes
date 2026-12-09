@@ -46,3 +46,54 @@ jobs:
           publish_dir: artifacts/jj-borehole/dist/public
           force_orphan: true
           enable_jekyll: false
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Same push, deployed to the Afrihost shared hosting account (root domain,
+  # so BASE_PATH is "/" rather than the /JJ-Holmes/ subpath GitHub Pages needs).
+  # Flip VITE_SHOW_COMING_SOON to "false" to publish the full site there.
+  # ───────────────────────────────────────────────────────────────────────────
+  deploy-afrihost:
+    runs-on: ubuntu-latest
+
+    env:
+      BASE_PATH: /
+      NODE_ENV: production
+      VITE_SHOW_COMING_SOON: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build for root domain
+        run: pnpm --filter @workspace/jj-borehole run build
+
+      - name: Publish to Afrihost over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.AFRIHOST_FTP_SERVER }}
+          username: ${{ secrets.AFRIHOST_FTP_USERNAME }}
+          password: ${{ secrets.AFRIHOST_FTP_PASSWORD }}
+          protocol: ftp
+          local-dir: ./artifacts/jj-borehole/dist/public/
+          server-dir: ./
+          timeout: 180000
+          log-level: standard
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/*.zip
