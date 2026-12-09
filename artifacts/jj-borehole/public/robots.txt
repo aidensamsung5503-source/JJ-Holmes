@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: /sitemap.xml
+
+# Google requires an absolute URL here — a relative path is ignored.
+Sitemap: https://jjholmesboreholepumps.co.za/sitemap.xml
