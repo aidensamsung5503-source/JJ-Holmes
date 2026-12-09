@@ -135,7 +135,7 @@ export function Services() {
                 area: "Gauteng",
                 title: "2-hour emergency response",
                 detail: "Full drilling, pumps, solar and maintenance, with priority dispatch.",
-                places: "Johannesburg · Sandton · Pretoria · Midrand · Ekurhuleni · Edenvale",
+                places: "Johannesburg · Sandton · Pretoria · Midrand · Ekurhuleni · Alberton",
                 solid: true,
                 accent: "bg-primary",
               },

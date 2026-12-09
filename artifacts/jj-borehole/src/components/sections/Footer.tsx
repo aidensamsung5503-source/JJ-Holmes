@@ -92,7 +92,7 @@ export function Footer() {
               className="h-24 w-auto object-contain transition-transform duration-300 hover:scale-[1.05]"
             />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-foreground/80">
-              Borehole drilling, pump systems and solar water infrastructure for homes, farms and
+              Borehole drilling, pump systems and solar-powered water systems for homes, farms and
               businesses since 1984.
             </p>
             <p className="mt-5 border-t border-white/10 pt-4 font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.12em] text-foreground/70">
@@ -160,9 +160,7 @@ export function Footer() {
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>
-                  47 Van Riebeeck Ave
-                  <br />
-                  Edenvale, 1609
+                  Alberton, Gauteng
                 </span>
               </li>
               <li className="flex items-start gap-3 text-foreground/70">

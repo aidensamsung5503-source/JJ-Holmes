@@ -169,7 +169,7 @@ export function Quote() {
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-foreground/70">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </span>
-                47 Van Riebeeck Ave, Edenvale, 1609
+                Alberton, Gauteng
               </div>
             </div>
           </div>

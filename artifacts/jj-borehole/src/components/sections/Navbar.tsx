@@ -211,7 +211,7 @@ export function Navbar() {
                   </a>
                   <div className="flex items-center gap-2.5 px-1 py-1 text-xs text-muted-foreground">
                     <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    47 Van Riebeeck Ave, Edenvale, 1609
+                    Alberton, Gauteng
                   </div>
                 </div>
 

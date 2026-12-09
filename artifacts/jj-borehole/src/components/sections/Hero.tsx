@@ -34,10 +34,10 @@ export function Hero() {
             <motion.p
               {...fadeUp}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="inline-flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted-foreground"
+              className="inline-flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-muted-foreground sm:text-[0.68rem] sm:tracking-[0.2em]"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true" />
-              Est. 1984 · Gauteng & surrounds
+              Est. 1984 · Alberton, Gauteng &amp; surroundings
             </motion.p>
 
             <motion.h1
@@ -56,7 +56,7 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.12, ease: "easeOut" }}
               className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-muted-foreground"
             >
-              Borehole drilling, premium pump installations and solar water systems for homes,
+              Borehole drilling, premium pump installations and solar-powered water systems for homes,
               farms and businesses. One specialist team, from the first survey to lifelong
               maintenance. Based in Gauteng, we keep the whole water system — survey, drill, pump
               and solar — under one roof across Gauteng and surrounding areas.

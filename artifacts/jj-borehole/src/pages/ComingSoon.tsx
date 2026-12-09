@@ -59,10 +59,10 @@ export default function ComingSoon() {
               alt="JJ Holmes Borehole Pumps (Pty) Ltd"
               width={710}
               height={314}
-              className="h-[46px] w-auto"
+              className="h-14 w-auto object-contain sm:h-20"
             />
           </a>
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground backdrop-blur">
+          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card/60 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground backdrop-blur">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-50" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
@@ -73,9 +73,9 @@ export default function ComingSoon() {
 
         {/* centre */}
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <div className="mb-6 inline-flex items-center gap-2.5 font-mono text-[0.66rem] uppercase tracking-[0.22em] text-muted-foreground">
-            <span className="h-px w-8 bg-gradient-to-r from-transparent to-primary" aria-hidden="true" />
-            Est. 1984 · Gauteng &amp; surrounds
+          <div className="mb-6 inline-flex items-center gap-2.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground sm:text-[0.66rem] sm:tracking-[0.22em]">
+            <span className="h-px w-6 bg-gradient-to-r from-transparent to-primary sm:w-8" aria-hidden="true" />
+            <span className="hidden sm:inline">Est. 1984 · </span>Alberton, Gauteng &amp; surroundings
           </div>
 
           <h1 className="max-w-[16ch] font-display text-[clamp(2.15rem,7.5vw,5.4rem)] font-extrabold leading-[1] tracking-[-0.03em]">
@@ -86,12 +86,14 @@ export default function ComingSoon() {
           </h1>
 
           <p className="mt-6 max-w-[52ch] text-[clamp(1rem,1.4vw,1.15rem)] leading-relaxed text-muted-foreground">
-            JJ Holmes Borehole Pumps is rebuilding its home online. Same family
-            team, same four decades of experience —{" "}
+            JJ Holmes Borehole Pumps is rebuilding its home online. Four decades
+            of family-run experience —{" "}
             <strong className="font-semibold text-[hsl(38,25%,82%)]">
-              premium borehole drilling, pump systems and solar water
+              borehole drilling, pump installations and solar-powered water
+              systems
             </strong>{" "}
-            across Gauteng and surrounding areas. The new site lands shortly.
+            for homes, farms and businesses across Gauteng. The new site lands
+            shortly.
           </p>
 
           {/* contacts */}
@@ -171,7 +173,7 @@ export default function ComingSoon() {
 
         {/* footer */}
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-muted-foreground/70">
-          <span>© {new Date().getFullYear()} JJ Holmes Borehole Pumps · Edenvale, Gauteng</span>
+          <span>© {new Date().getFullYear()} JJ Holmes Borehole Pumps · Alberton, Gauteng</span>
           <span>Site launching soon</span>
         </footer>
       </div>

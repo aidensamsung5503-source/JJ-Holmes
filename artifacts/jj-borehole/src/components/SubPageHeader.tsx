@@ -47,7 +47,7 @@ export function SubPageFooter() {
     <footer className="border-t border-border bg-background">
       <div className="section-container flex flex-col items-center justify-between gap-3 py-8 sm:flex-row">
         <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
-          © {year} JJ Holmes Borehole Pumps · Edenvale, Gauteng
+          © {year} JJ Holmes Borehole Pumps · Alberton, Gauteng
         </p>
         <div className="flex items-center gap-5 text-xs text-muted-foreground">
           <a href="mailto:william@jjholmesboreholepumps.co.za" className="transition-colors hover:text-foreground">
