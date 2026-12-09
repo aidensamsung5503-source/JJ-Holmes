@@ -24,10 +24,13 @@ const queryClient = new QueryClient();
  * (the "View full site" link on the placeholder points there), and the
  * single-file offline export always renders the full site.
  *
- * Flip this one line when the Google Business profile is sorted and you're
+ * Flip this one switch when the Google Business profile is sorted and you're
  * ready to go live.
- */
-const SHOW_COMING_SOON = true;
+ *
+ * Build-time override: `VITE_SHOW_COMING_SOON=false` (PowerShell:
+ * `$env:VITE_SHOW_COMING_SOON="false"`) produces a live build without
+ * editing code. Unset means "on", i.e. the public placeholder. */
+const SHOW_COMING_SOON = import.meta.env.VITE_SHOW_COMING_SOON !== "false";
 
 /** Owner-only preview key for `?site=1&preview=…` while the gate is up. */
 const OWNER_PREVIEW_KEY = "1984";
