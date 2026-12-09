@@ -97,3 +97,6 @@ jobs:
             **/.git*/**
             **/node_modules/**
             **/*.zip
+            # GitHub Pages needs 404.html for deep links; Apache handles them
+            # with the rewrite above, and the file hardcodes the /JJ-Holmes/ path.
+            **/404.html

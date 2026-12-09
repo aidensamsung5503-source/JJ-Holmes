@@ -61,3 +61,16 @@ DirectoryIndex index.html
   AddOutputFilterByType DEFLATE application/javascript application/json
   AddOutputFilterByType DEFLATE application/xml image/svg+xml
 </IfModule>
+
+# ── Block deployment and server internals ────────────────────────────────────
+# The FTP deploy keeps a sync manifest in the web root; it should not be
+# readable from the internet.
+<FilesMatch "^(\.ftp-deploy-sync-state\.json|\.ftpquota|\.user\.ini|php\.ini)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
