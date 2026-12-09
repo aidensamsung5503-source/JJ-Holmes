@@ -29,13 +29,25 @@ const queryClient = new QueryClient();
  */
 const SHOW_COMING_SOON = true;
 
-/** Escape hatch so the owner can inspect the finished site before launch. */
-function isFullSiteRequested() {
-  if (typeof window === "undefined") return false;
+/** Owner-only preview key for `?site=1&preview=…` while the gate is up. */
+const OWNER_PREVIEW_KEY = "1984";
+
+type SiteMode = "public" | "gate" | "full";
+
+/**
+ * Resolve what the URL asks for:
+ *   no params            → the public Coming Soon page
+ *   ?site=1              → the preloader gate, which stalls at 99% (no site)
+ *   ?site=1&preview=KEY  → the real site, for the owner only
+ */
+function requestedSiteMode(): SiteMode {
+  if (typeof window === "undefined") return "public";
   try {
-    return new URLSearchParams(window.location.search).get("site") === "1";
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("site") !== "1") return "public";
+    return params.get("preview") === OWNER_PREVIEW_KEY ? "full" : "gate";
   } catch {
-    return false;
+    return "public";
   }
 }
 
@@ -75,9 +87,11 @@ function App() {
     typeof window !== "undefined" &&
     (window as unknown as { __JJ_SINGLE_FILE__?: boolean }).__JJ_SINGLE_FILE__ === true;
 
-  // Offline export and `?site=1` always show the real site; the placeholder is
-  // only for the public URL while the launch switch is on.
-  const showComingSoon = SHOW_COMING_SOON && !isFilePreview && !isFullSiteRequested();
+  // Offline export always shows the real site. Online, the placeholder is
+  // public until the launch switch flips; `?site=1` only reaches the gate.
+  const mode: SiteMode =
+    isFilePreview || !SHOW_COMING_SOON ? "full" : requestedSiteMode();
+  const showComingSoon = mode === "public";
 
   useEffect(() => {
     if (!isFilePreview) return;
@@ -105,9 +119,11 @@ function App() {
       >
         Skip to content
       </a>
-      {!showComingSoon && <Preloader />}
+      {mode === "full" && <Preloader />}
       <TooltipProvider>
-        {showComingSoon ? (
+        {mode === "gate" ? (
+          <Preloader stalled />
+        ) : showComingSoon ? (
           <ComingSoon />
         ) : isFilePreview ? (
           <Home />

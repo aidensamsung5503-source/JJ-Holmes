@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -261,11 +262,16 @@ function BoreholeCore({ progress }: { progress: number }) {
  * Full-screen boot sequence shown before the site renders. It is purely
  * cosmetic: it self-dismisses after a short, fixed sequence and never blocks
  * the page beneath it (which has already mounted).
+ *
+ * `stalled` turns it into the pre-launch gate: the sequence climbs to 99%,
+ * hangs, then reports a failed connection instead of lifting. Nothing behind it
+ * is mounted, so the unlaunched site cannot be reached this way.
  */
-export default function Preloader() {
+export default function Preloader({ stalled = false }: { stalled?: boolean }) {
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
   const [done, setDone] = useState(false);
+  const [failed, setFailed] = useState(false);
   const clock = useSastClock();
 
   // Drive the boot progress. Reduced-motion only trims the decorative layers
@@ -278,8 +284,11 @@ export default function Preloader() {
 
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / BOOT_MS);
-      setProgress(Math.min(100, Math.round(bootProgress(t))));
+      const raw = bootProgress(t);
+      // In gate mode the bar stops just short of the finish line, for good.
+      setProgress(stalled ? Math.min(99, Math.round(raw)) : Math.min(100, Math.round(raw)));
       if (t < 1) raf = requestAnimationFrame(tick);
+      else if (stalled) hold = window.setTimeout(() => setFailed(true), reduced ? 450 : 1200);
       else hold = window.setTimeout(() => setExiting(true), reduced ? 350 : HOLD_MS);
     };
 
@@ -288,7 +297,7 @@ export default function Preloader() {
       cancelAnimationFrame(raf);
       window.clearTimeout(hold);
     };
-  }, []);
+  }, [stalled]);
 
   // Lock page scroll while the curtain is up.
   useEffect(() => {
@@ -311,8 +320,11 @@ export default function Preloader() {
 
   if (done) return null;
 
-  const status = [...STATUS_STEPS].reverse().find((s) => progress >= s.at) ?? STATUS_STEPS[0];
-  const filled = Math.round((progress / 100) * SEGMENTS);
+  const gateFailed = stalled && failed;
+  const status = gateFailed
+    ? { at: 99, label: "Site clearance denied · not yet public" }
+    : ([...STATUS_STEPS].reverse().find((s) => progress >= s.at) ?? STATUS_STEPS[0]);
+  const filled = Math.floor((progress / 100) * SEGMENTS);
   const struck = progress === 100;
 
   return (
@@ -325,13 +337,18 @@ export default function Preloader() {
         exiting && "-translate-y-full",
       )}
     >
-      <span className="sr-only">Loading JJ Holmes Borehole Pumps…</span>
+      <span className="sr-only">
+        {gateFailed
+          ? "The full JJ Holmes site is not live yet."
+          : "Loading JJ Holmes Borehole Pumps…"}
+      </span>
 
       <div
         aria-hidden="true"
         className={cn(
-          "relative flex h-full flex-col transition-opacity duration-300",
+          "relative flex h-full flex-col transition-all duration-700",
           exiting && "opacity-0",
+          gateFailed && "pointer-events-none scale-[0.985] opacity-20 blur-[2px] saturate-50",
         )}
       >
         {/* ── Background layers ─────────────────────────────────── */}
@@ -361,15 +378,28 @@ export default function Preloader() {
             <span className="animate-[pl-flicker_6s_linear_infinite] text-[11px] tracking-[0.3em] text-white/80">
               JJ HOLMES
             </span>
-            <span>
-              Borehole Systems <span className="text-white/20">//</span> Boot
+            <span className="whitespace-nowrap">
+              <span className="hidden sm:inline">
+                Borehole Systems <span className="text-white/20">//</span>{" "}
+              </span>
+              {stalled ? "Access" : "Boot"}
             </span>
           </div>
-          <div className="flex flex-col items-end gap-1 text-right">
+          <div className="flex flex-col items-end gap-1 whitespace-nowrap text-right">
             <span className="tabular-nums">SAST {clock}</span>
-            <span className="flex items-center gap-1.5 text-cyan-400/80">
-              <span className="h-1 w-1 animate-pulse rounded-full bg-cyan-400" />
-              System Online
+            <span
+              className={cn(
+                "flex items-center gap-1.5",
+                gateFailed ? "text-amber-400/90" : "text-cyan-400/80",
+              )}
+            >
+              <span
+                className={cn(
+                  "h-1 w-1 rounded-full",
+                  gateFailed ? "bg-amber-400" : "animate-pulse bg-cyan-400",
+                )}
+              />
+              {gateFailed ? "Access Restricted" : "System Online"}
             </span>
           </div>
         </header>
@@ -390,8 +420,10 @@ export default function Preloader() {
               <div className="flex items-end gap-2">
                 <span
                   className={cn(
-                    "font-display text-[clamp(3rem,10vh,5rem)] leading-[0.85] font-bold tracking-tightest tabular-nums transition-[text-shadow] duration-500",
+                    "font-display text-[clamp(3rem,10vh,5rem)] leading-[0.85] font-bold tracking-tightest tabular-nums transition-[text-shadow,color] duration-500",
                     struck && "[text-shadow:0_0_44px_rgba(34,211,238,0.45)]",
+                    gateFailed &&
+                      "animate-[pl-stall_0.6s_steps(2)_1] text-amber-300 [text-shadow:0_0_38px_rgba(251,191,36,0.35)]",
                   )}
                 >
                   {String(progress).padStart(3, "0")}
@@ -413,7 +445,13 @@ export default function Preloader() {
                     key={i}
                     className={cn(
                       "h-2 flex-1 transition-colors duration-150",
-                      i < filled ? (struck ? "bg-cyan-400" : "bg-amber-400") : "bg-white/10",
+                      i < filled
+                        ? struck
+                          ? "bg-cyan-400"
+                          : gateFailed
+                            ? "bg-amber-500/80"
+                            : "bg-amber-400"
+                        : "bg-white/10",
                     )}
                   />
                 ))}
@@ -430,11 +468,20 @@ export default function Preloader() {
               <div
                 className={cn(
                   "mt-4 inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.25em] transition-all duration-300",
-                  struck ? "border-cyan-400/60 text-cyan-300" : "border-white/10 text-white/25",
+                  struck
+                    ? "border-cyan-400/60 text-cyan-300"
+                    : gateFailed
+                      ? "border-amber-400/60 text-amber-300"
+                      : "border-white/10 text-white/25",
                 )}
               >
-                <span className={cn("h-1.5 w-1.5 rounded-full", struck ? "bg-cyan-400" : "bg-white/25")} />
-                {struck ? "Water Strike Confirmed" : "Awaiting Strike"}
+                <span
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full",
+                    struck ? "bg-cyan-400" : gateFailed ? "bg-amber-400" : "bg-white/25",
+                  )}
+                />
+                {struck ? "Water Strike Confirmed" : gateFailed ? "Access Locked · 099%" : "Awaiting Strike"}
               </div>
             </div>
           </div>
@@ -452,10 +499,62 @@ export default function Preloader() {
           </div>
           <div className="flex flex-col items-end gap-1">
             <span>Rev 2.6.0</span>
-            <span className="text-amber-400/60">JJH // Boot</span>
+            <span className="text-amber-400/60">{stalled ? "JJH // Gate" : "JJH // Boot"}</span>
           </div>
         </footer>
       </div>
+
+      {/* ── Gate failure panel ─────────────────────────────────── */}
+      {gateFailed && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center px-5 py-10">
+          <section
+            aria-label="The full site is not available yet"
+            className="w-full max-w-[26rem] rounded-2xl border border-amber-400/25 bg-[#071321]/95 p-6 text-center shadow-[0_40px_120px_-30px_rgba(0,0,0,0.95)] backdrop-blur-xl animate-[pl-rise_0.55s_cubic-bezier(0.16,1,0.3,1)_both] sm:p-7"
+          >
+            <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-amber-400/35 bg-amber-400/10 text-amber-300">
+              <Lock className="h-5 w-5" aria-hidden="true" />
+            </span>
+
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-amber-400">
+              Connection stalled · 099%
+            </p>
+
+            <h2 className="mt-2 font-display text-[1.55rem] font-bold leading-[1.15] tracking-tight text-white">
+              The full site isn&rsquo;t live yet.
+            </h2>
+
+            <p className="mt-2.5 text-[0.86rem] leading-relaxed text-white/55">
+              We&rsquo;re finishing the last checks before launch. For a quote today,
+              message the team — we answer 24/7.
+            </p>
+
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+              <a
+                href={import.meta.env.BASE_URL}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[hsl(168,50%,45%)] px-4 py-2.5 text-[0.82rem] font-semibold text-[hsl(215,40%,10%)] transition-colors hover:bg-[hsl(168,55%,55%)]"
+              >
+                Back to coming soon
+              </a>
+              <a
+                href="https://wa.me/27697823969?text=Hi%20JJ%20Holmes%2C%20I%27d%20like%20a%20borehole%20quote."
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-4 py-2.5 text-[0.82rem] font-semibold text-white/85 transition-colors hover:border-[hsl(168,55%,64%)] hover:bg-white/[0.1]"
+              >
+                WhatsApp the team
+              </a>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-4 font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/35 transition-colors hover:text-white/70"
+            >
+              Retry connection
+            </button>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
