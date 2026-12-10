@@ -48,17 +48,17 @@ jobs:
           enable_jekyll: false
 
   # ───────────────────────────────────────────────────────────────────────────
-  # Same push, deployed to the Afrihost shared hosting account (root domain,
-  # so BASE_PATH is "/" rather than the /JJ-Holmes/ subpath GitHub Pages needs).
-  # Flip VITE_SHOW_COMING_SOON to "false" to publish the full site there.
+  # Same push, deployed as a second GitHub Pages site showing the FULL website
+  # (instead of the Coming Soon placeholder). Useful for previewing changes
+  # before the Google Business profile is rebuilt and the site goes live.
   # ───────────────────────────────────────────────────────────────────────────
-  deploy-afrihost:
+  deploy-full-site:
     runs-on: ubuntu-latest
 
     env:
       BASE_PATH: /
       NODE_ENV: production
-      VITE_SHOW_COMING_SOON: "true"
+      VITE_SHOW_COMING_SOON: "false"
 
     steps:
       - name: Checkout repository
@@ -78,25 +78,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
-      - name: Build for root domain
+      - name: Build full site
         run: pnpm --filter @workspace/jj-borehole run build
 
-      - name: Publish to Afrihost over FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Publish full site to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          server: ${{ secrets.AFRIHOST_FTP_SERVER }}
-          username: ${{ secrets.AFRIHOST_FTP_USERNAME }}
-          password: ${{ secrets.AFRIHOST_FTP_PASSWORD }}
-          protocol: ftp
-          local-dir: ./artifacts/jj-borehole/dist/public/
-          server-dir: ./
-          timeout: 180000
-          log-level: standard
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            **/*.zip
-            # GitHub Pages needs 404.html for deep links; Apache handles them
-            # with the rewrite above, and the file hardcodes the /JJ-Holmes/ path.
-            **/404.html
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: full-site
+          publish_dir: artifacts/jj-borehole/dist/public
+          force_orphan: true
+          enable_jekyll: false
