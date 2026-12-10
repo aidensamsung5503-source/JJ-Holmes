@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages has no server-side rewrites: any client-side route
+      // (/privacy, /terms) lands here. Remember the deep link, then load the
+      // SPA shell — App.tsx restores the URL before React renders.
+      (function () {
+        var base = "/JJ-Holmes/";
+        var path = location.pathname + location.search;
+        try {
+          if (location.pathname.replace(/\/+$/, "") !== base.replace(/\/+$/, "")) {
+            sessionStorage.setItem("spa-redirect", path);
+          }
+        } catch (e) {}
+        location.replace(base);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
