@@ -484,6 +484,12 @@ footer[id] {
   --font-mono: 'JetBrains Mono', monospace;
   --radius: 0.5rem;
 
+  /* Content containers (referenced by the container/section-container utilities) */
+  --container-narrow: 760px;
+  --container-standard: 1280px;
+  --container-wide: 1440px;
+  --container-padding: clamp(1.25rem, 5vw, 4rem);
+
   /* Baseline grid */
   --baseline: 32px;
 
@@ -780,4 +786,14 @@ footer[id] {
     linear-gradient(hsl(var(--line-faint)) 1px, transparent 1px),
     linear-gradient(90deg, hsl(var(--line-faint)) 1px, transparent 1px);
   background-size: 96px 96px;
+}
+
+/* Hero — gradient shimmer sweeping through display text */
+@keyframes text-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="text-shimmer"] { animation: none !important; }
 }
