@@ -827,3 +827,131 @@ footer[id] {
 @media (prefers-reduced-motion: reduce) {
   [style*="partner-scroll"] { animation: none !important; }
 }
+
+/* ------------------------------------------------------------------ */
+/* THEME EXPLORER — owner-preview only. Activated via the floating     */
+/* switcher (?site=1&preview=1984); sets data-theme on <html>.         */
+/* ------------------------------------------------------------------ */
+
+/* EMBER — desert dusk: warm charcoal, brushed amber */
+[data-theme="ember"] {
+  --background: 20 16% 8%;
+  --foreground: 38 28% 90%;
+  --card: 20 13% 11%;
+  --card-foreground: 38 28% 90%;
+  --card-border: 24 16% 15%;
+  --border: 24 16% 15%;
+  --input: 22 12% 15%;
+  --line-hairline: 24 16% 12%;
+  --line-faint: 24 16% 18%;
+  --line-strong: 28 40% 45%;
+  --primary: 28 72% 52%;
+  --primary-foreground: 20 30% 8%;
+  --primary-border: 28 60% 46%;
+  --secondary: 24 55% 55%;
+  --secondary-foreground: 20 30% 8%;
+  --secondary-border: 24 45% 62%;
+  --muted: 22 12% 15%;
+  --muted-foreground: 26 10% 62%;
+  --accent: 28 60% 45%;
+  --accent-foreground: 20 30% 8%;
+  --accent-border: 28 50% 52%;
+  --ring: 28 72% 52%;
+  --chart-1: 28 72% 52%;
+  --chart-2: 24 55% 55%;
+  --chart-3: 38 45% 62%;
+  --chart-4: 20 30% 55%;
+  --chart-5: 38 30% 92%;
+}
+
+/* SIGNAL — graphite + safety orange: construction-site authority */
+[data-theme="signal"] {
+  --background: 220 9% 7%;
+  --foreground: 210 12% 88%;
+  --card: 220 8% 10%;
+  --card-foreground: 210 12% 88%;
+  --card-border: 220 8% 14%;
+  --border: 220 8% 14%;
+  --input: 220 8% 14%;
+  --line-hairline: 220 8% 11%;
+  --line-faint: 220 8% 16%;
+  --line-strong: 220 10% 45%;
+  --primary: 22 95% 53%;
+  --primary-foreground: 220 20% 8%;
+  --primary-border: 22 80% 46%;
+  --secondary: 200 15% 55%;
+  --secondary-foreground: 220 20% 8%;
+  --secondary-border: 200 12% 62%;
+  --muted: 220 8% 14%;
+  --muted-foreground: 220 8% 60%;
+  --accent: 22 80% 48%;
+  --accent-foreground: 220 20% 8%;
+  --accent-border: 22 70% 45%;
+  --ring: 22 95% 53%;
+  --chart-1: 22 95% 53%;
+  --chart-2: 200 15% 55%;
+  --chart-3: 22 70% 62%;
+  --chart-4: 210 12% 55%;
+  --chart-5: 210 12% 88%;
+}
+
+/* ALPINE — light editorial: paper, ink, deep pine-teal */
+[data-theme="alpine"] {
+  --background: 42 30% 96%;
+  --foreground: 215 30% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 30% 15%;
+  --card-border: 40 14% 86%;
+  --border: 40 14% 86%;
+  --input: 40 14% 88%;
+  --line-hairline: 40 14% 88%;
+  --line-faint: 40 12% 80%;
+  --line-strong: 215 20% 40%;
+  --primary: 172 55% 26%;
+  --primary-foreground: 42 30% 97%;
+  --primary-border: 172 45% 32%;
+  --secondary: 28 55% 48%;
+  --secondary-foreground: 0 0% 100%;
+  --secondary-border: 28 45% 55%;
+  --muted: 42 18% 91%;
+  --muted-foreground: 215 12% 42%;
+  --accent: 172 50% 30%;
+  --accent-foreground: 42 30% 97%;
+  --accent-border: 172 40% 36%;
+  --ring: 172 55% 26%;
+  --chart-1: 172 55% 26%;
+  --chart-2: 28 55% 48%;
+  --chart-3: 172 40% 38%;
+  --chart-4: 215 30% 40%;
+  --chart-5: 42 30% 80%;
+}
+
+/* Hero gradient — theme-driven */
+:root {
+  --grad-a: 168 50% 45%;
+  --grad-b: 168 65% 60%;
+  --grad-c: 190 50% 52%;
+}
+[data-theme="ember"] {
+  --grad-a: 28 72% 52%;
+  --grad-b: 38 80% 64%;
+  --grad-c: 24 60% 50%;
+}
+[data-theme="signal"] {
+  --grad-a: 22 95% 53%;
+  --grad-b: 38 95% 62%;
+  --grad-c: 200 30% 55%;
+}
+[data-theme="alpine"] {
+  --grad-a: 172 55% 26%;
+  --grad-b: 172 60% 38%;
+  --grad-c: 28 60% 44%;
+}
+
+/* Hero cinema scrim — follows theme (light themes scrim light) */
+:root {
+  --hero-scrim: 215 28% 7%;
+}
+[data-theme="alpine"] {
+  --hero-scrim: 42 30% 97%;
+}

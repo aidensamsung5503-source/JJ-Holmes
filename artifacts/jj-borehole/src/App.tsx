@@ -1,9 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { initSmoothScroll } from "@/lib/smooth-scroll";
+import { initExplorer, isExplorerAvailable } from "@/lib/theme-explorer";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import Preloader from "@/components/Preloader";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
@@ -101,6 +103,13 @@ function App() {
     initSmoothScroll();
   }, []);
 
+  // Theme explorer: pre-paint init already ran in main.tsx; mount the
+  // floating switcher only for the owner preview.
+  const [explorerOn, setExplorerOn] = useState(false);
+  useEffect(() => {
+    setExplorerOn(isExplorerAvailable());
+  }, []);
+
   useEffect(() => {
     if (!isFilePreview) return;
     // Neutralise internal route links (privacy/terms) in the offline preview.
@@ -143,6 +152,7 @@ function App() {
           </WouterRouter>
         )}
         <Toaster />
+        {explorerOn ? <ThemeSwitcher /> : null}
       </TooltipProvider>
     </QueryClientProvider>
   );

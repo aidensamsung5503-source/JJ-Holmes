@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import {
   motion,
   useMotionValue,
@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { scrollToId } from "@/lib/smooth-scroll";
+import { currentHeroLayout, type HeroLayout } from "@/lib/theme-explorer";
 
 const credentials = ["SABS 10299", "SANS 241", "DWS registered", "CIDB Grade 4"];
 
@@ -67,7 +68,7 @@ function KineticLine({
           <motion.span
             className={`inline-block will-change-transform ${
               gradient
-                ? "bg-[linear-gradient(100deg,hsl(168,50%,45%)_0%,hsl(168,65%,60%)_35%,hsl(190,50%,52%)_55%,hsl(168,50%,45%)_100%)] bg-[length:200%_auto] bg-clip-text text-transparent [animation:text-shimmer_6s_ease-in-out_infinite] motion-reduce:animate-none"
+                ? "bg-[linear-gradient(100deg,hsl(var(--grad-a))_0%,hsl(var(--grad-b))_35%,hsl(var(--grad-c))_55%,hsl(var(--grad-a))_100%)] bg-[length:200%_auto] bg-clip-text text-transparent [animation:text-shimmer_6s_ease-in-out_infinite] motion-reduce:animate-none"
                 : ""
             }`}
             style={{ transformOrigin: "50% 100%" }}
@@ -174,12 +175,24 @@ function HeroParticles() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero — full-bleed cinematic                                        */
+/* Hero — full-bleed cinematic (default) or split editorial (owner     */
+/* theme-explorer toggle). Both share the same motion language.        */
 /* ------------------------------------------------------------------ */
+
+function useHeroLayout(): HeroLayout {
+  const [layout, setLayout] = useState<HeroLayout>(() => currentHeroLayout());
+  useEffect(() => {
+    const on = (e: Event) => setLayout((e as CustomEvent<HeroLayout>).detail);
+    window.addEventListener("jj-hero-change", on);
+    return () => window.removeEventListener("jj-hero-change", on);
+  }, []);
+  return layout;
+}
 
 export function Hero() {
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const layout = useHeroLayout();
 
   const go = (id: string) => scrollToId(id);
 
@@ -259,6 +272,176 @@ export function Hero() {
           transition: { duration: 0.8, delay, ease: EASE_OUT_EXPO },
         };
 
+  const content = (
+    <>
+      <motion.p
+        {...fade(0.15)}
+        className="inline-flex items-center gap-3 rounded-full border border-border bg-background/60 px-4 py-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-muted-foreground backdrop-blur sm:text-[0.68rem] sm:tracking-[0.2em]"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true" />
+        Est. 1984 · Alberton, Gauteng &amp; surroundings
+      </motion.p>
+
+      <h1
+        id="hero-heading"
+        className="mt-7 font-display text-[2.9rem] font-bold leading-[1.02] tracking-tight text-foreground text-balance sm:text-[4rem] lg:text-[5.1rem]"
+      >
+        <KineticLine words={["Clean", "water,"]} lineIndex={0} />
+        <KineticLine words={["engineered", "to", "last."]} lineIndex={1} gradient className="mt-1" />
+      </h1>
+      <span className="sr-only">Clean water, engineered to last.</span>
+
+      <motion.p
+        {...fade(1.35)}
+        className="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-muted-foreground"
+      >
+        Borehole drilling, premium pump installations and solar-powered water
+        systems for homes, farms and businesses. One specialist team, from the
+        first survey to lifelong maintenance. Based in Gauteng, we keep the
+        whole water system — survey, drill, pump and solar — under one roof
+        across Gauteng and surrounding areas.
+      </motion.p>
+
+      <motion.div {...fade(1.5)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <motion.button
+          type="button"
+          onClick={() => go("quote")}
+          onMouseMove={btnMove}
+          onMouseLeave={btnLeave}
+          style={{ x: bsx, y: bsy }}
+          className="btn-primary h-12 gap-2 px-6 text-[0.95rem] will-change-transform"
+        >
+          Request a quote
+          <ArrowRight className="h-4 w-4" />
+        </motion.button>
+        <p className="m-0 inline-flex h-12 items-center gap-2.5 rounded-lg border border-primary/25 bg-primary/[0.07] px-4 text-[0.9rem] font-medium text-foreground/85 backdrop-blur">
+          <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-400" />
+          </span>
+          Available now
+        </p>
+      </motion.div>
+
+      <motion.ul {...fade(1.65)} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2">
+        {credentials.map((item) => (
+          <li
+            key={item}
+            className="flex items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground"
+          >
+            <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+            {item}
+          </li>
+        ))}
+      </motion.ul>
+    </>
+  );
+
+  /* ============ SPLIT — editorial two-column variant ============ */
+  if (layout === "split") {
+    return (
+      <section
+        ref={sectionRef}
+        id="home"
+        onMouseMove={onMouseMove}
+        onMouseLeave={onMouseLeave}
+        className="relative overflow-hidden bg-background pb-20 pt-32 lg:pb-28 lg:pt-40"
+        aria-labelledby="hero-heading"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(60% 55% at 85% 8%, hsl(190 60% 22% / 0.07) 0%, transparent 70%), radial-gradient(45% 40% at 0% 60%, hsl(28 35% 42% / 0.05) 0%, transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.4]"
+          style={{
+            backgroundImage:
+              "linear-gradient(hsl(168 40% 50% / 0.05) 1px, transparent 1px), linear-gradient(90deg, hsl(168 40% 50% / 0.05) 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+            maskImage:
+              "radial-gradient(ellipse 70% 60% at 30% 45%, #000 20%, transparent 78%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 70% 60% at 30% 45%, #000 20%, transparent 78%)",
+          }}
+        />
+        <HeroParticles />
+
+        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] items-center gap-14 px-6 pb-10 sm:px-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:px-16">
+          <motion.div
+            className="max-w-2xl"
+            style={{ x: reduce ? 0 : textX, y: reduce ? 0 : textY }}
+          >
+            {content}
+          </motion.div>
+
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.5, ease: EASE_OUT_EXPO }}
+            className="relative will-change-transform"
+            style={{
+              rotateX: reduce ? 0 : sceneRotX,
+              rotateY: reduce ? 0 : sceneRotY,
+              transformPerspective: 1000,
+            }}
+          >
+            <figure className="group relative rounded-[20px] bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-xs shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]">
+              <div className="relative overflow-hidden rounded-[19px] bg-muted">
+                <img
+                  src={`${import.meta.env.BASE_URL}images/borehole-cutaway.jpg`}
+                  alt="Solar borehole system cutaway: solar array and storage tank at ground level, borehole casing through soil and rock past the 60 metre water table to a submersible pump in the aquifer at 180 metres"
+                  width={1113}
+                  height={944}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="block w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+                <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/40" aria-hidden="true" />
+                <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
+                <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
+                <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-white/40" aria-hidden="true" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/5 to-transparent" aria-hidden="true" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
+                {!reduce ? (
+                  <motion.div
+                    className="absolute inset-y-0 w-[30%] mix-blend-overlay"
+                    style={{
+                      x: glareX,
+                      background:
+                        "linear-gradient(100deg, transparent, hsl(180 60% 80% / 0.16) 50%, transparent)",
+                    }}
+                  />
+                ) : null}
+              </div>
+            </figure>
+            <p
+              className="mt-3 text-center font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground/70"
+              aria-hidden="true"
+            >
+              Section A-A · scale 1:50
+            </p>
+          </motion.div>
+        </div>
+
+        <motion.button
+          type="button"
+          onClick={() => go("services")}
+          {...fade(2.1)}
+          className="group absolute bottom-7 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 text-muted-foreground transition-colors hover:text-primary"
+          aria-label="Scroll to services"
+        >
+          <ChevronDown className="h-5 w-5 animate-bounce motion-reduce:animate-none" />
+        </motion.button>
+      </section>
+    );
+  }
+
+  /* ============ CINEMA — full-bleed scene (default) ============ */
   return (
     <section
       ref={sectionRef}
@@ -302,21 +485,21 @@ export function Hero() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(92deg, hsl(215 28% 7%) 4%, hsl(215 28% 8% / 0.92) 30%, hsl(215 28% 9% / 0.55) 52%, transparent 78%)",
+                "linear-gradient(92deg, hsl(var(--hero-scrim)) 4%, hsl(var(--hero-scrim) / 0.92) 30%, hsl(var(--hero-scrim) / 0.55) 52%, transparent 78%)",
             }}
           />
           <div
             className="absolute inset-x-0 bottom-0 h-[46%]"
             style={{
               background:
-                "linear-gradient(180deg, transparent 0%, hsl(215 28% 7% / 0.4) 55%, hsl(215 24% 12%) 100%)",
+                "linear-gradient(180deg, transparent 0%, hsl(var(--background) / 0.4) 55%, hsl(var(--background)) 100%)",
             }}
           />
           <div
             className="absolute inset-x-0 top-0 h-28"
             style={{
               background:
-                "linear-gradient(180deg, hsl(215 28% 6% / 0.65), transparent)",
+                "linear-gradient(180deg, hsl(var(--background) / 0.65), transparent)",
             }}
           />
 
@@ -361,75 +544,7 @@ export function Hero() {
           className="max-w-3xl"
           style={{ x: reduce ? 0 : textX, y: reduce ? 0 : textY }}
         >
-          <motion.p
-            {...fade(0.15)}
-            className="inline-flex items-center gap-3 rounded-full border border-border bg-background/60 px-4 py-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-muted-foreground backdrop-blur sm:text-[0.68rem] sm:tracking-[0.2em]"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true" />
-            Est. 1984 · Alberton, Gauteng &amp; surroundings
-          </motion.p>
-
-          <h1
-            id="hero-heading"
-            className="mt-7 font-display text-[2.9rem] font-bold leading-[1.02] tracking-tight text-foreground text-balance sm:text-[4rem] lg:text-[5.1rem]"
-          >
-            <KineticLine words={["Clean", "water,"]} lineIndex={0} />
-            <KineticLine words={["engineered", "to", "last."]} lineIndex={1} gradient className="mt-1" />
-          </h1>
-          {/* real heading text for screen readers */}
-          <span className="sr-only">
-            Clean water, engineered to last.
-          </span>
-
-          <motion.p
-            {...fade(1.35)}
-            className="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-muted-foreground"
-          >
-            Borehole drilling, premium pump installations and solar-powered water
-            systems for homes, farms and businesses. One specialist team, from the
-            first survey to lifelong maintenance. Based in Gauteng, we keep the
-            whole water system — survey, drill, pump and solar — under one roof
-            across Gauteng and surrounding areas.
-          </motion.p>
-
-          <motion.div
-            {...fade(1.5)}
-            className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
-            <motion.button
-              type="button"
-              onClick={() => go("quote")}
-              onMouseMove={btnMove}
-              onMouseLeave={btnLeave}
-              style={{ x: bsx, y: bsy }}
-              className="btn-primary h-12 gap-2 px-6 text-[0.95rem] will-change-transform"
-            >
-              Request a quote
-              <ArrowRight className="h-4 w-4" />
-            </motion.button>
-            <p className="m-0 inline-flex h-12 items-center gap-2.5 rounded-lg border border-primary/25 bg-primary/[0.07] px-4 text-[0.9rem] font-medium text-foreground/85 backdrop-blur">
-              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-400" />
-              </span>
-              Available now
-            </p>
-          </motion.div>
-
-          <motion.ul
-            {...fade(1.65)}
-            className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2"
-          >
-            {credentials.map((item) => (
-              <li
-                key={item}
-                className="flex items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground"
-              >
-                <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </motion.ul>
+          {content}
         </motion.div>
       </motion.div>
 
