@@ -124,7 +124,7 @@ function Scene3D() {
     <div
       ref={wrap}
       data-scene3d
-      className="relative mx-auto mt-6 h-[420px] w-full max-w-5xl overflow-hidden rounded-[20px] border border-border bg-gradient-to-b from-[hsl(215_30%_9%)] to-[hsl(215_32%_6%)] shadow-[0_32px_64px_-32px_rgba(0,16,32,0.6)]"
+      className="relative mx-auto mt-6 h-[480px] w-full max-w-5xl overflow-hidden rounded-[20px] border border-border bg-gradient-to-b from-[hsl(215_30%_9%)] to-[hsl(215_32%_6%)] shadow-[0_32px_64px_-32px_rgba(0,16,32,0.6)]"
     >
       {nearView ? (
         <Suspense
