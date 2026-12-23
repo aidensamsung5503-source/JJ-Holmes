@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { scrollToId } from "@/lib/smooth-scroll";
 
 const navLinks = [
   { name: "Services", href: "#services", page: false },
@@ -16,7 +17,7 @@ const navLinks = [
 ];
 
 function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  scrollToId(id);
 }
 
 export function Navbar() {

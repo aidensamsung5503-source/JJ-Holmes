@@ -479,7 +479,7 @@ footer[id] {
   --chart-4: 28 45% 55%;
   --chart-5: 38 30% 92%;
 
-  --font-display: 'Syne', sans-serif;
+  --font-display: 'Clash Display', 'Syne', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --radius: 0.5rem;
@@ -796,4 +796,34 @@ footer[id] {
 
 @media (prefers-reduced-motion: reduce) {
   [class*="text-shimmer"] { animation: none !important; }
+}
+
+/* Clash Display - self-hosted (Fontshare), variable usage via static weights */
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-500.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-600.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-700.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+/* Partner marquee — infinite strip */
+@keyframes partner-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="partner-scroll"] { animation: none !important; }
 }

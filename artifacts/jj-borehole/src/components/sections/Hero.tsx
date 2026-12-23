@@ -11,6 +11,7 @@ import {
   type Variants,
 } from "framer-motion";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { scrollToId } from "@/lib/smooth-scroll";
 
 const credentials = ["SABS 10299", "SANS 241", "DWS registered", "CIDB Grade 4"];
 
@@ -180,8 +181,7 @@ export function Hero() {
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
 
-  const go = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const go = (id: string) => scrollToId(id);
 
   /* --- scroll dissolve: text lifts + fades, scene breathes outward --- */
   const { scrollYProgress } = useScroll({

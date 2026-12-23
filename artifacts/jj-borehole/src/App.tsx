@@ -3,6 +3,7 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { initSmoothScroll } from "@/lib/smooth-scroll";
 import Preloader from "@/components/Preloader";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
@@ -97,6 +98,10 @@ function App() {
   const showComingSoon = mode === "public";
 
   useEffect(() => {
+    initSmoothScroll();
+  }, []);
+
+  useEffect(() => {
     if (!isFilePreview) return;
     // Neutralise internal route links (privacy/terms) in the offline preview.
     const onClick = (event: MouseEvent) => {
@@ -106,7 +111,9 @@ function App() {
         event.preventDefault();
         event.stopPropagation();
         if (href.startsWith("#")) {
-          document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+          const target = href.slice(1);
+          const el = target ? document.getElementById(target) : null;
+          if (el) el.scrollIntoView({ behavior: "smooth" });
         }
       }
     };

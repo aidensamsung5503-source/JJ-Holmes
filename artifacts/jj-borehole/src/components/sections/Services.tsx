@@ -10,6 +10,9 @@ import {
   Wrench,
 } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { scrollToId, gsap, prefersReducedMotion } from "@/lib/smooth-scroll";
+import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
 
 const services = [
   {
@@ -57,8 +60,37 @@ const services = [
 ];
 
 export function Services() {
+  const root = useRef<HTMLElement>(null);
+
+  // Cards flip up out of the grid in sequence as the section enters view.
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      const cards = root.current?.querySelectorAll("#services [data-card]");
+      const grid = root.current?.querySelector(".grid.gap-5");
+      if (!cards?.length || !grid) return;
+
+      gsap.set(cards, { opacity: 0, y: 34, rotateX: -14, transformPerspective: 900 });
+      gsap.to(cards, {
+        opacity: 1,
+        y: 0,
+        rotateX: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: "expo.out",
+        scrollTrigger: { trigger: grid, start: "top 82%", once: true },
+      });
+    },
+    { scope: root },
+  );
+
   return (
-    <section id="services" className="bg-background py-20 lg:py-28" aria-labelledby="services-heading">
+    <section
+      ref={root}
+      id="services"
+      className="bg-background py-20 lg:py-28"
+      aria-labelledby="services-heading"
+    >
       <div className="section-container">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
@@ -72,7 +104,7 @@ export function Services() {
           />
           <button
             type="button"
-            onClick={() => document.getElementById("quote")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={() => scrollToId("quote")}
             className="btn-outline h-11 shrink-0 gap-2 px-5 text-sm"
           >
             Request an assessment
@@ -96,6 +128,7 @@ export function Services() {
           {services.map((service) => (
             <article
               key={service.title}
+              data-card
               className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)]"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/[0.07] text-primary">

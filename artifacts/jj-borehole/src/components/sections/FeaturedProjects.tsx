@@ -1,7 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { scrollToId, gsap, prefersReducedMotion } from "@/lib/smooth-scroll";
+import { useGSAP } from "@gsap/react";
 
 const projects = [
   {
@@ -46,8 +49,54 @@ const projects = [
 ];
 
 export function FeaturedProjects() {
+  const root = useRef<HTMLElement>(null);
+
+  // Cards rise in staggered, then drift at slightly different rates while
+  // scrolling — a quiet depth parallax across the three columns.
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      const grid = root.current?.querySelector(".grid.lg\\:grid-cols-3");
+      const cards = grid?.querySelectorAll("[data-card]");
+      if (!cards?.length) return;
+
+      gsap.set(cards, { opacity: 0, y: 40 });
+      gsap.to(cards, {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        stagger: 0.11,
+        ease: "expo.out",
+        scrollTrigger: { trigger: grid, start: "top 82%", once: true },
+      });
+
+      cards.forEach((card, i) => {
+        gsap.fromTo(
+          card,
+          { y: 0 },
+          {
+            y: (i - 1) * -34,
+            ease: "none",
+            scrollTrigger: {
+              trigger: grid,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          },
+        );
+      });
+    },
+    { scope: root },
+  );
+
   return (
-    <section id="projects" className="bg-background py-20 lg:py-28" aria-labelledby="projects-heading">
+    <section
+      ref={root}
+      id="projects"
+      className="bg-background py-20 lg:py-28"
+      aria-labelledby="projects-heading"
+    >
       <div className="section-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -65,7 +114,8 @@ export function FeaturedProjects() {
           {projects.map((project, index) => (
             <article
               key={project.title}
-              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card"
+              data-card
+              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card will-change-transform"
               style={{ borderTopColor: project.accent, borderTopWidth: 3 }}
             >
               <div className="flex flex-1 flex-col p-6">
@@ -125,7 +175,7 @@ export function FeaturedProjects() {
           </p>
           <button
             type="button"
-            onClick={() => document.getElementById("quote")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={() => scrollToId("quote")}
             className="btn-primary h-11 gap-2 px-5 text-sm"
           >
             Request a site assessment

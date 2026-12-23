@@ -1,8 +1,15 @@
 "use client";
 
+import { Suspense, lazy, useRef, useState, useEffect } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionHeading } from "./SectionHeading";
+import { scrollToId, gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/smooth-scroll";
+
+/* 3D scene is code-split — three.js only downloads when this section nears view. */
+const BoreholeScene = lazy(() =>
+  import("@/components/three/BoreholeScene").then((m) => ({ default: m.BoreholeScene })),
+);
 
 const surveyItems = [
   "Yield, static and dynamic water levels",
@@ -72,9 +79,78 @@ function SiteVisual() {
   );
 }
 
+/**
+ * Interactive 3D cross-section — replaces the flat image on desktop,
+ * scroll-scrubbed: descending scrubs the water table deeper into the shaft.
+ * Mobile (or WebGL-less) keeps the 2D diagram. Loaded on approach only.
+ */
+function Scene3D() {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [nearView, setNearView] = useState(false);
+  const [depth, setDepth] = useState(0.45);
+  const reduce = useReducedMotion();
+
+  const can3D =
+    typeof window !== "undefined" &&
+    window.matchMedia("(min-width: 980px)").matches &&
+    typeof WebGLRenderingContext !== "undefined";
+
+  useEffect(() => {
+    if (!can3D || !wrap.current) return;
+    // arm the lazy chunk just before the section scrolls into range
+    const st = ScrollTrigger.create({
+      trigger: wrap.current,
+      start: "top bottom+=300",
+      once: true,
+      onEnter: () => setNearView(true),
+    });
+    return () => st.kill();
+  }, [can3D]);
+
+  useEffect(() => {
+    if (!can3D || reduce) return;
+    const st = ScrollTrigger.create({
+      trigger: wrap.current,
+      start: "top bottom",
+      end: "bottom top",
+      onUpdate: (self) => setDepth(self.progress),
+    });
+    return () => st.kill();
+  }, [can3D, reduce]);
+
+  if (!can3D) return null;
+
+  return (
+    <div
+      ref={wrap}
+      data-scene3d
+      className="relative mx-auto mt-6 h-[420px] w-full max-w-5xl overflow-hidden rounded-[20px] border border-border bg-gradient-to-b from-[hsl(215_30%_9%)] to-[hsl(215_32%_6%)] shadow-[0_32px_64px_-32px_rgba(0,16,32,0.6)]"
+    >
+      {nearView ? (
+        <Suspense
+          fallback={
+            <div className="absolute inset-0 grid place-items-center font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground/60">
+              Loading 3D survey…
+            </div>
+          }
+        >
+          <BoreholeScene depth={reduce ? 0.7 : depth} />
+        </Suspense>
+      ) : null}
+      {/* corner ticks + HUD labels keep the engineering-drawing identity */}
+      <span className="pointer-events-none absolute left-3 top-3 z-10 h-5 w-5 border-l border-t border-white/40" aria-hidden="true" />
+      <span className="pointer-events-none absolute right-3 top-3 z-10 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
+      <span className="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
+      <span className="pointer-events-none absolute bottom-3 right-3 z-10 h-5 w-5 border-b border-r border-white/40" aria-hidden="true" />
+      <span className="pointer-events-none absolute left-1/2 top-3 z-10 -translate-x-1/2 font-mono text-[0.55rem] uppercase tracking-[0.24em] text-white/50">
+        Live section · drag to inspect
+      </span>
+    </div>
+  );
+}
+
 export function SystemDesign() {
-  const go = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const go = (id: string) => scrollToId(id);
 
   return (
     <section
@@ -108,6 +184,8 @@ export function SystemDesign() {
         <div className="mt-10">
           <SiteVisual />
         </div>
+
+        <Scene3D />
 
         <div className="mt-10 grid items-start gap-8 border-t border-border pt-8 lg:grid-cols-[1fr_auto]">
           <div>

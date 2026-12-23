@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { PartnerMarquee } from "./PartnerMarquee";
 
 const principles = [
   {
@@ -111,6 +112,8 @@ export function About() {
             </p>
           </div>
         </div>
+
+        <PartnerMarquee variant="teal" label="Working alongside" />
       </div>
     </section>
   );
