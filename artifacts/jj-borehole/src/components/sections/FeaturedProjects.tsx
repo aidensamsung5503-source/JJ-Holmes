@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { scrollToId, gsap, prefersReducedMotion } from "@/lib/smooth-scroll";
+import { useSiteLayout } from "@/lib/theme-explorer";
 import { useGSAP } from "@gsap/react";
 
 const projects = [
@@ -50,13 +51,14 @@ const projects = [
 
 export function FeaturedProjects() {
   const root = useRef<HTMLElement>(null);
+  const bento = useSiteLayout() === "bento";
 
   // Cards rise in staggered, then drift at slightly different rates while
   // scrolling — a quiet depth parallax across the three columns.
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      const grid = root.current?.querySelector(".grid.lg\\:grid-cols-3");
+      const grid = root.current?.querySelector("[data-projects-grid]");
       const cards = grid?.querySelectorAll("[data-card]");
       if (!cards?.length) return;
 
@@ -110,12 +112,21 @@ export function FeaturedProjects() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+        <div
+          data-projects-grid
+          className={
+            bento
+              ? "mt-12 grid gap-5 lg:grid-cols-2 lg:grid-rows-2"
+              : "mt-12 grid gap-5 lg:grid-cols-3"
+          }
+        >
           {projects.map((project, index) => (
             <article
               key={project.title}
               data-card
-              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card will-change-transform"
+              className={`flex flex-col overflow-hidden rounded-2xl border border-border bg-card will-change-transform ${
+                bento && index === 0 ? "lg:row-span-2" : ""
+              }`}
               style={{ borderTopColor: project.accent, borderTopWidth: 3 }}
             >
               <div className="flex flex-1 flex-col p-6">

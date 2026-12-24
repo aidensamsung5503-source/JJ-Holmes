@@ -25,19 +25,71 @@ import * as THREE from "three";
 /* Palette & layout constants                                          */
 /* ------------------------------------------------------------------ */
 
-const TEAL = "#2fbf9f";
-const TEAL_BRIGHT = "#4fe3c1";
+/* Scene colours are theme-driven: the component reads --scene-* CSS
+   vars set by the active theme (see index.css) and re-reads them when
+   the owner theme explorer dispatches jj-theme-change. */
+
+type SceneColors = {
+  water: string;
+  waterBright: string;
+  rocks: string[];
+};
+
+const DEFAULT_COLORS: SceneColors = {
+  water: "hsl(168 50% 45%)",
+  waterBright: "hsl(168 66% 62%)",
+  rocks: [
+    "hsl(215 33% 35%)",
+    "hsl(215 33% 28%)",
+    "hsl(215 35% 23%)",
+    "hsl(217 38% 18%)",
+    "hsl(216 39% 14%)",
+  ],
+};
+
+function readSceneColors(): SceneColors {
+  try {
+    const cs = getComputedStyle(document.documentElement);
+    const get = (name: string, fallback: string) => {
+      const v = cs.getPropertyValue(name).trim();
+      if (!v) return fallback;
+      /* three.js parses "hsl(240, 30%, 32%)" — comma syntax only */
+      return `hsl(${v.split(/\s+/).join(", ")})`;
+    };
+    return {
+      water: get("--scene-water", DEFAULT_COLORS.water),
+      waterBright: get("--scene-water-bright", DEFAULT_COLORS.waterBright),
+      rocks: [1, 2, 3, 4, 5].map((i) =>
+        get(`--scene-rock-${i}`, DEFAULT_COLORS.rocks[i - 1])
+      ),
+    };
+  } catch {
+    return DEFAULT_COLORS;
+  }
+}
+
+function useSceneColors(): SceneColors {
+  const [c, setC] = useState<SceneColors>(() =>
+    typeof document !== "undefined" ? readSceneColors() : DEFAULT_COLORS
+  );
+  useEffect(() => {
+    const on = () => setC(readSceneColors());
+    window.addEventListener("jj-theme-change", on);
+    return () => window.removeEventListener("jj-theme-change", on);
+  }, []);
+  return c;
+}
 
 const SLAB_W = 11.5;
 const SLAB_D = 5.5;
 const SLAB_H = 0.5;
 const GAP = 0.02;
-const STRATA = ["#3b5378", "#30425f", "#26354f", "#1d2a40", "#151f30"];
+const SLAB_COUNT = 5;
 
 const SHAFT_X = 3.0;
 const SHAFT_R = 0.35;
 const CHANNEL_HW = 0.5; // cutaway channel half-width
-const SHAFT_BOTTOM = -(STRATA.length * (SLAB_H + GAP)); // ≈ -2.6
+const SHAFT_BOTTOM = -(SLAB_COUNT * (SLAB_H + GAP)); // ≈ -2.6
 const SHAFT_CENTER_Y = SHAFT_BOTTOM / 2;
 const SHAFT_H = -SHAFT_BOTTOM + 0.1;
 
@@ -67,19 +119,19 @@ type AnimProps = { depth: number; reduced: boolean };
 /* Strata — split slabs around the shaft channel, blueprint edges      */
 /* ------------------------------------------------------------------ */
 
-function Strata() {
+function Strata({ c }: { c: SceneColors }) {
   const slabs = useMemo(
     () =>
-      STRATA.map((color, i) => ({
+      c.rocks.map((color, i) => ({
         color,
         y: -(i * (SLAB_H + GAP)) - SLAB_H / 2,
       })),
-    []
+    [c.rocks]
   );
   const seams = useMemo(
     () =>
       Array.from(
-        { length: STRATA.length - 1 },
+        { length: SLAB_COUNT - 1 },
         (_, i) => -(i + 1) * (SLAB_H + GAP) + GAP / 2
       ),
     []
@@ -91,8 +143,8 @@ function Strata() {
   const rightCx = ((SHAFT_X + CHANNEL_HW) + SLAB_W / 2) / 2;
 
   const edgeProps = useMemo(
-    () => ({ color: TEAL, opacity: 0.28, transparent: true, threshold: 15 }) as const,
-    []
+    () => ({ color: c.water, opacity: 0.28, transparent: true, threshold: 15 }) as const,
+    [c.water]
   );
 
   return (
@@ -117,7 +169,7 @@ function Strata() {
             <boxGeometry args={[leftW, 0.01, SLAB_D]} />
             <meshStandardMaterial
               color="#0c1016"
-              emissive={TEAL}
+              emissive={c.water}
               emissiveIntensity={0.9}
               transparent
               opacity={0.35}
@@ -128,7 +180,7 @@ function Strata() {
             <boxGeometry args={[rightW, 0.01, SLAB_D]} />
             <meshStandardMaterial
               color="#0c1016"
-              emissive={TEAL}
+              emissive={c.water}
               emissiveIntensity={0.9}
               transparent
               opacity={0.35}
@@ -158,7 +210,7 @@ function Strata() {
 /* Surface kit — wellhead, pressure gauge, solar array, storage tank   */
 /* ------------------------------------------------------------------ */
 
-function SurfaceKit() {
+function SurfaceKit({ c }: { c: SceneColors }) {
   const steel = "#7d8b9c";
   return (
     <group>
@@ -180,7 +232,7 @@ function SurfaceKit() {
         </mesh>
         <mesh position={[-0.16, 0.28, 0]}>
           <cylinderGeometry args={[0.05, 0.05, 0.01, 20]} />
-          <meshStandardMaterial color="#e8eef4" emissive={TEAL} emissiveIntensity={0.35} />
+          <meshStandardMaterial color="#e8eef4" emissive={c.water} emissiveIntensity={0.35} />
         </mesh>
       </group>
 
@@ -225,7 +277,7 @@ function SurfaceKit() {
         {/* level strip */}
         <mesh position={[0.43, 0.42, 0]}>
           <boxGeometry args={[0.005, 0.5, 0.02]} />
-          <meshStandardMaterial color={TEAL} emissive={TEAL} emissiveIntensity={0.8} />
+          <meshStandardMaterial color={c.water} emissive={c.water} emissiveIntensity={0.8} />
         </mesh>
       </group>
     </group>
@@ -236,7 +288,7 @@ function SurfaceKit() {
 /* Borehole shaft — liner, collar, cable, pump (with life)             */
 /* ------------------------------------------------------------------ */
 
-function BoreholeShaft({ reduced }: { reduced: boolean }) {
+function BoreholeShaft({ reduced, c }: { reduced: boolean; c: SceneColors }) {
   const pumpRef = useRef<THREE.Group>(null);
   const statusRef = useRef<THREE.Mesh>(null);
 
@@ -289,7 +341,7 @@ function BoreholeShaft({ reduced }: { reduced: boolean }) {
         {/* status glow — reads at any angle */}
         <mesh ref={statusRef} position={[0, 0.08, 0.16]}>
           <sphereGeometry args={[0.035, 12, 12]} />
-          <meshBasicMaterial color={TEAL_BRIGHT} transparent toneMapped={false} />
+          <meshBasicMaterial color={c.waterBright} transparent toneMapped={false} />
         </mesh>
       </group>
     </group>
@@ -300,7 +352,7 @@ function BoreholeShaft({ reduced }: { reduced: boolean }) {
 /* Water table — glowing disc, shimmer, ripple, pulsing light          */
 /* ------------------------------------------------------------------ */
 
-function WaterTable({ depth, reduced }: AnimProps) {
+function WaterTable({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
   const groupRef = useRef<THREE.Group>(null);
   const lightRef = useRef<THREE.PointLight>(null);
   const shimmerRef = useRef<THREE.Mesh>(null);
@@ -338,13 +390,13 @@ function WaterTable({ depth, reduced }: AnimProps) {
       <group ref={groupRef}>
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[0.3, 48]} />
-          <meshBasicMaterial color={TEAL} transparent opacity={1} toneMapped={false} />
+          <meshBasicMaterial color={c.water} transparent opacity={1} toneMapped={false} />
         </mesh>
         {/* shimmer halo */}
         <mesh ref={shimmerRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0]}>
           <ringGeometry args={[0.3, 0.44, 48]} />
           <meshBasicMaterial
-            color={TEAL_BRIGHT}
+            color={c.waterBright}
             transparent
             opacity={0.45}
             blending={THREE.AdditiveBlending}
@@ -356,7 +408,7 @@ function WaterTable({ depth, reduced }: AnimProps) {
         <mesh ref={rippleRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]}>
           <ringGeometry args={[0.32, 0.35, 48]} />
           <meshBasicMaterial
-            color={TEAL_BRIGHT}
+            color={c.waterBright}
             transparent
             opacity={0.4}
             blending={THREE.AdditiveBlending}
@@ -365,7 +417,7 @@ function WaterTable({ depth, reduced }: AnimProps) {
           />
         </mesh>
       </group>
-      <pointLight ref={lightRef} color={TEAL} intensity={3} distance={4.5} decay={1.5} />
+      <pointLight ref={lightRef} color={c.water} intensity={3} distance={4.5} decay={1.5} />
     </group>
   );
 }
@@ -376,7 +428,7 @@ function WaterTable({ depth, reduced }: AnimProps) {
 
 const BUBBLE_COUNT = 42;
 
-function Bubbles({ depth, reduced }: AnimProps) {
+function Bubbles({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
   const pointsRef = useRef<THREE.Points>(null);
   const waterY = useRef(waterYFor(depth));
 
@@ -417,7 +469,7 @@ function Bubbles({ depth, reduced }: AnimProps) {
         <bufferAttribute attach="attributes-size" args={[sizes, 1]} />
       </bufferGeometry>
       <pointsMaterial
-        color={TEAL_BRIGHT}
+        color={c.waterBright}
         size={0.03}
         sizeAttenuation
         transparent
@@ -435,7 +487,7 @@ function Bubbles({ depth, reduced }: AnimProps) {
 
 const MOTE_COUNT = 140;
 
-function RisingMotes({ reduced }: { reduced: boolean }) {
+function RisingMotes({ reduced, c }: { reduced: boolean; c: SceneColors }) {
   const pointsRef = useRef<THREE.Points>(null);
 
   const positions = useMemo(() => {
@@ -473,7 +525,7 @@ function RisingMotes({ reduced }: { reduced: boolean }) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        color={TEAL}
+        color={c.water}
         size={0.032}
         sizeAttenuation
         transparent
@@ -491,7 +543,7 @@ function RisingMotes({ reduced }: { reduced: boolean }) {
 
 const TANK_X = 4.35;
 
-function FlowLine({ reduced }: { reduced: boolean }) {
+function FlowLine({ reduced, c }: { reduced: boolean; c: SceneColors }) {
   const lineRef = useRef<ComponentRef<typeof Line>>(null);
 
   const points = useMemo(() => {
@@ -517,7 +569,7 @@ function FlowLine({ reduced }: { reduced: boolean }) {
     <Line
       ref={lineRef}
       points={points}
-      color={TEAL_BRIGHT}
+      color={c.waterBright}
       lineWidth={1.6}
       dashed
       dashScale={26}
@@ -534,7 +586,7 @@ function FlowLine({ reduced }: { reduced: boolean }) {
 /* Depth ruler — ticks, labels, travelling marker                      */
 /* ------------------------------------------------------------------ */
 
-function DepthRuler({ depth, reduced }: AnimProps) {
+function DepthRuler({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
   const markerRef = useRef<THREE.Mesh>(null);
   const [labelY, setLabelY] = useState(waterYFor(depth));
   const [labelM, setLabelM] = useState(yToMetres(waterYFor(depth)));
@@ -565,7 +617,7 @@ function DepthRuler({ depth, reduced }: AnimProps) {
         <group key={i}>
           <mesh position={[wallX, y, 0]} rotation={[0, 0, Math.PI / 2]}>
             <cylinderGeometry args={[0.008, 0.008, i === 0 ? 0.22 : 0.13, 6]} />
-            <meshBasicMaterial color={TEAL} transparent opacity={0.7} toneMapped={false} />
+            <meshBasicMaterial color={c.water} transparent opacity={0.7} toneMapped={false} />
           </mesh>
           <Html
             position={[wallX - 0.02, y, 0]}
@@ -591,7 +643,7 @@ function DepthRuler({ depth, reduced }: AnimProps) {
       {/* travelling marker */}
       <mesh ref={markerRef} position={[wallX, labelY, 0]}>
         <coneGeometry args={[0.055, 0.12, 4]} />
-        <meshBasicMaterial color={TEAL_BRIGHT} toneMapped={false} />
+        <meshBasicMaterial color={c.waterBright} toneMapped={false} />
       </mesh>
       <Html
         position={[wallX, labelY, 0]}
@@ -606,7 +658,7 @@ function DepthRuler({ depth, reduced }: AnimProps) {
             fontSize: "8.5px",
             fontWeight: 600,
             letterSpacing: "0.12em",
-            color: TEAL_BRIGHT,
+            color: c.waterBright,
             whiteSpace: "nowrap",
           }}
         >
@@ -681,7 +733,7 @@ function useAnnotations(depth: number): Annotation[] {
   );
 }
 
-function Annotations({ depth, reduced }: AnimProps) {
+function Annotations({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
   const notes = useAnnotations(depth);
   const [shown, setShown] = useState(reduced);
 
@@ -707,7 +759,7 @@ function Annotations({ depth, reduced }: AnimProps) {
                 new THREE.Vector3(...n.anchor),
                 new THREE.Vector3(...label),
               ]}
-              color={TEAL}
+              color={c.water}
               lineWidth={1}
               transparent
               opacity={shown ? 0.5 : 0}
@@ -717,7 +769,7 @@ function Annotations({ depth, reduced }: AnimProps) {
             <mesh position={n.anchor}>
               <sphereGeometry args={[0.025, 10, 10]} />
               <meshBasicMaterial
-                color={TEAL_BRIGHT}
+                color={c.waterBright}
                 transparent
                 opacity={shown ? 0.95 : 0}
                 toneMapped={false}
@@ -760,7 +812,7 @@ function Annotations({ depth, reduced }: AnimProps) {
                       fontFamily: "JetBrains Mono, monospace",
                       fontSize: "7.5px",
                       letterSpacing: "0.12em",
-                      color: TEAL_BRIGHT,
+                      color: c.waterBright,
                       marginTop: "1px",
                     }}
                   >
@@ -780,7 +832,7 @@ function Annotations({ depth, reduced }: AnimProps) {
 /* Ambient motes above ground — dust in the light                      */
 /* ------------------------------------------------------------------ */
 
-function Scene({ depth, reduced }: AnimProps) {
+function Scene({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
   const groupRef = useRef<THREE.Group>(null);
 
   useFrame(({ clock }) => {
@@ -790,15 +842,15 @@ function Scene({ depth, reduced }: AnimProps) {
 
   return (
     <group ref={groupRef} position={[-0.6, 0, 0]} scale={SCENE_SCALE}>
-      <Strata />
-      <SurfaceKit />
-      <BoreholeShaft reduced={reduced} />
-      <FlowLine reduced={reduced} />
-      <RisingMotes reduced={reduced} />
-      <Bubbles depth={depth} reduced={reduced} />
-      <WaterTable depth={depth} reduced={reduced} />
-      <DepthRuler depth={depth} reduced={reduced} />
-      <Annotations depth={depth} reduced={reduced} />
+      <Strata c={c} />
+      <SurfaceKit c={c} />
+      <BoreholeShaft reduced={reduced} c={c} />
+      <FlowLine reduced={reduced} c={c} />
+      <RisingMotes reduced={reduced} c={c} />
+      <Bubbles depth={depth} reduced={reduced} c={c} />
+      <WaterTable depth={depth} reduced={reduced} c={c} />
+      <DepthRuler depth={depth} reduced={reduced} c={c} />
+      <Annotations depth={depth} reduced={reduced} c={c} />
     </group>
   );
 }
@@ -873,6 +925,7 @@ export function BoreholeScene({ depth = 0.55 }: { depth?: number }) {
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const [introDone, setIntroDone] = useState(reduced);
+  const c = useSceneColors();
 
   return (
     <Canvas
@@ -891,7 +944,7 @@ export function BoreholeScene({ depth = 0.55 }: { depth?: number }) {
       <directionalLight position={[6, 8, 6]} intensity={1.6} color="#cfd8e3" />
       <directionalLight position={[-6, 3, -4]} intensity={0.5} color="#33465e" />
       <directionalLight position={[-2, 1.2, 10]} intensity={0.9} color="#7e93ac" />
-      <Scene depth={depth} reduced={reduced} />
+      <Scene depth={depth} reduced={reduced} c={c} />
       {!introDone ? <CameraIntro reduced={reduced} onDone={() => setIntroDone(true)} /> : null}
       <Controls depth={depth} reduced={reduced} introDone={introDone} />
     </Canvas>

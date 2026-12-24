@@ -955,3 +955,62 @@ footer[id] {
 [data-theme="alpine"] {
   --hero-scrim: 42 30% 97%;
 }
+
+/* ------------------------------------------------------------------ */
+/* ROYAL — logo-true blue (#000058 lifted for screen)                  */
+/* ------------------------------------------------------------------ */
+[data-theme="royal"] {
+  --background: 240 30% 8%;
+  --foreground: 230 30% 90%;
+  --card: 240 26% 11%;
+  --card-foreground: 230 30% 90%;
+  --card-border: 240 20% 16%;
+  --border: 240 20% 16%;
+  --input: 240 18% 14%;
+  --line-hairline: 240 20% 12%;
+  --line-faint: 240 20% 18%;
+  --line-strong: 240 25% 45%;
+  --primary: 240 85% 64%;
+  --primary-foreground: 240 40% 8%;
+  --primary-border: 240 70% 52%;
+  --secondary: 230 15% 55%;
+  --secondary-foreground: 240 40% 8%;
+  --secondary-border: 230 12% 62%;
+  --muted: 240 20% 14%;
+  --muted-foreground: 234 14% 62%;
+  --accent: 240 70% 52%;
+  --accent-foreground: 230 30% 92%;
+  --accent-border: 240 60% 48%;
+  --ring: 240 85% 64%;
+  --chart-1: 240 85% 64%;
+  --chart-2: 228 90% 62%;
+  --chart-3: 250 70% 68%;
+  --chart-4: 230 15% 55%;
+  --chart-5: 230 30% 90%;
+  --grad-a: 240 85% 64%;
+  --grad-b: 228 90% 62%;
+  --grad-c: 250 70% 68%;
+  --hero-scrim: 240 32% 8%;
+}
+
+/* ------------------------------------------------------------------ */
+/* SCENE PALETTE — the 3D rig reads these, so it follows the theme     */
+/* ------------------------------------------------------------------ */
+:root {
+  --scene-water: 168 50% 45%;
+  --scene-water-bright: 168 66% 62%;
+  --scene-rock-1: 215 33% 35%;
+  --scene-rock-2: 215 33% 28%;
+  --scene-rock-3: 215 35% 23%;
+  --scene-rock-4: 217 38% 18%;
+  --scene-rock-5: 216 39% 14%;
+}
+[data-theme="royal"] {
+  --scene-water: 240 85% 64%;
+  --scene-water-bright: 250 95% 70%;
+  --scene-rock-1: 240 30% 32%;
+  --scene-rock-2: 240 28% 26%;
+  --scene-rock-3: 241 26% 21%;
+  --scene-rock-4: 242 24% 16%;
+  --scene-rock-5: 243 22% 12%;
+}

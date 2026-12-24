@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import {
   ArrowRight,
   Droplets,
@@ -11,8 +12,8 @@ import {
 } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { scrollToId, gsap, prefersReducedMotion } from "@/lib/smooth-scroll";
+import { useSiteLayout } from "@/lib/theme-explorer";
 import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
 
 const services = [
   {
@@ -61,6 +62,12 @@ const services = [
 
 export function Services() {
   const root = useRef<HTMLElement>(null);
+  const bento = useSiteLayout() === "bento";
+
+  /* bento spans: wide feature cards first, then a mixed row, full-width closer */
+  const spans = bento
+    ? ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-6"]
+    : ["", "", "", "", "", ""];
 
   // Cards flip up out of the grid in sequence as the section enters view.
   useGSAP(
@@ -124,12 +131,20 @@ export function Services() {
           </span>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
+        <div
+          className={
+            bento
+              ? "mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6"
+              : "mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          }
+        >
+          {services.map((service, i) => (
             <article
               key={service.title}
               data-card
-              className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)]"
+              className={`group flex flex-col rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)] ${
+                bento && spans[i] ? spans[i] : ""
+              }`}
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/[0.07] text-primary">
                 <service.icon className="h-5 w-5" aria-hidden="true" />

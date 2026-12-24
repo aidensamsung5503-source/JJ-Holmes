@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { useGSAP } from "@gsap/react";
 import { gsap, prefersReducedMotion } from "@/lib/smooth-scroll";
+import { useSiteLayout } from "@/lib/theme-explorer";
 import NumberFlow from "@number-flow/react";
+import { ArrowRight } from "lucide-react";
 
 const stats = [
   { value: 40, suffix: "+", format: undefined, label: "Years in the field" },
@@ -17,6 +19,7 @@ export function Stats() {
   const flowRefs = useRef<Array<HTMLElement | null>>([]);
   const inView = useInView(band, { once: true, margin: "-15% 0px" });
   const [countUp, setCountUp] = useState(false);
+  const bento = useSiteLayout() === "bento";
 
   useEffect(() => {
     if (inView) setCountUp(true);
@@ -60,21 +63,44 @@ export function Stats() {
       className="border-y border-border bg-card"
     >
       <div className="section-container">
-        <dl ref={band} className="grid grid-cols-2 lg:grid-cols-4">
+        <dl
+          ref={band}
+          className={
+            bento
+              ? "grid grid-cols-2 gap-3 py-4 lg:grid-cols-6"
+              : "grid grid-cols-2 lg:grid-cols-4"
+          }
+        >
           {stats.map((stat, index) => (
             <div
               key={stat.label}
               data-stat-cell
-              className={`px-2 py-7 sm:px-6 lg:py-8 ${
-                index !== 0 ? "lg:border-l lg:border-border" : ""
-              } ${index % 2 === 1 ? "border-l border-border lg:border-l" : ""} ${
-                index > 1 ? "border-t border-border lg:border-t-0" : ""
-              }`}
+              className={
+                bento
+                  ? `rounded-xl border border-border bg-background/40 p-5 sm:p-6 ${
+                      index === 0
+                        ? "col-span-2 lg:col-span-3 lg:py-8"
+                        : index === 1
+                          ? "col-span-2 lg:col-span-3 lg:py-8"
+                          : "lg:col-span-2"
+                    }`
+                  : `px-2 py-7 sm:px-6 lg:py-8 ${
+                      index !== 0 ? "lg:border-l lg:border-border" : ""
+                    } ${index % 2 === 1 ? "border-l border-border lg:border-l" : ""} ${
+                      index > 1 ? "border-t border-border lg:border-t-0" : ""
+                    }`
+              }
             >
               <dt className="font-mono text-[0.64rem] uppercase tracking-[0.18em] text-muted-foreground">
                 {stat.label}
               </dt>
-              <dd className="mt-2 font-display text-[1.85rem] font-bold tracking-tight text-foreground sm:text-[2.2rem]">
+              <dd
+                className={`mt-2 font-display font-bold tracking-tight text-foreground ${
+                  bento && index <= 1
+                    ? "text-[2.6rem] sm:text-[3.1rem]"
+                    : "text-[1.85rem] sm:text-[2.2rem]"
+                }`}
+              >
                 {stat.value === null ? (
                   <span aria-label={stat.static}>{stat.static}</span>
                 ) : (
@@ -91,6 +117,17 @@ export function Stats() {
               </dd>
             </div>
           ))}
+
+          {bento ? (
+            <a
+              href="#quote"
+              data-stat-cell
+              className="col-span-2 flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/[0.07] p-5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary/60 sm:p-6 lg:col-span-2"
+            >
+              Start with an assessment
+              <ArrowRight className="h-4 w-4 text-primary" aria-hidden="true" />
+            </a>
+          ) : null}
         </dl>
       </div>
     </section>

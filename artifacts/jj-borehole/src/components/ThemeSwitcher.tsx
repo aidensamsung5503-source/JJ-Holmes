@@ -4,21 +4,26 @@
  * is present; never rendered for the public.
  */
 import { useEffect, useState } from "react";
-import { X, Palette } from "lucide-react";
+import { X, LayoutGrid, Palette } from "lucide-react";
 import {
   currentHeroLayout,
+  currentPageLayout,
   currentTheme,
   HERO_LAYOUTS,
   isExplorerAvailable,
+  PAGE_LAYOUTS,
   setHeroLayout,
+  setPageLayout,
   setTheme,
   THEMES,
   type HeroLayout,
+  type PageLayout,
   type ThemeName,
 } from "@/lib/theme-explorer";
 
 const THEME_META: Record<ThemeName, { label: string; swatch: string }> = {
   rig: { label: "Rig (current)", swatch: "linear-gradient(120deg, hsl(215 24% 14%), hsl(168 50% 45%))" },
+  royal: { label: "Royal — logo blue", swatch: "linear-gradient(120deg, hsl(240 30% 9%), hsl(240 85% 64%))" },
   ember: { label: "Ember — amber", swatch: "linear-gradient(120deg, hsl(20 16% 9%), hsl(28 72% 52%))" },
   signal: { label: "Signal — orange", swatch: "linear-gradient(120deg, hsl(220 9% 8%), hsl(22 95% 53%))" },
   alpine: { label: "Alpine — light", swatch: "linear-gradient(120deg, hsl(42 30% 96%), hsl(172 55% 26%))" },
@@ -29,11 +34,13 @@ export function ThemeSwitcher() {
   const [open, setOpen] = useState(true);
   const [theme, setT] = useState<ThemeName>("rig");
   const [hero, setH] = useState<HeroLayout>("cinema");
+  const [pageLayout, setPL] = useState<PageLayout>("classic");
 
   useEffect(() => {
     setAvailable(isExplorerAvailable());
     setT(currentTheme());
     setH(currentHeroLayout());
+    setPL(currentPageLayout());
   }, []);
 
   if (!available) return null;
@@ -80,6 +87,32 @@ export function ThemeSwitcher() {
                 {THEME_META[t].label}
               </button>
             ))}
+          </div>
+
+          <div className="mt-3 border-t border-border pt-2.5">
+            <span className="mb-1.5 flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-muted-foreground">
+              <LayoutGrid className="h-3 w-3" />
+              Page layout
+            </span>
+            <div className="grid grid-cols-2 gap-1.5">
+              {PAGE_LAYOUTS.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => {
+                    setPageLayout(l);
+                    setPL(l);
+                  }}
+                  className={`rounded-lg border px-2 py-1.5 text-center text-xs capitalize transition-colors ${
+                    pageLayout === l
+                      ? "border-primary/60 bg-primary/[0.08] text-foreground"
+                      : "border-border text-muted-foreground hover:border-primary/30 hover:text-foreground"
+                  }`}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="mt-3 border-t border-border pt-2.5">
