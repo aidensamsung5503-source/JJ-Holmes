@@ -39,7 +39,7 @@
     "out": "pump-retrieval.jpg",
     "w": 1024,
     "h": 1536,
-    "kb": 359
+    "kb": 358
   },
   {
     "src": "Platfrom before tanks and settp.jpeg",
@@ -70,10 +70,10 @@
     "kb": 115
   },
   {
-    "src": "both bakkies.jpeg",
+    "src": "fleet numbers.webp",
     "out": "fleet.jpg",
     "w": 1536,
-    "h": 820,
-    "kb": 252
+    "h": 656,
+    "kb": 210
   }
 ]

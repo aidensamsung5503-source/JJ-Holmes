@@ -20,7 +20,7 @@ export function SubPageHeader() {
             alt="JJ Holmes Borehole Pumps"
             width={710}
             height={314}
-            className="h-16 w-auto object-contain transition-transform duration-300 hover:scale-[1.05]"
+            className="h-20 w-auto object-contain transition-transform duration-300 hover:scale-[1.05]"
           />
         </Link>
 

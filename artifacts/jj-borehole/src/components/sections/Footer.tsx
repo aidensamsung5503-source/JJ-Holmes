@@ -89,7 +89,7 @@ export function Footer() {
               alt="JJ Holmes Borehole Pumps"
               width={710}
               height={314}
-              className="h-24 w-auto object-contain transition-transform duration-300 hover:scale-[1.05]"
+              className="h-28 w-auto object-contain transition-transform duration-300 hover:scale-[1.05]"
             />
             <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-foreground/80">
               Borehole drilling, pump systems and solar-powered water systems for homes, farms and

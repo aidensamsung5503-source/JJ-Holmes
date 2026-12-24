@@ -82,7 +82,7 @@ export function Navbar() {
             : "border-b border-transparent bg-background/60 backdrop-blur-sm"
         }`}
       >
-        <div className="section-container flex h-16 items-center justify-between gap-6">
+        <div className="section-container flex h-20 items-center justify-between gap-6">
           <button
             type="button"
             onClick={() => go("#home")}
@@ -94,7 +94,7 @@ export function Navbar() {
               alt=""
               width={710}
               height={314}
-              className="h-12 w-auto sm:h-14"
+              className="h-14 w-auto sm:h-16"
             />
           </button>
 

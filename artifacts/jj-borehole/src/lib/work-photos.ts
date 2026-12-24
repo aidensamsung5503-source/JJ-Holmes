@@ -92,7 +92,7 @@ export const workPhotos: WorkPhoto[] = [
     alt: "Two JJ Holmes branded work bakkies — the single-cab service rig with canopy and the double-cab — parked nose-to-nose on the lawn",
     caption: "The fleet, ready for the next call-out.",
     w: 1536,
-    h: 820,
+    h: 656,
     focal: "50% 45%",
   },
 ];

@@ -59,7 +59,7 @@ export default function ComingSoon() {
               alt="JJ Holmes Borehole Pumps (Pty) Ltd"
               width={710}
               height={314}
-              className="h-14 w-auto object-contain sm:h-20"
+              className="h-16 w-auto object-contain sm:h-24"
             />
           </a>
           <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card/60 px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground backdrop-blur">

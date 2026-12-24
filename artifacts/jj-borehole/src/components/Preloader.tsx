@@ -219,9 +219,11 @@ export default function Preloader({ stalled = false }: { stalled?: boolean }) {
       {/* â”€â”€ Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <header className="absolute inset-x-0 top-0 z-20 flex items-start justify-between px-5 pt-5 font-mono text-[11.5px] uppercase tracking-[0.16em] text-white/70 md:px-9 md:pt-7">
         <div className="flex flex-col gap-1">
-          <span className="font-display text-[13px] font-bold tracking-[0.17em] text-white">
-            JJ HOLMES
-          </span>
+          <img
+            src={`${base}logo-light.png`}
+            alt="JJ Holmes Borehole Pumps"
+            className="h-11 w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+          />
           <span className="whitespace-nowrap text-white/65">
             Borehole Pumps <span className="text-white/25">//</span>{" "}
             {stalled ? "Access" : variant === "full" ? "Field film" : "Boot"}

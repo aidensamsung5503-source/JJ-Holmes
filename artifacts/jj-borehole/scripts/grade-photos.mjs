@@ -41,9 +41,10 @@ const MAP = [
     crop: { top: 300, height: 706 }, // slightly more context (gallery)
     strength: "strong",
   },
-  // the fleet: real two-bakkie shot, bottom lawn trimmed, standard de-AI grade
+  // the fleet: real two-bakkie shot with owner-corrected door numbers,
+  // bottom lawn trimmed, standard de-AI grade
   {
-    match: "both bakkies",
+    match: "fleet numbers",
     out: "fleet.jpg",
     edge: 1536,
     crop: { top: 0, height: 820 },

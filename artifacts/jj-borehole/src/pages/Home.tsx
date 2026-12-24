@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { FleetBand } from "@/components/sections/FleetBand";
 import { MegaType } from "@/components/sections/MegaType";
 import { Stats } from "@/components/sections/Stats";
 import { Services } from "@/components/sections/Services";
@@ -20,6 +21,7 @@ export default function Home() {
     <main id="main" className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-background">
       <Navbar />
       <Hero />
+      <FleetBand />
       <MegaType />
       <Stats />
       <Services />
