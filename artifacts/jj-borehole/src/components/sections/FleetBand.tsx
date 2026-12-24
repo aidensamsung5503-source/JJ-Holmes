@@ -68,17 +68,20 @@ export function FleetBand() {
       aria-labelledby="fleet-heading"
       className="relative isolate flex min-h-[62svh] items-end overflow-hidden lg:min-h-[76svh]"
     >
-      <img
-        data-band-img
-        src={photo.src}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        width={photo.w}
-        height={photo.h}
-        style={{ objectPosition: photo.focal ?? "50% 48%" }}
-        className="absolute inset-0 -z-10 h-full w-full object-cover will-change-transform"
-      />
+      <picture>
+        {photo.webp && <source srcSet={photo.webp} type="image/webp" />}
+        <img
+          data-band-img
+          src={photo.src}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          width={photo.w}
+          height={photo.h}
+          style={{ objectPosition: photo.focal ?? "50% 48%" }}
+          className="absolute inset-0 -z-10 h-full w-full object-cover will-change-transform"
+        />
+      </picture>
       {/* Readability scrim + blend into the page above and below */}
       <div
         aria-hidden="true"

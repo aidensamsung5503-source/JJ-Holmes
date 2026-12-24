@@ -47,15 +47,18 @@ export function PhotoMarquee() {
                 style={{ aspectRatio: `${photo.w} / ${photo.h}` }}
                 aria-label={`${photo.caption} — view in gallery`}
               >
-                <img
-                  src={photo.src}
-                  alt=""
-                  loading="lazy"
-                  width={photo.w}
-                  height={photo.h}
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: photo.focal ?? "50% 50%" }}
-                />
+                <picture>
+                  {photo.webp && <source srcSet={photo.webp} type="image/webp" />}
+                  <img
+                    src={photo.src}
+                    alt=""
+                    loading="lazy"
+                    width={photo.w}
+                    height={photo.h}
+                    className="h-full w-full object-cover"
+                    style={{ objectPosition: photo.focal ?? "50% 50%" }}
+                  />
+                </picture>
               </button>
             )),
           )}
@@ -83,15 +86,18 @@ export function PhotoMarquee() {
                 style={{ aspectRatio: `${photo.w} / ${photo.h}`, height: "9rem" }}
                 aria-label={`${photo.caption} — view in gallery`}
               >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  width={photo.w}
-                  height={photo.h}
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: photo.focal ?? "50% 50%" }}
-                />
+                <picture>
+                  {photo.webp && <source srcSet={photo.webp} type="image/webp" />}
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    width={photo.w}
+                    height={photo.h}
+                    className="h-full w-full object-cover"
+                    style={{ objectPosition: photo.focal ?? "50% 50%" }}
+                  />
+                </picture>
               </button>
             ))}
           </div>

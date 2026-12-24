@@ -1,7 +1,12 @@
 import { Link } from "wouter";
 import { ArrowLeft, FileText } from "lucide-react";
+import { usePageMeta } from "@/lib/use-page-meta";
 
 export default function Terms() {
+  usePageMeta(
+    "Terms of Service | JJ Holmes Borehole Pumps",
+    "Terms of service for JJ Holmes Borehole Pumps — quotes, estimates, workmanship, warranties and payment terms for borehole and pump work.",
+  );
   return (
     <main id="main" className="min-h-screen bg-background relative overflow-hidden">
       <div className="absolute inset-0 tech-grid opacity-[0.02] pointer-events-none" />

@@ -7,6 +7,31 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://jjholmesboreholepumps.co.za/journal/borehole-yield-testing</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jjholmesboreholepumps.co.za/journal/solar-pump-array-sizing</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jjholmesboreholepumps.co.za/journal/borehole-rehabilitation-roi</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jjholmesboreholepumps.co.za/configurator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jjholmesboreholepumps.co.za/insurance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://jjholmesboreholepumps.co.za/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

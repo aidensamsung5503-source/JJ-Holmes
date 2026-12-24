@@ -1,7 +1,12 @@
 import { Link } from "wouter";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { usePageMeta } from "@/lib/use-page-meta";
 
 export default function Privacy() {
+  usePageMeta(
+    "Privacy Policy | JJ Holmes Borehole Pumps",
+    "How JJ Holmes Borehole Pumps handles your personal information — POPIA-compliant data handling for quotes, site visits and job records.",
+  );
   return (
     <main id="main" className="min-h-screen bg-background relative overflow-hidden">
       <div className="absolute inset-0 tech-grid opacity-[0.02] pointer-events-none" />

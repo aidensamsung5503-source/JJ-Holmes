@@ -94,17 +94,29 @@ async function processOne(entry) {
   const noise = Buffer.alloc(w * h * 3);
   for (let i = 0; i < noise.length; i++) noise[i] = (128 - spread / 2) + ((Math.random() * spread) | 0);
 
-  const out = await img
+  // One graded pipeline, two encodes: mozjpeg for the <img> fallback,
+  // webp for the <picture> source (~25-30% lighter).
+  const graded = img
     .modulate({ saturation: strong ? 0.8 : 0.86, brightness: 1.0 })
-    .linear(strong ? 1.06 : 1.05, strong ? -11 : -9) // gentle S-contrast, lifted blacks
-    .composite([
-      { input: vignetteSvg(w, h, strong ? 0.08 : 0), blend: "over" },
-      { input: noise, raw: { width: w, height: h, channels: 3 }, blend: "soft-light" },
-    ])
+    .linear(strong ? 1.06 : 1.05, strong ? -11 : -9); // gentle S-contrast, lifted blacks
+  const layers = [
+    { input: vignetteSvg(w, h, strong ? 0.08 : 0), blend: "over" },
+    { input: noise, raw: { width: w, height: h, channels: 3 }, blend: "soft-light" },
+  ];
+
+  const out = await graded
+    .clone()
+    .composite(layers)
     .jpeg({ quality: strong ? 76 : 74, mozjpeg: true })
     .toFile(join(OUT_DIR, entry.out));
+  const webpName = entry.out.replace(/\.jpg$/, ".webp");
+  const outW = await graded
+    .clone()
+    .composite(layers)
+    .webp({ quality: 70 })
+    .toFile(join(OUT_DIR, webpName));
 
-  return { src, out: entry.out, w, h, kb: Math.round(out.size / 1024) };
+  return { src, out: entry.out, webp: webpName, w, h, kb: Math.round(out.size / 1024), kbW: Math.round(outW.size / 1024) };
 }
 
 mkdirSync(OUT_DIR, { recursive: true });

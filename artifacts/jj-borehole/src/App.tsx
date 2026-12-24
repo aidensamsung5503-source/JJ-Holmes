@@ -13,6 +13,7 @@ import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import Configurator from "@/pages/Configurator";
 import Insurance from "@/pages/Insurance";
+import JournalArticle from "@/pages/JournalArticle";
 import ComingSoon from "@/pages/ComingSoon";
 
 const queryClient = new QueryClient();
@@ -80,6 +81,7 @@ function Router() {
       <Route path="/terms" component={Terms} />
       <Route path="/configurator" component={Configurator} />
       <Route path="/insurance" component={Insurance} />
+      <Route path="/journal/:slug" component={JournalArticle} />
       <Route component={NotFound} />
     </Switch>
   );

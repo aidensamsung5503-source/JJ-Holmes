@@ -10,6 +10,8 @@ const base = import.meta.env.BASE_URL;
 export type WorkPhoto = {
   /** URL (base-aware) */
   src: string;
+  /** WebP twin of src, set only where the webp encode is actually smaller */
+  webp?: string;
   alt: string;
   /** Caption shown in the gallery lightbox — written in trade language */
   caption: string;
@@ -22,6 +24,7 @@ export type WorkPhoto = {
 export const workPhotos: WorkPhoto[] = [
   {
     src: `${base}images/work/filtration-train.jpg`,
+    webp: `${base}images/work/filtration-train.webp`,
     alt: "Three blue pressure vessels with digital control valves and a stainless UV sterilizer, piped in blue and black, beside a distribution board",
     caption: "Three-vessel filtration train with UV sterilization — commissioned and labelled.",
     w: 1536,
@@ -37,6 +40,7 @@ export const workPhotos: WorkPhoto[] = [
   },
   {
     src: `${base}images/work/iprotect-db.jpg`,
+    webp: `${base}images/work/iprotect-db.webp`,
     alt: "Wall-mounted iPROTECT pump protection controller below a locked distribution board, with blue and grey pipework below",
     caption: "iPROTECT pump protection + DB — dry-run and surge protection fitted.",
     w: 853,
@@ -45,6 +49,7 @@ export const workPhotos: WorkPhoto[] = [
   },
   {
     src: `${base}images/work/tanks-passage.jpg`,
+    webp: `${base}images/work/tanks-passage.webp`,
     alt: "Two storage tanks and a bank of blue treatment vessels on a concrete platform along a side passage, booster pump at the foreground",
     caption: "Tanks, treatment line and booster set on the new platform — commissioned.",
     w: 1200,
@@ -53,6 +58,7 @@ export const workPhotos: WorkPhoto[] = [
   },
   {
     src: `${base}images/work/cartridge-rack.jpg`,
+    webp: `${base}images/work/cartridge-rack.webp`,
     alt: "Stainless cartridge rack with UV sterilizer, big-blue filter housing and pressure gauge against a stone wall",
     caption: "Cartridge rack, UV and big-blue housing on commissioning day.",
     w: 960,
@@ -81,6 +87,7 @@ export const workPhotos: WorkPhoto[] = [
   },
   {
     src: `${base}images/work/service-bakkie.jpg`,
+    webp: `${base}images/work/service-bakkie.webp`,
     alt: "JJ Holmes branded service bakkie with insurance-approved service provider livery and contact numbers on the door",
     caption: "Insurance-approved service provider — on the road.",
     w: 1254,
@@ -100,6 +107,7 @@ export const workPhotos: WorkPhoto[] = [
 /** The hero-grade bakkie crop (tighter band, brighter presence). */
 export const heroBakkie = {
   src: `${base}images/work/hero-bakkie.jpg`,
+  webp: `${base}images/work/hero-bakkie.webp`,
   alt: "JJ Holmes branded service bakkie — insurance-approved borehole pump service provider",
   w: 1254,
   h: 622,

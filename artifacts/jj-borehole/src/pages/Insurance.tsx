@@ -1,6 +1,7 @@
 import { ArrowRight, ShieldCheck, BadgeCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SubPageHeader, SubPageFooter } from "@/components/SubPageHeader";
+import { usePageMeta } from "@/lib/use-page-meta";
 
 /*
  * INSURANCE WORK — JJ Holmes Borehole Pumps
@@ -64,6 +65,10 @@ const insuranceWaText =
   "Please advise on next steps and documentation required.";
 
 export default function Insurance() {
+  usePageMeta(
+    "Insurance-Related Borehole Work | JJ Holmes Borehole Pumps",
+    "Borehole reinstatement, pump supply and yield testing for insurers and loss adjusters — full claim documentation including logs, certificates and pump curves.",
+  );
   return (
     <main id="main" className="min-h-screen bg-background relative overflow-hidden">
       <SubPageHeader />

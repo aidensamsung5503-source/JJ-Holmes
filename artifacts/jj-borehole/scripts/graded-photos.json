@@ -2,78 +2,100 @@
   {
     "src": "filter setup.jpeg",
     "out": "filtration-train.jpg",
+    "webp": "filtration-train.webp",
     "w": 1536,
     "h": 1024,
-    "kb": 129
+    "kb": 129,
+    "kbW": 94
   },
   {
     "src": "1.jpeg",
     "out": "booster-line.jpg",
+    "webp": "booster-line.webp",
     "w": 853,
     "h": 1280,
-    "kb": 188
+    "kb": 188,
+    "kbW": 199
   },
   {
     "src": "Control box and db.jpeg",
     "out": "iprotect-db.jpg",
+    "webp": "iprotect-db.webp",
     "w": 853,
     "h": 1280,
-    "kb": 98
+    "kb": 98,
+    "kbW": 87
   },
   {
     "src": "FULL 3.jpeg",
     "out": "tanks-passage.jpg",
+    "webp": "tanks-passage.webp",
     "w": 1200,
     "h": 1600,
-    "kb": 247
+    "kb": 246,
+    "kbW": 195
   },
   {
     "src": "full setup.jpeg",
     "out": "cartridge-rack.jpg",
+    "webp": "cartridge-rack.webp",
     "w": 960,
     "h": 1280,
-    "kb": 221
+    "kb": 221,
+    "kbW": 197
   },
   {
     "src": "Mechial removal.jpeg",
     "out": "pump-retrieval.jpg",
+    "webp": "pump-retrieval.webp",
     "w": 1024,
     "h": 1536,
-    "kb": 358
+    "kb": 359,
+    "kbW": 406
   },
   {
     "src": "Platfrom before tanks and settp.jpeg",
     "out": "platform-formwork.jpg",
+    "webp": "platform-formwork.webp",
     "w": 1280,
     "h": 575,
-    "kb": 147
+    "kb": 147,
+    "kbW": 147
   },
   {
     "src": "Pump high.jpeg",
     "out": "tank-tower.jpg",
+    "webp": "tank-tower.webp",
     "w": 1024,
     "h": 1536,
-    "kb": 230
+    "kb": 230,
+    "kbW": 216
   },
   {
     "src": "final car - Copy.jpeg",
     "out": "hero-bakkie.jpg",
+    "webp": "hero-bakkie.webp",
     "w": 1254,
     "h": 622,
-    "kb": 105
+    "kb": 104,
+    "kbW": 85
   },
   {
     "src": "final car - Copy.jpeg",
     "out": "service-bakkie.jpg",
+    "webp": "service-bakkie.webp",
     "w": 1254,
     "h": 706,
-    "kb": 115
+    "kb": 115,
+    "kbW": 94
   },
   {
     "src": "fleet numbers.webp",
     "out": "fleet.jpg",
+    "webp": "fleet.webp",
     "w": 1536,
     "h": 656,
-    "kb": 210
+    "kb": 210,
+    "kbW": 220
   }
 ]

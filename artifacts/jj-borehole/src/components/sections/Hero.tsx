@@ -393,15 +393,18 @@ export function Hero() {
           >
             <figure className="group relative rounded-[20px] bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-xs shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]">
               <div className="relative overflow-hidden rounded-[19px] bg-muted">
-                <img
-                  src={heroBakkie.src}
-                  alt={heroBakkie.alt}
-                  width={heroBakkie.w}
-                  height={heroBakkie.h}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="block w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
+                <picture>
+                  <source srcSet={heroBakkie.webp} type="image/webp" />
+                  <img
+                    src={heroBakkie.src}
+                    alt={heroBakkie.alt}
+                    width={heroBakkie.w}
+                    height={heroBakkie.h}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="block w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                </picture>
                 <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/40" aria-hidden="true" />
                 <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
                 <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
@@ -471,15 +474,18 @@ export function Hero() {
             transformStyle: "preserve-3d",
           }}
         >
-          <img
-            src={heroBakkie.src}
-            alt=""
-            width={heroBakkie.w}
-            height={heroBakkie.h}
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-[30%_center] lg:object-[48%_center] motion-reduce:object-[30%_center]"
-          />
+          <picture>
+            <source srcSet={heroBakkie.webp} type="image/webp" />
+            <img
+              src={heroBakkie.src}
+              alt=""
+              width={heroBakkie.w}
+              height={heroBakkie.h}
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-[30%_center] lg:object-[48%_center] motion-reduce:object-[30%_center]"
+            />
+          </picture>
 
           {/* scrims: left text panel + bottom blend into the next section.
               The bakkie is a bright, high-contrast photo — the left panel

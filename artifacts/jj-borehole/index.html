@@ -31,8 +31,15 @@
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
+        "@id": "https://jjholmesboreholepumps.co.za/#business",
         "name": "JJ Holmes Borehole Pumps",
-        "image": "https://jjholmesboreholepumps.co.za/opengraph.jpg",
+        "url": "https://jjholmesboreholepumps.co.za/",
+        "logo": "https://jjholmesboreholepumps.co.za/logo-light.png",
+        "image": [
+          "https://jjholmesboreholepumps.co.za/opengraph.jpg",
+          "https://jjholmesboreholepumps.co.za/images/work/fleet.jpg"
+        ],
+        "telephone": "+27684826594",
         "email": "william@jjholmesboreholepumps.co.za",
         "address": {
           "@type": "PostalAddress",
@@ -40,9 +47,82 @@
           "addressRegion": "Gauteng",
           "addressCountry": "South Africa"
         },
-        "areaServed": "Gauteng and surrounding areas",
+        "openingHoursSpecification": [{
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        }],
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Gauteng" },
+          { "@type": "AdministrativeArea", "name": "North West" },
+          { "@type": "AdministrativeArea", "name": "Mpumalanga" },
+          { "@type": "AdministrativeArea", "name": "Limpopo" },
+          { "@type": "AdministrativeArea", "name": "Free State" },
+          { "@type": "Country", "name": "South Africa" }
+        ],
         "description": "Premium borehole drilling, pump installation, solar-powered water systems, and emergency water infrastructure support.",
-        "url": "https://jjholmesboreholepumps.co.za/"
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Borehole and water systems services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Borehole drilling" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Borehole pump installation and repair" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Solar-powered borehole systems" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Borehole filtration and water treatment" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Borehole yield testing and certification" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "24/7 emergency borehole callouts" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Insurance-related borehole reinstatement" } }
+          ]
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How deep will my borehole need to be?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Depth is set by the local aquifer, not a fixed number. In Gauteng, productive zones typically sit between 60 and 180 m; in the Karoo we have hit yield at 30 m and drilled to 250 m. We run a geophysical survey before quoting so you know the target depth and probability of success before we mobilise." }
+          },
+          {
+            "@type": "Question",
+            "name": "Steel or PVC casing - which is better?",
+            "acceptedAnswer": { "@type": "Answer", "text": "PVC Class 9 or 12 is standard below 150 m in stable formations: corrosion-proof and cost-effective. Steel to SABS 62 is required for deeper holes, collapsing formations, dolomitic areas and screens that need structural rigidity. We specify per SANS 10299 from your geology log." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a safe yield and how is it tested?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Safe yield is the maximum sustainable abstraction without depleting the aquifer. We run a step-drawdown test to establish well efficiency, a constant-rate test at the selected rate, then monitor recovery. Certification follows SANS 10299 and is valid for five years." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you size the pump correctly?",
+            "acceptedAnswer": { "@type": "Answer", "text": "We match the pump curve to your duty point: required flow at required head, where head is static water level plus drawdown plus friction loss plus discharge pressure. We use Grundfos WebCAPS or Lorentz COMPASS with your test data, then verify the installation on site. Oversizing wastes energy; undersizing fails to deliver." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a variable speed drive?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Recommended for municipal backup, irrigation with varying zones, solar systems and any site where demand fluctuates. Benefits include 20-40% energy savings, soft start with no water hammer, dry-run protection and constant pressure. We use Grundfos CU3xx or Lorentz PSk controllers." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can solar run my pump at night?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Direct-drive solar runs only in daylight. For 24-hour supply you need battery backup, a grid-tied hybrid with VSD, or storage tanks sized for overnight demand. Tank storage plus daytime solar pumping is usually the most cost-effective architecture, and we model your consumption before recommending." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does annual maintenance include?",
+            "acceptedAnswer": { "@type": "Answer", "text": "From R2,800: pump inspection (amperage, vibration, insulation), flow and pressure verification, electrical panel check, VSD parameter review, filtration service, water-quality spot test, yield spot check and a digital job card with photos. Contract clients receive priority emergency response and a 10% parts discount." }
+          },
+          {
+            "@type": "Question",
+            "name": "What permits do I need?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Domestic use under 10 kl/day needs no licence under Schedule 1 of the National Water Act, though DWS registration is recommended. Commercial and agricultural users above 10 kl/day require a Water Use Licence Application; we prepare the technical report and handle municipal submissions." }
+          }
+        ]
       }
     </script>
   </head>

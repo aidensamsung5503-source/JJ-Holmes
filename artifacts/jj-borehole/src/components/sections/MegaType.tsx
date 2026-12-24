@@ -67,17 +67,20 @@ export function MegaType() {
       aria-labelledby="proof-heading"
       className="relative isolate flex min-h-[68svh] items-end overflow-hidden lg:min-h-[85svh]"
     >
-      <img
-        data-mega-img
-        src={photo.src}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        width={photo.w}
-        height={photo.h}
-        style={{ objectPosition: "50% 42%" }}
-        className="absolute inset-0 -z-10 h-full w-full object-cover will-change-transform"
-      />
+      <picture>
+        {photo.webp && <source srcSet={photo.webp} type="image/webp" />}
+        <img
+          data-mega-img
+          src={photo.src}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          width={photo.w}
+          height={photo.h}
+          style={{ objectPosition: "50% 42%" }}
+          className="absolute inset-0 -z-10 h-full w-full object-cover will-change-transform"
+        />
+      </picture>
       {/* Blend into the page above and below */}
       <div
         aria-hidden="true"

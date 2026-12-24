@@ -78,15 +78,18 @@ export function WorkGallery() {
               className={`group relative overflow-hidden rounded-2xl border border-border bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${spans[i] ?? ""}`}
               aria-label={`${photo.caption} — open full view`}
             >
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                width={photo.w}
-                height={photo.h}
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
-                style={{ objectPosition: photo.focal ?? "50% 50%" }}
-              />
+              <picture>
+                {photo.webp && <source srcSet={photo.webp} type="image/webp" />}
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  width={photo.w}
+                  height={photo.h}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                  style={{ objectPosition: photo.focal ?? "50% 50%" }}
+                />
+              </picture>
               <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-3 pt-10 text-left font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.85)] opacity-0 transition duration-300 group-hover:opacity-100">
                 {photo.caption}
               </span>
@@ -115,11 +118,14 @@ export function WorkGallery() {
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          <img
-            src={current.src}
-            alt={current.alt}
-            className="max-h-[72svh] w-auto max-w-[94vw] rounded-xl border border-border object-contain shadow-2xl lg:max-h-[78svh]"
-          />
+          <picture>
+            {current.webp && <source srcSet={current.webp} type="image/webp" />}
+            <img
+              src={current.src}
+              alt={current.alt}
+              className="max-h-[72svh] w-auto max-w-[94vw] rounded-xl border border-border object-contain shadow-2xl lg:max-h-[78svh]"
+            />
+          </picture>
 
           <div className="mt-5 flex w-full max-w-3xl items-center justify-between gap-4">
             <button
