@@ -52,13 +52,13 @@ export function Footer() {
       <div className="section-container relative py-16 lg:py-20">
         <div className="mb-14 flex flex-col gap-6 border-b border-white/15 pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[hsl(168_55%_64%)]">
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.15em] text-[hsl(168_55%_64%)]">
               Direct contact
             </p>
             <p className="mt-3 max-w-md font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Talk to a specialist, not a call centre.
             </p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-foreground/80">
+            <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-foreground/80">
               WhatsApp or email reaches the team directly. Emergencies are answered 24/7.
             </p>
           </div>
@@ -91,17 +91,17 @@ export function Footer() {
               height={314}
               className="h-24 w-auto object-contain transition-transform duration-300 hover:scale-[1.05]"
             />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-foreground/80">
+            <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-foreground/80">
               Borehole drilling, pump systems and solar-powered water systems for homes, farms and
               businesses since 1984.
             </p>
-            <p className="mt-5 border-t border-white/10 pt-4 font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.12em] text-foreground/70">
+            <p className="mt-5 border-t border-white/10 pt-4 font-mono text-[0.72rem] uppercase leading-relaxed tracking-[0.12em] text-foreground/70">
               SABS 10299 · SANS 241 · DWS registered · CIDB Grade 4
             </p>
           </div>
 
           <div>
-            <h3 className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[hsl(168_55%_64%)]">
+            <h3 className="font-mono text-[0.72rem] uppercase tracking-[0.15em] text-[hsl(168_55%_64%)]">
               Services
             </h3>
             <ul className="mt-4 space-y-0.5">
@@ -119,7 +119,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[hsl(168_55%_64%)]">
+            <h3 className="font-mono text-[0.72rem] uppercase tracking-[0.15em] text-[hsl(168_55%_64%)]">
               Company
             </h3>
             <ul className="mt-4 space-y-0.5">
@@ -137,7 +137,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[hsl(168_55%_64%)]">
+            <h3 className="font-mono text-[0.72rem] uppercase tracking-[0.15em] text-[hsl(168_55%_64%)]">
               Contact
             </h3>
             <ul className="mt-4 space-y-4 text-sm">
@@ -178,19 +178,19 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-foreground/70">
+          <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-foreground/70">
             © {year} JJ Holmes Borehole Pumps
           </p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy"
-              className="text-xs text-foreground/85 transition-colors hover:text-[hsl(168_60%_72%)]"
+              className="text-[0.8125rem] text-foreground/85 transition-colors hover:text-[hsl(168_60%_72%)]"
             >
               Privacy
             </Link>
             <Link
               href="/terms"
-              className="text-xs text-foreground/85 transition-colors hover:text-[hsl(168_60%_72%)]"
+              className="text-[0.8125rem] text-foreground/85 transition-colors hover:text-[hsl(168_60%_72%)]"
             >
               Terms
             </Link>

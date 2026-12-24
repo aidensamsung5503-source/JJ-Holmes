@@ -50,7 +50,7 @@ export function ThemeSwitcher() {
       {open ? (
         <div className="w-[228px] rounded-xl border border-border bg-card/95 p-3 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] backdrop-blur">
           <div className="mb-2 flex items-center justify-between">
-            <span className="flex items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground">
               <Palette className="h-3.5 w-3.5 text-primary" />
               Theme explorer
             </span>
@@ -90,7 +90,7 @@ export function ThemeSwitcher() {
           </div>
 
           <div className="mt-3 border-t border-border pt-2.5">
-            <span className="mb-1.5 flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="mb-1.5 flex items-center gap-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground">
               <LayoutGrid className="h-3 w-3" />
               Page layout
             </span>
@@ -116,7 +116,7 @@ export function ThemeSwitcher() {
           </div>
 
           <div className="mt-3 border-t border-border pt-2.5">
-            <span className="mb-1.5 block font-mono text-[0.55rem] uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="mb-1.5 block font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground">
               Hero layout
             </span>
             <div className="grid grid-cols-2 gap-1.5">
@@ -140,7 +140,7 @@ export function ThemeSwitcher() {
             </div>
           </div>
 
-          <p className="mt-2.5 text-[0.6rem] leading-snug text-muted-foreground/70">
+          <p className="mt-2.5 text-[0.72rem] leading-snug text-muted-foreground/70">
             Owner preview only — the public site always uses the standard theme.
           </p>
         </div>

@@ -87,7 +87,7 @@ export function WorkGallery() {
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
                 style={{ objectPosition: photo.focal ?? "50% 50%" }}
               />
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-8 text-left font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/90 opacity-0 transition duration-300 group-hover:opacity-100">
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-3 pt-10 text-left font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.85)] opacity-0 transition duration-300 group-hover:opacity-100">
                 {photo.caption}
               </span>
             </button>
@@ -132,7 +132,7 @@ export function WorkGallery() {
             </button>
             <div className="min-w-0 text-center">
               <p className="text-sm font-medium leading-snug text-foreground">{current.caption}</p>
-              <p className="mt-1 font-mono text-[0.58rem] uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="mt-1 font-mono text-[0.72rem] uppercase tracking-[0.15em] text-muted-foreground">
                 {String((open ?? 0) + 1).padStart(2, "0")} / {String(workPhotos.length).padStart(2, "0")} · Esc to close · ←/→ to browse
               </p>
             </div>

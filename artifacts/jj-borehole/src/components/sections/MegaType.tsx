@@ -85,7 +85,7 @@ export function MegaType() {
       />
 
       <div className="section-container relative pb-12 pt-36 lg:pb-20">
-        <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-foreground/70">
+        <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-foreground/70">
           Commissioned · whole-house filtration &amp; UV
         </p>
         <h2 id="proof-heading" className="sr-only">
@@ -103,7 +103,7 @@ export function MegaType() {
             ))}
           </p>
         </div>
-        <p data-mega-cap className="mt-5 max-w-md text-sm leading-relaxed text-foreground/85">
+        <p data-mega-cap className="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-foreground/85">
           {photo.caption}
         </p>
       </div>

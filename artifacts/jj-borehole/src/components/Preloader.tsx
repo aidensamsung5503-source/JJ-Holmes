@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Lock, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -217,12 +217,12 @@ export default function Preloader({ stalled = false }: { stalled?: boolean }) {
       )}
 
       {/* â”€â”€ Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <header className="absolute inset-x-0 top-0 z-20 flex items-start justify-between px-5 pt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/70 md:px-9 md:pt-7">
+      <header className="absolute inset-x-0 top-0 z-20 flex items-start justify-between px-5 pt-5 font-mono text-[11.5px] uppercase tracking-[0.16em] text-white/70 md:px-9 md:pt-7">
         <div className="flex flex-col gap-1">
-          <span className="font-display text-[13px] font-bold tracking-[0.24em] text-white">
+          <span className="font-display text-[13px] font-bold tracking-[0.17em] text-white">
             JJ HOLMES
           </span>
-          <span className="whitespace-nowrap text-white/45">
+          <span className="whitespace-nowrap text-white/65">
             Borehole Pumps <span className="text-white/25">//</span>{" "}
             {stalled ? "Access" : variant === "full" ? "Field film" : "Boot"}
           </span>
@@ -256,14 +256,14 @@ export default function Preloader({ stalled = false }: { stalled?: boolean }) {
       >
         <div className="flex items-end justify-between gap-4">
           <div className="min-w-0">
-            <p className="flex h-5 items-center font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/70">
+            <p className="flex h-5 items-center font-mono text-[11.5px] uppercase tracking-[0.14em] text-white/70">
               <span className="mr-2 text-primary" style={{ color: "hsl(var(--pl-brand))" }}>
                 &gt;
               </span>
               <span className="truncate">{status.label}</span>
               <span className="ml-1.5 inline-block h-3 w-[7px] animate-[pl-cursor_1s_steps(1)_infinite] bg-white/70" />
             </p>
-            <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
+            <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">
               Depth {(progress * 1.65).toFixed(1)} / 165.0 m Â· Est. 1984 Â· Gauteng
             </p>
           </div>
@@ -306,7 +306,7 @@ export default function Preloader({ stalled = false }: { stalled?: boolean }) {
         <button
           type="button"
           onClick={() => setExiting(true)}
-          className="absolute bottom-28 right-5 z-30 rounded-full border border-white/25 bg-black/35 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/75 backdrop-blur-sm transition-colors hover:border-white/60 hover:text-white md:bottom-32 md:right-9"
+          className="absolute bottom-28 right-5 z-30 rounded-full border border-white/25 bg-black/35 px-4 py-1.5 font-mono text-[11.5px] uppercase tracking-[0.16em] text-white/75 backdrop-blur-sm transition-colors hover:border-white/60 hover:text-white md:bottom-32 md:right-9"
         >
           Skip film â–¸
         </button>
@@ -323,7 +323,7 @@ export default function Preloader({ stalled = false }: { stalled?: boolean }) {
               <Lock className="h-5 w-5" style={{ color: "hsl(var(--pl-brand))" }} aria-hidden="true" />
             </span>
 
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">
+            <p className="mt-4 font-mono text-[11.5px] uppercase tracking-[0.17em] text-white/65">
               Connection stalled Â· 099%
             </p>
 

@@ -136,7 +136,7 @@ function Scene3D() {
       {nearView ? (
         <Suspense
           fallback={
-            <div className="absolute inset-0 grid place-items-center font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground/60">
+            <div className="absolute inset-0 grid place-items-center font-mono text-[0.72rem] uppercase tracking-[0.15em] text-muted-foreground/60">
               Loading 3D survey…
             </div>
           }
@@ -149,7 +149,7 @@ function Scene3D() {
       <span className="pointer-events-none absolute right-3 top-3 z-10 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
       <span className="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
       <span className="pointer-events-none absolute bottom-3 right-3 z-10 h-5 w-5 border-b border-r border-white/40" aria-hidden="true" />
-      <span className="pointer-events-none absolute left-1/2 top-3 z-10 -translate-x-1/2 font-mono text-[0.55rem] uppercase tracking-[0.24em] text-white/50">
+      <span className="pointer-events-none absolute left-1/2 top-3 z-10 -translate-x-1/2 font-mono text-[0.72rem] uppercase tracking-[0.17em] text-white/75">
         Live section · drag to inspect
       </span>
     </div>
@@ -196,7 +196,7 @@ export function SystemDesign() {
 
         <div className="mt-10 grid items-start gap-8 border-t border-border pt-8 lg:grid-cols-[1fr_auto]">
           <div>
-            <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.15em] text-muted-foreground">
               The survey establishes
             </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -222,12 +222,12 @@ export function SystemDesign() {
         <ul className="mt-14 grid gap-x-8 gap-y-6 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-5">
           {systemParts.map((part) => (
             <li key={part.number} className="flex gap-3">
-              <span className="mt-0.5 font-mono text-[0.62rem] tracking-[0.08em] text-secondary">
+              <span className="mt-0.5 font-mono text-[0.72rem] tracking-[0.08em] text-secondary">
                 {part.number}
               </span>
               <div>
                 <div className="text-sm font-medium text-foreground">{part.title}</div>
-                <div className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                <div className="mt-1 text-[0.8125rem] leading-relaxed text-muted-foreground">
                   {part.detail}
                 </div>
               </div>

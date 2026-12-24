@@ -43,7 +43,7 @@ const assurances = [
 const inputClass =
   "h-11 w-full rounded-lg border border-border bg-card px-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-destructive/60";
 const labelClass =
-  "mb-1.5 block font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground";
+  "mb-1.5 block font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground";
 
 export function Quote() {
   const [form, setForm] = useState(initialForm);
@@ -197,7 +197,7 @@ export function Quote() {
                   <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-bold text-foreground">Request received.</h3>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 max-w-sm text-[0.9375rem] leading-relaxed text-muted-foreground">
                   Thank you. A specialist will respond within one business day. For anything urgent, message us on WhatsApp or email the team.
                 </p>
                 <button
@@ -220,7 +220,7 @@ export function Quote() {
                 <h3 className="mt-5 font-display text-2xl font-bold text-foreground">
                   Your request is ready.
                 </h3>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 max-w-sm text-[0.9375rem] leading-relaxed text-muted-foreground">
                   Every detail you filled in is packed into a WhatsApp message — one tap and
                   it lands directly with the team.
                 </p>
@@ -261,7 +261,7 @@ export function Quote() {
                       aria-describedby={errors.name ? "quote-name-error" : undefined}
                     />
                     {errors.name ? (
-                      <p id="quote-name-error" role="alert" className="mt-1.5 text-xs font-medium text-destructive">
+                      <p id="quote-name-error" role="alert" className="mt-1.5 text-[0.8125rem] font-medium text-destructive">
                         {errors.name}
                       </p>
                     ) : null}
@@ -285,7 +285,7 @@ export function Quote() {
                       aria-describedby={errors.phone ? "quote-phone-error" : undefined}
                     />
                     {errors.phone ? (
-                      <p id="quote-phone-error" role="alert" className="mt-1.5 text-xs font-medium text-destructive">
+                      <p id="quote-phone-error" role="alert" className="mt-1.5 text-[0.8125rem] font-medium text-destructive">
                         {errors.phone}
                       </p>
                     ) : null}
@@ -313,7 +313,7 @@ export function Quote() {
                       aria-describedby={errors.email ? "quote-email-error" : undefined}
                     />
                     {errors.email ? (
-                      <p id="quote-email-error" role="alert" className="mt-1.5 text-xs font-medium text-destructive">
+                      <p id="quote-email-error" role="alert" className="mt-1.5 text-[0.8125rem] font-medium text-destructive">
                         {errors.email}
                       </p>
                     ) : null}
@@ -407,7 +407,7 @@ export function Quote() {
                   )}
                 </button>
 
-                <p className="text-center text-xs leading-relaxed text-muted-foreground">
+                <p className="text-center text-[0.8125rem] leading-relaxed text-muted-foreground">
                   We only use your details to respond to this enquiry.
                 </p>
               </form>

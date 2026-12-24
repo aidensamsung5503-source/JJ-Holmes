@@ -1,4 +1,4 @@
-﻿import { useEffect } from "react";
+import { useEffect } from "react";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, Mail, MessageCircle } from "lucide-react";
 
 /**
@@ -62,7 +62,7 @@ export default function ComingSoon() {
               className="h-14 w-auto object-contain sm:h-20"
             />
           </a>
-          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card/60 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground backdrop-blur">
+          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card/60 px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground backdrop-blur">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-50" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
@@ -73,7 +73,7 @@ export default function ComingSoon() {
 
         {/* centre */}
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <div className="mb-6 inline-flex items-center gap-2.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground sm:text-[0.66rem] sm:tracking-[0.22em]">
+          <div className="mb-6 inline-flex items-center gap-2.5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground sm:text-[0.75rem] sm:tracking-[0.16em]">
             <span className="h-px w-6 bg-gradient-to-r from-transparent to-primary sm:w-8" aria-hidden="true" />
             <span className="hidden sm:inline">Est. 1984 · </span>Alberton, Gauteng &amp; surroundings
           </div>
@@ -106,7 +106,7 @@ export default function ComingSoon() {
                 <Mail className="h-[19px] w-[19px]" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="mb-0.5 block font-mono text-[0.56rem] uppercase tracking-[0.16em] text-muted-foreground">
+                <span className="mb-0.5 block font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
                   Email the owner
                 </span>
                 <span className="block text-[0.78rem] font-medium leading-snug text-[hsl(38,22%,86%)] [overflow-wrap:anywhere]">
@@ -131,7 +131,7 @@ export default function ComingSoon() {
                 <MessageCircle className="h-[19px] w-[19px]" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="mb-0.5 block font-mono text-[0.56rem] uppercase tracking-[0.16em] text-muted-foreground">
+                <span className="mb-0.5 block font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
                   WhatsApp · 24/7
                 </span>
                 <span className="block text-[0.9rem] font-medium leading-snug text-[hsl(38,22%,86%)]">
@@ -165,14 +165,14 @@ export default function ComingSoon() {
             </a>
           </div>
 
-          <p className="mt-6 flex items-center justify-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-muted-foreground/70">
+          <p className="mt-6 flex items-center justify-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground/70">
             <Check className="h-[13px] w-[13px] text-primary" aria-hidden="true" />
             SABS 10299 · SANS 241 · DWS registered · CIDB Grade 4
           </p>
         </div>
 
         {/* footer */}
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-muted-foreground/70">
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted-foreground/70">
           <span>© {new Date().getFullYear()} JJ Holmes Borehole Pumps · Alberton, Gauteng</span>
           <span>Site launching soon</span>
         </footer>

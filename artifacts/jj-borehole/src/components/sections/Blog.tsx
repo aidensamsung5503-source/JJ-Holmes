@@ -75,7 +75,7 @@ export function Blog() {
             title={<span id="blog-heading">Notes from the field.</span>}
             description="What we learn on site, written up properly — for engineers, farmers, estate managers and anyone who owns a borehole."
           />
-          <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-muted-foreground">
             New articles monthly
           </p>
         </div>
@@ -87,10 +87,10 @@ export function Blog() {
               className="flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/25"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="rounded-full bg-primary/[0.07] px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary">
+                <span className="rounded-full bg-primary/[0.07] px-3 py-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-primary">
                   {article.category}
                 </span>
-                <span className="flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted-foreground">
+                <span className="flex items-center gap-1.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-muted-foreground">
                   <Clock className="h-3 w-3" aria-hidden="true" />
                   {article.readTime}
                 </span>
@@ -99,9 +99,9 @@ export function Blog() {
               <h3 className="mt-5 font-display text-[1.15rem] font-bold leading-snug tracking-tight text-foreground">
                 {article.title}
               </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>
+              <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-muted-foreground">{article.excerpt}</p>
 
-              <div className="mt-6 flex items-center justify-between border-t border-border pt-4 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground">
+              <div className="mt-6 flex items-center justify-between border-t border-border pt-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted-foreground">
                 <span>JJ Holmes field team</span>
                 <span>{article.date}</span>
               </div>
@@ -112,7 +112,7 @@ export function Blog() {
                   openerRef.current = event.currentTarget;
                   setOpenArticle(article);
                 }}
-                className="mt-4 inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-primary transition-colors hover:text-primary/70"
+                className="mt-4 inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-primary transition-colors hover:text-primary/70"
               >
                 Read full article
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -143,7 +143,7 @@ export function Blog() {
               <>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="rounded-full bg-primary/[0.07] px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary">
+                <span className="rounded-full bg-primary/[0.07] px-3 py-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-primary">
                   {openArticle.category}
                 </span>
                 <h3 id="article-title" className="mt-4 font-display text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl">
@@ -158,7 +158,7 @@ export function Blog() {
               </DialogPrimitive.Close>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground">
+            <div className="mt-5 flex flex-wrap items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <Clock className="h-3 w-3" aria-hidden="true" />
                 {openArticle.readTime}
@@ -169,13 +169,13 @@ export function Blog() {
 
             <div className="mt-6 space-y-4">
               {openArticle.body.map((paragraph, index) => (
-                <p key={index} className="text-sm leading-relaxed text-foreground/80">
+                <p key={index} className="text-[0.9375rem] leading-relaxed text-foreground/80">
                   {paragraph}
                 </p>
               ))}
             </div>
 
-            <div className="mt-8 border-t border-border pt-5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground">
+            <div className="mt-8 border-t border-border pt-5 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted-foreground">
               <span>JJ Holmes field team</span>
             </div>
               </>

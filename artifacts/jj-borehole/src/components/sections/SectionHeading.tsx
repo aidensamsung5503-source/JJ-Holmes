@@ -67,7 +67,7 @@ export function SectionHeading({
     >
       <p
         data-sh-eyebrow
-        className={`flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.24em] text-secondary ${
+        className={`flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.17em] text-secondary ${
           centered ? "justify-center" : ""
         }`}
       >
@@ -77,7 +77,7 @@ export function SectionHeading({
       <div className="overflow-hidden">
         <h2
           data-sh-title
-          className="mt-4 font-display text-[1.9rem] font-bold leading-[1.08] tracking-tight text-foreground text-balance sm:text-[2.3rem] lg:text-[2.7rem]"
+          className="mt-4 font-display text-[1.9rem] font-bold leading-[1.12] tracking-tight text-foreground text-balance sm:text-[2.3rem] lg:text-[2.7rem]"
         >
           {title}
         </h2>

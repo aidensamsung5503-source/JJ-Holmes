@@ -67,7 +67,7 @@ export function PhotoMarquee() {
   return (
     <section aria-label="Photos of completed work" className="border-y border-border bg-muted/30 py-10 lg:py-14">
       <div className="section-container">
-        <p className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
           From the field — real jobs, commissioning day
         </p>
       </div>

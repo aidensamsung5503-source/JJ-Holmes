@@ -135,10 +135,10 @@ function BeforeAfter({ aspect = "aspect-[16/10]" }: { aspect?: string }) {
         className="absolute inset-y-0 w-0.5 bg-white/80"
         style={{ left: `${pos}%` }}
       />
-      <span className="absolute left-4 top-4 rounded-full bg-black/55 px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+      <span className="absolute left-4 top-4 rounded-full bg-black/55 px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-white backdrop-blur-sm">
         Before · slab + formwork
       </span>
-      <span className="absolute right-4 top-4 rounded-full bg-black/55 px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+      <span className="absolute right-4 top-4 rounded-full bg-black/55 px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-white backdrop-blur-sm">
         After · tanks + treatment
       </span>
       <input
@@ -210,7 +210,7 @@ export function FeaturedProjects() {
             title={<span id="projects-heading">Recent work, photographed on commissioning day.</span>}
             description="Real jobs from our own cameras — no stock photos, no renderings. What you see is what we handed over."
           />
-          <p className="max-w-xs border-l-2 border-secondary/40 pl-4 text-sm leading-relaxed text-muted-foreground">
+          <p className="max-w-xs border-l-2 border-secondary/40 pl-4 text-[0.9375rem] leading-relaxed text-muted-foreground">
             Every install closes with a handover walkthrough: system settings, maintenance
             schedule and warranty.
           </p>
@@ -225,7 +225,7 @@ export function FeaturedProjects() {
                 One site, two stages — the platform is poured and cured, then the tanks,
                 treatment line and booster go on top.
               </p>
-              <p className="shrink-0 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground">
                 Ground-up install · drag to compare
               </p>
             </div>
@@ -254,19 +254,19 @@ export function FeaturedProjects() {
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-secondary">
+                <span className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-secondary">
                   {project.type}
                 </span>
 
                 <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-foreground">
                   {project.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{project.summary}</p>
 
                 <dl className="mt-6 grid grid-cols-3 gap-2 rounded-xl bg-muted/50 p-3">
                   {project.metrics.map(([label, value]) => (
                     <div key={label}>
-                      <dt className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-muted-foreground">
+                      <dt className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground">
                         {label}
                       </dt>
                       <dd className="mt-1 font-display text-[0.95rem] font-bold leading-tight text-foreground">
@@ -284,7 +284,7 @@ export function FeaturedProjects() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-border px-6 py-3.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
+              <div className="flex items-center justify-between border-t border-border px-6 py-3.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground">
                 <span>
                   Report {String(projects.indexOf(project) + 1).padStart(2, "0")} · {project.date}
                 </span>

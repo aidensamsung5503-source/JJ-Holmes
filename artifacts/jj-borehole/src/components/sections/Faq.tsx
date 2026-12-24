@@ -63,7 +63,7 @@ export function Faq() {
             />
 
             <div className="mt-8 rounded-2xl border border-border bg-background p-5">
-              <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground">
                 Speak to a specialist
               </p>
               <a
@@ -73,7 +73,7 @@ export function Faq() {
                 <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 william@jjholmesboreholepumps.co.za
               </a>
-              <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-4 border-t border-border pt-4 text-[0.8125rem] leading-relaxed text-muted-foreground">
                 Mon–Fri 07:00–17:00 · Sat 08:00–13:00 · 24/7 emergency line
               </p>
             </div>

@@ -131,13 +131,13 @@ export function Services() {
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2">
-          <span className="badge badge-primary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+          <span className="badge badge-primary font-mono text-[0.72rem] uppercase tracking-[0.14em]">
             Core · Gauteng — 2-Hour Emergency
           </span>
-          <span className="badge badge-secondary font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+          <span className="badge badge-secondary font-mono text-[0.72rem] uppercase tracking-[0.14em]">
             Extended · Surrounding Provinces
           </span>
-          <span className="badge font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+          <span className="badge font-mono text-[0.72rem] uppercase tracking-[0.14em]">
             National · Emergency Callouts
           </span>
         </div>
@@ -163,11 +163,11 @@ export function Services() {
               <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-foreground">
                 {service.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{service.description}</p>
 
               <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4">
                 {service.tags.map((tag) => (
-                  <li key={tag} className="flex items-center gap-1.5 font-mono text-[0.64rem] uppercase tracking-[0.1em] text-muted-foreground">
+                  <li key={tag} className="flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-muted-foreground">
                     <span className="h-1 w-1 rounded-full bg-secondary/70" aria-hidden="true" />
                     {tag}
                   </li>
@@ -180,7 +180,7 @@ export function Services() {
         {/* Where we work: core area vs. emergency coverage */}
         <div id="coverage" className="mt-14">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <h3 className="font-mono text-[0.66rem] uppercase tracking-[0.2em] text-secondary">
+            <h3 className="font-mono text-[0.75rem] uppercase tracking-[0.15em] text-secondary">
               Service coverage
             </h3>
             <p className="text-xs text-muted-foreground">
@@ -218,7 +218,7 @@ export function Services() {
               },
             ].map((tier) => (
               <div key={tier.tier} className="bg-card p-5 sm:p-6">
-                <div className="flex items-center justify-between gap-3 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground">
+                <div className="flex items-center justify-between gap-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
                   <span>{tier.tier}</span>
                   <span
                     className={`h-2 w-2 rounded-full ${
@@ -231,8 +231,8 @@ export function Services() {
                   {tier.area}
                 </div>
                 <div className="mt-1 text-sm font-medium text-primary">{tier.title}</div>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{tier.detail}</p>
-                <p className="mt-4 border-t border-border pt-3 font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.08em] text-muted-foreground/70">
+                <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">{tier.detail}</p>
+                <p className="mt-4 border-t border-border pt-3 font-mono text-[0.72rem] uppercase leading-relaxed tracking-[0.08em] text-muted-foreground/70">
                   {tier.places}
                 </p>
               </div>

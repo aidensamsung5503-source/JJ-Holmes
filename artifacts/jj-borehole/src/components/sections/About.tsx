@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ArrowRight } from "lucide-react";
 import { PartnerMarquee } from "./PartnerMarquee";
@@ -36,7 +36,7 @@ export function About() {
           <div className="grid gap-4 lg:grid-cols-6">
             {/* intro — full width, horizontal rhythm */}
             <div className="lg:col-span-6">
-              <p className="flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.24em] text-[hsl(var(--band-fg))]/85">
+              <p className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.17em] text-[hsl(var(--band-fg))]/85">
                 <span className="h-px w-8 bg-[hsl(28_55%_74%_/_0.5)]" aria-hidden="true" />
                 Our approach
               </p>
@@ -59,17 +59,17 @@ export function About() {
                 className="rounded-2xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm lg:col-span-2"
               >
                 <h3 className="font-display text-base font-bold">{principle.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[hsl(var(--band-fg))]/85">{principle.body}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--band-fg))]/85">{principle.body}</p>
               </div>
             ))}
 
             {/* field standard — full width, steps horizontal */}
             <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8 lg:col-span-6">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-[hsl(var(--band-fg))]/85">
+                <span className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-[hsl(var(--band-fg))]/85">
                   The field standard
                 </span>
-                <span className="font-mono text-[0.64rem] uppercase tracking-[0.18em] text-[hsl(var(--band-fg))]/85">
+                <span className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-[hsl(var(--band-fg))]/85">
                   04 stages
                 </span>
               </div>
@@ -82,7 +82,7 @@ export function About() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-6 border-t border-white/10 pt-5 text-sm leading-relaxed text-[hsl(var(--band-fg))]/85">
+              <p className="mt-6 border-t border-white/10 pt-5 text-[0.9375rem] leading-relaxed text-[hsl(var(--band-fg))]/85">
                 Every installation is handed over with a digital pack: borehole log, yield
                 certificate, pump curve, wiring diagram and warranty.
               </p>
@@ -100,7 +100,7 @@ export function About() {
         <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
             <p
-              className="flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.24em] text-[hsl(var(--band-fg))]/85"
+              className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.17em] text-[hsl(var(--band-fg))]/85"
             >
               <span className="h-px w-8 bg-[hsl(28_55%_74%_/_0.5)]" aria-hidden="true" />
               Our approach
@@ -131,7 +131,7 @@ export function About() {
                   className="border-t border-white/15 pt-4"
                 >
                   <h3 className="font-display text-base font-bold">{principle.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[hsl(var(--band-fg))]/85">{principle.body}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--band-fg))]/85">{principle.body}</p>
                 </div>
               ))}
             </div>
@@ -149,10 +149,10 @@ export function About() {
             className="self-start rounded-2xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-[hsl(var(--band-fg))]/85">
+              <span className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-[hsl(var(--band-fg))]/85">
                 The field standard
               </span>
-              <span className="font-mono text-[0.64rem] uppercase tracking-[0.18em] text-[hsl(var(--band-fg))]/85">
+              <span className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-[hsl(var(--band-fg))]/85">
                 04 stages
               </span>
             </div>
@@ -174,7 +174,7 @@ export function About() {
               ))}
             </ol>
 
-            <p className="mt-4 border-t border-white/10 pt-5 text-sm leading-relaxed text-[hsl(var(--band-fg))]/85">
+            <p className="mt-4 border-t border-white/10 pt-5 text-[0.9375rem] leading-relaxed text-[hsl(var(--band-fg))]/85">
               Every installation is handed over with a digital pack: borehole log, yield
               certificate, pump curve, wiring diagram and warranty.
             </p>

@@ -29,7 +29,7 @@ export function SubPageHeader() {
           target="_blank"
           rel="noreferrer"
           aria-label="Chat with JJ Holmes on WhatsApp"
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
         >
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" aria-hidden="true" />
           <span className="hidden sm:inline">24/7 WhatsApp</span>
@@ -46,7 +46,7 @@ export function SubPageFooter() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="section-container flex flex-col items-center justify-between gap-3 py-8 sm:flex-row">
-        <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground">
           © {year} JJ Holmes Borehole Pumps · Alberton, Gauteng
         </p>
         <div className="flex items-center gap-5 text-xs text-muted-foreground">

@@ -277,7 +277,7 @@ export function Hero() {
     <>
       <motion.p
         {...fade(0.15)}
-        className="inline-flex items-center gap-3 rounded-full border border-border bg-background/60 px-4 py-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-muted-foreground backdrop-blur sm:text-[0.68rem] sm:tracking-[0.2em]"
+        className="inline-flex items-center gap-3 rounded-full border border-border bg-background/60 px-4 py-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted-foreground backdrop-blur sm:text-[0.75rem] sm:tracking-[0.15em]"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true" />
         Est. 1984 · Alberton, Gauteng &amp; surroundings
@@ -285,7 +285,7 @@ export function Hero() {
 
       <h1
         id="hero-heading"
-        className="mt-7 font-display text-[2.9rem] font-bold leading-[1.02] tracking-tight text-foreground text-balance sm:text-[4rem] lg:text-[5.1rem]"
+        className="mt-7 font-display text-[2.9rem] font-bold leading-[1.05] tracking-tight text-foreground text-balance sm:text-[4rem] lg:text-[5.1rem]"
       >
         <KineticLine words={["Clean", "water,"]} lineIndex={0} />
         <KineticLine words={["engineered", "to", "last."]} lineIndex={1} gradient className="mt-1" />
@@ -328,7 +328,7 @@ export function Hero() {
         {credentials.map((item) => (
           <li
             key={item}
-            className="flex items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground"
+            className="flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-muted-foreground"
           >
             <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             {item}
@@ -421,7 +421,7 @@ export function Hero() {
               </div>
             </figure>
             <p
-              className="mt-3 text-center font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground/70"
+              className="mt-3 text-center font-mono text-[0.72rem] uppercase tracking-[0.15em] text-muted-foreground/70"
               aria-hidden="true"
             >
               Service bakkie · insurance-approved provider

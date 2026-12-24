@@ -50,7 +50,7 @@ export function Testimonials() {
             eyebrow="Client outcomes"
             title={<span id="testimonials-heading">The work speaks for itself.</span>}
           />
-          <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-muted-foreground">
             4.9 average · 120+ installations reviewed
           </p>
         </div>
@@ -75,7 +75,7 @@ export function Testimonials() {
               <figcaption className="mt-6 border-t border-border pt-5">
                 <div className="flex items-center gap-3">
                   <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-[0.62rem] font-bold text-primary"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-[0.72rem] font-bold text-primary"
                     aria-hidden="true"
                   >
                     {initials(item.name)}
@@ -87,7 +87,7 @@ export function Testimonials() {
                     </div>
                   </div>
                 </div>
-                <div className="mt-3 inline-flex rounded-md bg-primary/[0.07] px-2.5 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-primary">
+                <div className="mt-3 inline-flex rounded-md bg-primary/[0.07] px-2.5 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-primary">
                   {item.result}
                 </div>
               </figcaption>

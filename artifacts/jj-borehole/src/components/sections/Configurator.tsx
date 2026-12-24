@@ -135,7 +135,7 @@ function PillGroup<T extends string>({
 }) {
   return (
     <div>
-      <div className="mb-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-secondary">
+      <div className="mb-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-secondary">
         {label}
       </div>
       <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={label}>
@@ -200,7 +200,7 @@ export function ConfiguratorSection() {
             title={<span id="configurator-heading">Borehole configurator.</span>}
             description="Pick three things — get an indicative Franklin-based system profile in seconds."
           />
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-amber-400">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-amber-400">
             <TriangleAlert className="h-3 w-3" aria-hidden="true" />
             Estimate only — not a quote
           </span>
@@ -244,7 +244,7 @@ export function ConfiguratorSection() {
               <dl className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3.5 lg:grid-cols-3">
                 {specs.map((spec) => (
                   <div key={spec.label}>
-                    <dt className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-muted-foreground">
+                    <dt className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground">
                       {spec.label}
                     </dt>
                     <dd className="mt-1 text-sm font-semibold leading-snug text-foreground">
@@ -255,10 +255,10 @@ export function ConfiguratorSection() {
               </dl>
 
               <details className="group mt-5 rounded-lg border border-border bg-muted/40 px-4 py-3">
-                <summary className="cursor-pointer list-none font-mono text-[0.62rem] uppercase tracking-[0.16em] text-primary marker:hidden">
+                <summary className="cursor-pointer list-none font-mono text-[0.72rem] uppercase tracking-[0.16em] text-primary marker:hidden">
                   Franklin AIM notes behind this estimate
                 </summary>
-                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-foreground/80">
+                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[0.8125rem] leading-relaxed text-foreground/80">
                   <li><strong className="text-foreground">Cooling:</strong> {result.cooling}</li>
                   <li><strong className="text-foreground">Setting depth:</strong> {result.setting}</li>
                   <li><strong className="text-foreground">Protection:</strong> {result.protection}</li>
@@ -292,11 +292,11 @@ export function ConfiguratorSection() {
           </div>
         </div>
 
-        <p className="mt-2 text-right text-[0.62rem] text-muted-foreground/60">
+        <p className="mt-2 text-right text-[0.72rem] text-muted-foreground/60">
           Water strike photo: P.J. Kradolfer · CC BY-SA 4.0 · Wikimedia Commons
         </p>
 
-        <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-3 flex items-start gap-2 text-[0.8125rem] leading-relaxed text-muted-foreground">
           <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
           <span>
             <strong className="text-foreground">Estimate only:</strong> no prices, no binding quote and no

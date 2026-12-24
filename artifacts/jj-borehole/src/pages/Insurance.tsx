@@ -80,7 +80,7 @@ export default function Insurance() {
               Insurance-related installations
             </h1>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
+          <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
             <BadgeCheck className="h-2.5 w-2.5 text-cyan-400" aria-hidden="true" />
             Insurer-approved workmanship
           </div>
@@ -134,7 +134,7 @@ export default function Insurance() {
                   {client.name}
                 </div>
                 <div className="mt-1 flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-cyan-400">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-cyan-400">
                     <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
                     {client.status}
                   </span>
@@ -143,7 +143,7 @@ export default function Insurance() {
                   </span>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground/60">
+                <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground/60">
                   {client.work}
                 </p>
 
@@ -151,7 +151,7 @@ export default function Insurance() {
                   href={client.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary hover:underline"
+                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-primary hover:underline"
                 >
                   Visit {client.name}
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />

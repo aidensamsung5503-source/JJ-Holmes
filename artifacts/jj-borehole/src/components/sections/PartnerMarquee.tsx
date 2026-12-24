@@ -32,7 +32,7 @@ export function PartnerMarquee({
       {partners.map((name) => (
         <li
           key={name}
-          className="flex items-center gap-10 whitespace-nowrap font-mono text-[0.66rem] uppercase tracking-[0.22em]"
+          className="flex items-center gap-10 whitespace-nowrap font-mono text-[0.75rem] uppercase tracking-[0.16em]"
         >
           {name}
           <span className={`h-1 w-1 rounded-full ${dot}`} aria-hidden="true" />
@@ -44,7 +44,7 @@ export function PartnerMarquee({
   return (
     <div className={`border-t pt-5 ${tone}`}>
       <div className="flex items-center gap-4">
-        <span className="shrink-0 font-mono text-[0.58rem] uppercase tracking-[0.24em] opacity-70">
+        <span className="shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.17em] opacity-70">
           {label}
         </span>
         <div
