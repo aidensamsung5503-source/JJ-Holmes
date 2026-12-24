@@ -1014,3 +1014,29 @@ footer[id] {
   --scene-rock-4: 242 24% 16%;
   --scene-rock-5: 243 22% 12%;
 }
+
+/* Royal contrast pass — calm base accent, brighter highlights reserved
+   for the headline gradient + CTAs; deeper bg for separation. Appended
+   after the base royal block so it wins the cascade. */
+[data-theme="royal"] {
+  --background: 240 32% 6.5%;
+  --primary: 240 72% 58%;
+  --border: 240 22% 14%;
+  --card-border: 240 22% 14%;
+  --line-faint: 240 20% 16%;
+  --grad-a: 240 78% 60%;
+  --grad-b: 240 90% 66%;
+  --grad-c: 250 62% 64%;
+  --scene-water: 240 72% 58%;
+}
+
+/* Band (About) — dedicated tokens so full-bleed bands can sit calmer
+   than interactive accents in vivid themes */
+:root {
+  --band: var(--primary);
+  --band-fg: var(--primary-foreground);
+}
+[data-theme="royal"] {
+  --band: 242 48% 38%;
+  --band-fg: 230 30% 96%;
+}
