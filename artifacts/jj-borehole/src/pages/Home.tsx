@@ -9,7 +9,6 @@ import { PhotoMarquee } from "@/components/sections/PhotoMarquee";
 import { WorkGallery } from "@/components/sections/WorkGallery";
 import { SystemDesign } from "@/components/sections/SystemDesign";
 import { ConfiguratorSection } from "@/components/sections/Configurator";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { Blog } from "@/components/sections/Blog";
 import { Quote } from "@/components/sections/Quote";
@@ -30,7 +29,6 @@ export default function Home() {
       <WorkGallery />
       <SystemDesign />
       <ConfiguratorSection />
-      <Testimonials />
       <Faq />
       <Blog />
       <Quote />

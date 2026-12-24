@@ -47,7 +47,7 @@ const articles: Article[] = [
     category: "Maintenance",
     title: "Borehole rehabilitation ROI: when to clean, re-drill or walk away",
     excerpt:
-      "A decision framework from 200+ rehabilitation jobs, including specific-capacity recovery thresholds and the 60% rule for re-drilling.",
+      "A decision framework built on real rehabilitation jobs, including specific-capacity recovery thresholds and the 60% rule for re-drilling.",
     body: [
       "Rehabilitation is only worth it when the existing borehole is close to its design capacity. Specific-capacity recovery below roughly 60% of design typically justifies cleaning or deepening rather than replacement.",
       "We start with sand cleaning and screen re-sieving, then step up to liner replacement or re-drilling only when cleaning fails to restore yield. Every step is measured against specific capacity, not intuition.",
@@ -102,7 +102,7 @@ export function Blog() {
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>
 
               <div className="mt-6 flex items-center justify-between border-t border-border pt-4 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground">
-                <span>J. Holmes, Pr.Eng</span>
+                <span>JJ Holmes field team</span>
                 <span>{article.date}</span>
               </div>
 
@@ -176,7 +176,7 @@ export function Blog() {
             </div>
 
             <div className="mt-8 border-t border-border pt-5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground">
-              <span>J. Holmes, Pr.Eng</span>
+              <span>JJ Holmes field team</span>
             </div>
               </>
             ) : null}

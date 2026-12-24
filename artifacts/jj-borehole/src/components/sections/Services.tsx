@@ -39,14 +39,14 @@ const services: Service[] = [
     description:
       "Grundfos, Lorentz and DAB systems sized to your duty point, with VSD control and a clean install.",
     icon: Wrench,
-    tags: ["Submersible & surface", "Constant pressure", "5-year warranty"],
+    tags: ["Submersible & surface", "Constant pressure", "Manufacturer warranties"],
   },
   {
     title: "Solar Pump Systems",
     description:
       "Off-grid water security with MPPT controllers and battery or tank storage sized to your demand.",
     icon: Sun,
-    tags: ["Zero grid cost", "MPPT 98%+", "Hybrid ready"],
+    tags: ["Zero grid cost", "High-efficiency MPPT", "Hybrid ready"],
   },
   {
     title: "Borehole Testing",

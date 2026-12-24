@@ -74,6 +74,13 @@ function SiteVisual() {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/5 to-transparent" aria-hidden="true" />
         {/* Bottom scrim ensures caption/grid remain readable over the image */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
+        {/* Left edge: the source diagram's depth labels are clipped at the
+            file edge — fade that sliver out so the crop never reads as broken */}
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 w-[10%]"
+          style={{ background: "linear-gradient(90deg, hsl(215 30% 9%), transparent)" }}
+          aria-hidden="true"
+        />
       </div>
     </motion.figure>
   );

@@ -22,7 +22,7 @@ import {
 } from "@/lib/theme-explorer";
 
 const THEME_META: Record<ThemeName, { label: string; swatch: string }> = {
-  rig: { label: "Rig (current)", swatch: "linear-gradient(120deg, hsl(215 24% 14%), hsl(168 50% 45%))" },
+  rig: { label: "Rig — teal", swatch: "linear-gradient(120deg, hsl(215 24% 14%), hsl(168 50% 45%))" },
   royal: { label: "Royal — logo blue", swatch: "linear-gradient(120deg, hsl(240 30% 9%), hsl(240 85% 64%))" },
   ember: { label: "Ember — amber", swatch: "linear-gradient(120deg, hsl(20 16% 9%), hsl(28 72% 52%))" },
   signal: { label: "Signal — orange", swatch: "linear-gradient(120deg, hsl(220 9% 8%), hsl(22 95% 53%))" },
@@ -84,7 +84,7 @@ export function ThemeSwitcher() {
                   style={{ background: THEME_META[t].swatch }}
                   aria-hidden="true"
                 />
-                {THEME_META[t].label}
+                {theme === t ? `${THEME_META[t].label} (current)` : THEME_META[t].label}
               </button>
             ))}
           </div>

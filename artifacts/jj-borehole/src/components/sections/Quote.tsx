@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "success" | "error" | "whatsapp";
 
 const initialForm = {
   name: "",
@@ -103,7 +103,17 @@ export function Quote() {
     setStatus("submitting");
     setWaUrl(null);
 
-    const apiUrl = (import.meta.env.VITE_API_URL as string | undefined) ?? "/api/quote";
+    const apiUrl = import.meta.env.VITE_API_URL as string | undefined;
+
+    // Static hosting (GitHub Pages): there is no backend to POST to, so hand
+    // the enquiry straight to WhatsApp with every detail pre-filled — an
+    // intentional flow, not an error. When VITE_API_URL is set (a real
+    // backend exists), the fetch path below takes over.
+    if (!apiUrl) {
+      setWaUrl(buildWhatsApp());
+      setStatus("whatsapp");
+      return;
+    }
 
     try {
       const response = await fetch(apiUrl, {
@@ -196,6 +206,39 @@ export function Quote() {
                   className="btn-outline mt-6 h-11 px-5 text-sm"
                 >
                   Send another request
+                </button>
+              </div>
+            ) : status === "whatsapp" ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex min-h-[420px] flex-col items-center justify-center text-center"
+              >
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/[0.08] text-primary">
+                  <MessageCircle className="h-7 w-7" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 font-display text-2xl font-bold text-foreground">
+                  Your request is ready.
+                </h3>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                  Every detail you filled in is packed into a WhatsApp message — one tap and
+                  it lands directly with the team.
+                </p>
+                <a
+                  href={waUrl ?? "https://wa.me/27697823969"}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-primary mt-6 h-12 gap-2 px-6 text-[0.95rem]"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Send via WhatsApp
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="btn-outline mt-3 h-11 px-5 text-sm"
+                >
+                  Edit the details
                 </button>
               </div>
             ) : (

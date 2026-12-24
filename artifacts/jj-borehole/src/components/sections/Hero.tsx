@@ -478,7 +478,7 @@ export function Hero() {
             height={heroBakkie.h}
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-[48%_center] motion-reduce:object-[48%_center]"
+            className="absolute inset-0 h-full w-full object-cover object-[30%_center] lg:object-[48%_center] motion-reduce:object-[30%_center]"
           />
 
           {/* scrims: left text panel + bottom blend into the next section.

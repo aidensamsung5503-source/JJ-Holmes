@@ -8,8 +8,8 @@ import { ArrowRight } from "lucide-react";
 
 const stats = [
   { value: 40, suffix: "+", format: undefined, label: "Years in the field" },
-  { value: 1200, suffix: "+", format: { useGrouping: true }, label: "Boreholes completed" },
-  { value: 300, suffix: "\u00A0m", format: undefined, label: "Maximum drill depth" },
+  { value: 9, suffix: "", format: undefined, label: "Provinces on call" },
+  { value: 300, suffix: "\u00A0m", format: undefined, label: "Drill depth capability" },
   { value: null, static: "24/7", label: "Emergency response" },
 ];
 
