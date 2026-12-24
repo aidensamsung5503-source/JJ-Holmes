@@ -1,0 +1,64 @@
+/* Photo-pass styles — marquee rows + before/after slider.
+   (Kept out of index.css: that file is not UTF-8 and is byte-safe-edited
+   only; everything the photo pass needs lives here.) */
+
+/* Photo marquee: two rows drifting in opposite directions.
+   Content is rendered twice inside a w-max flex track; translating the
+   track by -50% (or +50% for the reversed row) loops seamlessly. */
+@keyframes photo-scroll-a {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes photo-scroll-b {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+.photo-track-a { animation: photo-scroll-a 70s linear infinite; }
+.photo-track-b { animation: photo-scroll-b 80s linear infinite; }
+.photo-row:hover .photo-track-a,
+.photo-row:hover .photo-track-b { animation-play-state: paused; }
+
+/* Before/after reveal slider */
+.ba-slider input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+.ba-slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: hsl(0 0% 100% / 0.35);
+  border-radius: 999px;
+}
+.ba-slider input[type="range"]::-moz-range-track {
+  height: 3px;
+  background: hsl(0 0% 100% / 0.35);
+  border-radius: 999px;
+}
+.ba-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7.5px;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+  border: 2px solid hsl(0 0% 100%);
+  box-shadow: 0 2px 8px hsl(0 0% 0% / 0.4);
+}
+.ba-slider input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+  border: 2px solid hsl(0 0% 100%);
+  box-shadow: 0 2px 8px hsl(0 0% 0% / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-track-a,
+  .photo-track-b {
+    animation: none !important;
+  }
+}
