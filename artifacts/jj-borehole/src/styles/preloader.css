@@ -1,0 +1,29 @@
+/* Film-preloader keyframes + brand pin (theme-token driven; lives outside
+   index.css, which is byte-safe-edited only). */
+
+/* The preloader is a brand moment: pin it to the logo-true Royal blue so it
+   stays on-brand even on routes where no theme param is applied (the
+   pre-launch gate renders the site's raw default theme). */
+.pl-root {
+  --pl-brand: 241 70% 60%;
+}
+
+/* Water-strike pulse: a soft brand-coloured bloom as progress hits 100. */
+@keyframes pl-strike {
+  0%   { opacity: 0; transform: scale(1.06); }
+  35%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* Terminal cursor blink. */
+@keyframes pl-cursor {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[pl-strike_0\.9s_ease-out_forwards\],
+  .animate-\[pl-cursor_1s_steps\(1\)_infinite\] {
+    animation: none !important;
+  }
+}

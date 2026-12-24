@@ -1,0 +1,72 @@
+[
+  {
+    "src": "filter setup.jpeg",
+    "out": "filtration-train.jpg",
+    "w": 1536,
+    "h": 1024,
+    "kb": 129
+  },
+  {
+    "src": "1.jpeg",
+    "out": "booster-line.jpg",
+    "w": 853,
+    "h": 1280,
+    "kb": 188
+  },
+  {
+    "src": "Control box and db.jpeg",
+    "out": "iprotect-db.jpg",
+    "w": 853,
+    "h": 1280,
+    "kb": 98
+  },
+  {
+    "src": "FULL 3.jpeg",
+    "out": "tanks-passage.jpg",
+    "w": 1200,
+    "h": 1600,
+    "kb": 246
+  },
+  {
+    "src": "full setup.jpeg",
+    "out": "cartridge-rack.jpg",
+    "w": 960,
+    "h": 1280,
+    "kb": 221
+  },
+  {
+    "src": "Mechial removal.jpeg",
+    "out": "pump-retrieval.jpg",
+    "w": 1024,
+    "h": 1536,
+    "kb": 358
+  },
+  {
+    "src": "Platfrom before tanks and settp.jpeg",
+    "out": "platform-formwork.jpg",
+    "w": 1280,
+    "h": 575,
+    "kb": 147
+  },
+  {
+    "src": "Pump high.jpeg",
+    "out": "tank-tower.jpg",
+    "w": 1024,
+    "h": 1536,
+    "kb": 230
+  },
+  {
+    "src": "final car - Copy.jpeg",
+    "out": "hero-bakkie.jpg",
+    "w": 1254,
+    "h": 622,
+    "kb": 104
+  },
+  {
+    "src": "final car - Copy.jpeg",
+    "out": "service-bakkie.jpg",
+    "w": 1254,
+    "h": 706,
+    "kb": 115
+  }
+]
