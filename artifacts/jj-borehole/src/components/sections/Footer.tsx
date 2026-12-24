@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "wouter";
-import { Clock, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Star } from "lucide-react";
 
 const serviceLinks = [
   ["Borehole drilling", "services"],
@@ -78,6 +78,15 @@ export function Footer() {
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               Email the team
+            </a>
+            <a
+              href="https://g.page/r/CUYkPSiBmxNoEBQ/review"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 bg-white/[0.06] px-5 text-sm font-semibold text-foreground transition-colors hover:border-[hsl(38_90%_65%)] hover:bg-white/[0.12]"
+            >
+              <Star className="h-4 w-4" aria-hidden="true" />
+              Review us on Google
             </a>
           </div>
         </div>

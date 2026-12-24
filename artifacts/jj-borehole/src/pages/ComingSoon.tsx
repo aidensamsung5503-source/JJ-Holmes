@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowRight, ArrowUpRight, Check, ChevronRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, Mail, MessageCircle, Star } from "lucide-react";
 
 /**
  * Coming Soon page — premium placeholder matching the JJ Holmes design system.
@@ -140,6 +140,28 @@ export default function ComingSoon() {
               </span>
               <ChevronRight
                 className="h-4 w-4 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-primary"
+                aria-hidden="true"
+              />
+            </a>
+            <a
+              href="https://g.page/r/CUYkPSiBmxNoEBQ/review"
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center gap-3.5 rounded-[14px] border border-border bg-gradient-to-b from-card to-[hsl(215,24%,14%)] px-4 py-3.5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-primary/25 bg-primary/10 text-primary">
+                <Star className="h-[19px] w-[19px]" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="mb-0.5 block font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
+                  Google Business
+                </span>
+                <span className="block text-[0.78rem] font-medium leading-snug text-[hsl(38,22%,86%)]">
+                  Review us on Google
+                </span>
+              </span>
+              <ChevronRight
+                className="hidden h-4 w-4 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-primary min-[400px]:block"
                 aria-hidden="true"
               />
             </a>
