@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { scrollToId, gsap, prefersReducedMotion } from "@/lib/smooth-scroll";
-import { useSiteLayout } from "@/lib/theme-explorer";
 import { useGSAP } from "@gsap/react";
 
 const base = import.meta.env.BASE_URL;
@@ -25,12 +24,9 @@ type Project = {
   outcome: string;
   date: string;
   footerRight: string;
-  image?: string;
-  alt?: string;
+  image: string;
+  alt: string;
   focal?: string;
-  /** before/after slider pair (overrides image) */
-  before?: { src: string; alt: string };
-  after?: { src: string; alt: string; focal?: string };
 };
 
 const projects: Project[] = [
@@ -69,36 +65,55 @@ const projects: Project[] = [
     focal: "50% 30%",
   },
   {
-    type: "Ground-up install",
-    title: "From slab to system",
+    type: "Water storage",
+    title: "Elevated tank stand",
     summary:
-      "Platform first, then tanks, treatment and booster on top — one site, staged properly, no shortcuts.",
+      "Steel stand raising the tank for gravity pressure — pipework trenched, routed and connected in the same visit.",
     metrics: [
-      ["Stage 1", "Slab + formwork"],
-      ["Stage 2", "Tanks + treatment"],
+      ["Structure", "Steel stand"],
+      ["Feed", "Gravity + booster"],
       ["State", "Commissioned"],
     ],
-    outcome: "Two visits, one finished water system.",
+    outcome: "Pressure at the taps without a pump running every time.",
     date: "Dec 2026",
-    footerRight: "Same site, two stages",
-    before: {
-      src: `${base}images/work/platform-formwork.jpg`,
-      alt: "Slab formwork with rebar mesh prepared for the tank platform",
-    },
-    after: {
-      src: `${base}images/work/tanks-passage.jpg`,
-      alt: "Tanks and treatment vessels set on the finished platform",
-      focal: "50% 55%",
-    },
+    footerRight: "Trench routed clean",
+    image: `${base}images/work/tank-tower.jpg`,
+    alt: "Elevated steel tank stand carrying a green storage tank with a fresh pipework trench",
+    focal: "50% 32%",
+  },
+  {
+    type: "Repairs & maintenance",
+    title: "Pump retrieval & refit",
+    summary:
+      "A-frame and chain hoist rigged over the wellhead — pump out, serviced and back down the hole without touching the casing.",
+    metrics: [
+      ["Rig", "A-frame + hoist"],
+      ["Access", "Wellhead plinth"],
+      ["State", "Back in service"],
+    ],
+    outcome: "Old pump out, refit done, site left clean.",
+    date: "Dec 2026",
+    footerRight: "Retrieval rig on site",
+    image: `${base}images/work/pump-retrieval.jpg`,
+    alt: "A-frame tripod with chain hoist rigged over a borehole wellhead on a concrete plinth",
+    focal: "50% 42%",
   },
 ];
 
-/** Draggable before/after reveal inside a card. */
-function BeforeAfter({ before, after }: { before: Project["before"]; after: Project["after"] }) {
+/** Draggable before/after reveal — shared by the full-width feature. */
+function BeforeAfter({ aspect = "aspect-[16/10]" }: { aspect?: string }) {
   const [pos, setPos] = useState(55);
-  if (!before || !after) return null;
+  const before = {
+    src: `${base}images/work/platform-formwork.jpg`,
+    alt: "Slab formwork with rebar mesh prepared for the tank platform",
+  };
+  const after = {
+    src: `${base}images/work/tanks-passage.jpg`,
+    alt: "Tanks and treatment vessels set on the finished platform",
+    focal: "50% 55%",
+  };
   return (
-    <div className="ba-slider relative aspect-[16/10] overflow-hidden">
+    <div className={`ba-slider relative ${aspect} overflow-hidden`}>
       {/* bottom layer: after */}
       <img
         src={after.src}
@@ -120,11 +135,11 @@ function BeforeAfter({ before, after }: { before: Project["before"]; after: Proj
         className="absolute inset-y-0 w-0.5 bg-white/80"
         style={{ left: `${pos}%` }}
       />
-      <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-white">
-        Before
+      <span className="absolute left-4 top-4 rounded-full bg-black/55 px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+        Before · slab + formwork
       </span>
-      <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-white">
-        After
+      <span className="absolute right-4 top-4 rounded-full bg-black/55 px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+        After · tanks + treatment
       </span>
       <input
         type="range"
@@ -133,7 +148,7 @@ function BeforeAfter({ before, after }: { before: Project["before"]; after: Proj
         value={pos}
         onChange={(e) => setPos(Number(e.target.value))}
         aria-label="Reveal before and after"
-        className="absolute inset-x-4 bottom-3 w-[calc(100%-2rem)]"
+        className="absolute inset-x-5 bottom-4 w-[calc(100%-2.5rem)]"
       />
     </div>
   );
@@ -141,7 +156,6 @@ function BeforeAfter({ before, after }: { before: Project["before"]; after: Proj
 
 export function FeaturedProjects() {
   const root = useRef<HTMLElement>(null);
-  const bento = useSiteLayout() === "bento";
 
   // Cards rise in staggered, then drift at slightly different rates while
   // scrolling — a quiet depth parallax across the grid.
@@ -167,7 +181,7 @@ export function FeaturedProjects() {
           card,
           { y: 0 },
           {
-            y: (i - 1) * -34,
+            y: (i % 2 === 0 ? -1 : 1) * -26,
             ease: "none",
             scrollTrigger: {
               trigger: grid,
@@ -202,48 +216,42 @@ export function FeaturedProjects() {
           </p>
         </div>
 
+        {/* ===== Full-width transformation feature ===== */}
+        <div data-transformation className="mt-12">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card">
+            <BeforeAfter aspect="aspect-[16/10] lg:aspect-[12/5]" />
+            <div className="flex flex-col gap-2 border-t border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <p className="text-sm font-medium text-foreground/85">
+                One site, two stages — the platform is poured and cured, then the tanks,
+                treatment line and booster go on top.
+              </p>
+              <p className="shrink-0 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground">
+                Ground-up install · drag to compare
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* ===== Four commissioned jobs ===== */}
         <div
           data-projects-grid
-          className={
-            bento
-              ? "mt-12 grid gap-5 lg:grid-cols-2 lg:grid-rows-2"
-              : "mt-12 grid gap-5 lg:grid-cols-3"
-          }
+          className="mt-5 grid gap-5 lg:grid-cols-2"
         >
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <article
               key={project.title}
               data-card
-              className={`group flex flex-col overflow-hidden rounded-2xl border border-border bg-card will-change-transform ${
-                bento && index === 0 ? "lg:row-span-2" : ""
-              }`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card will-change-transform"
             >
-              {/* Photo — fixed area on regular cards, flexible on the tall bento card */}
-              {project.before && project.after ? (
-                <BeforeAfter before={project.before} after={project.after} />
-              ) : project.image ? (
-                bento && index === 0 ? (
-                  <div className="relative min-h-[280px] flex-1 overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.alt}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                      style={{ objectPosition: project.focal ?? "50% 50%" }}
-                    />
-                  </div>
-                ) : (
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.alt}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                      style={{ objectPosition: project.focal ?? "50% 50%" }}
-                    />
-                  </div>
-                )
-              ) : null}
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  style={{ objectPosition: project.focal ?? "50% 50%" }}
+                />
+              </div>
 
               <div className="flex flex-1 flex-col p-6">
                 <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-secondary">
@@ -278,7 +286,7 @@ export function FeaturedProjects() {
 
               <div className="flex items-center justify-between border-t border-border px-6 py-3.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
                 <span>
-                  Report {String(index + 1).padStart(2, "0")} · {project.date}
+                  Report {String(projects.indexOf(project) + 1).padStart(2, "0")} · {project.date}
                 </span>
                 <span className="text-right">{project.footerRight}</span>
               </div>

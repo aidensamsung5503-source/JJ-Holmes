@@ -18,6 +18,7 @@ const spans = [
   "row-span-2",   // pump retrieval
   "col-span-2",   // platform formwork (wide)
   "",             // tank tower
+  "col-span-2",   // service bakkie (wide)
 ];
 
 export function WorkGallery() {

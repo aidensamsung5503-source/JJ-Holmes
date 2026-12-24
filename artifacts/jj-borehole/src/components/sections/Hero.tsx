@@ -13,6 +13,7 @@ import {
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { scrollToId } from "@/lib/smooth-scroll";
 import { currentHeroLayout, type HeroLayout } from "@/lib/theme-explorer";
+import { heroBakkie } from "@/lib/work-photos";
 
 const credentials = ["SABS 10299", "SANS 241", "DWS registered", "CIDB Grade 4"];
 
@@ -393,10 +394,10 @@ export function Hero() {
             <figure className="group relative rounded-[20px] bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-xs shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]">
               <div className="relative overflow-hidden rounded-[19px] bg-muted">
                 <img
-                  src={`${import.meta.env.BASE_URL}images/borehole-cutaway.jpg`}
-                  alt="Solar borehole system cutaway: solar array and storage tank at ground level, borehole casing through soil and rock past the 60 metre water table to a submersible pump in the aquifer at 180 metres"
-                  width={1113}
-                  height={944}
+                  src={heroBakkie.src}
+                  alt={heroBakkie.alt}
+                  width={heroBakkie.w}
+                  height={heroBakkie.h}
                   fetchPriority="high"
                   decoding="async"
                   className="block w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -423,7 +424,7 @@ export function Hero() {
               className="mt-3 text-center font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground/70"
               aria-hidden="true"
             >
-              Section A-A · scale 1:50
+              Service bakkie · insurance-approved provider
             </p>
           </motion.div>
         </div>
@@ -471,22 +472,29 @@ export function Hero() {
           }}
         >
           <img
-            src={`${import.meta.env.BASE_URL}images/borehole-cutaway.jpg`}
+            src={heroBakkie.src}
             alt=""
-            width={1113}
-            height={944}
+            width={heroBakkie.w}
+            height={heroBakkie.h}
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-[72%_center] motion-reduce:object-[60%_center]"
+            className="absolute inset-0 h-full w-full object-cover object-[48%_center] motion-reduce:object-[48%_center]"
           />
 
-          {/* scrims: left text panel + bottom blend into the next section */}
+          {/* scrims: left text panel + bottom blend into the next section.
+              The bakkie is a bright, high-contrast photo — the left panel
+              scrim carries headline legibility, plus a soft global dim so
+              the white bodywork never fights the type. */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(92deg, hsl(var(--hero-scrim)) 4%, hsl(var(--hero-scrim) / 0.92) 30%, hsl(var(--hero-scrim) / 0.55) 52%, transparent 78%)",
+                "linear-gradient(92deg, hsl(var(--hero-scrim)) 4%, hsl(var(--hero-scrim) / 0.92) 30%, hsl(var(--hero-scrim) / 0.6) 52%, hsl(var(--hero-scrim) / 0.18) 78%)",
             }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "hsl(var(--background) / 0.18)" }}
           />
           <div
             className="absolute inset-x-0 bottom-0 h-[46%]"
@@ -547,16 +555,6 @@ export function Hero() {
           {content}
         </motion.div>
       </motion.div>
-
-      {/* technical depth badge — sits over the scene's aquifer zone */}
-      <motion.p
-        {...fade(1.9)}
-        className="absolute bottom-24 right-6 z-10 hidden select-none text-right font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.2em] text-foreground/55 lg:block"
-        aria-hidden="true"
-      >
-        Water table · 60 m
-        <span className="block text-primary/80">Aquifer at 180 m</span>
-      </motion.p>
 
       {/* scroll cue */}
       <motion.button

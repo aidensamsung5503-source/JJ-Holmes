@@ -79,7 +79,23 @@ export const workPhotos: WorkPhoto[] = [
     w: 1024,
     h: 1536,
   },
+  {
+    src: `${base}images/work/service-bakkie.jpg`,
+    alt: "JJ Holmes branded service bakkie with insurance-approved service provider livery and contact numbers on the door",
+    caption: "Insurance-approved service provider — on the road.",
+    w: 1254,
+    h: 706,
+    focal: "50% 50%",
+  },
 ];
+
+/** The hero-grade bakkie crop (tighter band, brighter presence). */
+export const heroBakkie = {
+  src: `${base}images/work/hero-bakkie.jpg`,
+  alt: "JJ Holmes branded service bakkie — insurance-approved borehole pump service provider",
+  w: 1254,
+  h: 622,
+};
 
 /** Bakkie tile lands here once the owner's fixed file is processed. */
 export const photoByName = (name: string) =>

@@ -16,8 +16,6 @@ import { scrollToId, gsap, prefersReducedMotion } from "@/lib/smooth-scroll";
 import { useSiteLayout } from "@/lib/theme-explorer";
 import { useGSAP } from "@gsap/react";
 
-const base = import.meta.env.BASE_URL;
-
 type Service = {
   title: string;
   description: string;
@@ -63,9 +61,6 @@ const services: Service[] = [
       "24/7 emergency response, motor rewinds, filtration upgrades and annual service contracts.",
     icon: Waves,
     tags: ["2-hour Gauteng", "All brands", "Priority SLA"],
-    image: `${base}images/work/pump-retrieval.jpg`,
-    imageAlt: "A-frame tripod and chain hoist rigged over a borehole wellhead",
-    focal: "50% 42%",
   },
   {
     title: "Water Tank Supply",
@@ -73,9 +68,6 @@ const services: Service[] = [
       "JoJo, SBS and custom steel tanks with booster pumps, filtration and level monitoring.",
     icon: Layers,
     tags: ["5,000–500,000 L", "Booster sets", "Level monitoring"],
-    image: `${base}images/work/tank-tower.jpg`,
-    imageAlt: "Elevated steel tank stand carrying a green storage tank",
-    focal: "50% 30%",
   },
 ];
 
@@ -161,21 +153,10 @@ export function Services() {
             <article
               key={service.title}
               data-card
-              className={`group flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)] ${
+              className={`group flex flex-col rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)] ${
                 bento && spans[i] ? spans[i] : ""
               }`}
             >
-              {service.image && (
-                <div className="relative -mx-2 mb-5 aspect-[16/9] overflow-hidden rounded-xl">
-                  <img
-                    src={service.image}
-                    alt={service.imageAlt}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                    style={{ objectPosition: service.focal ?? "50% 50%" }}
-                  />
-                </div>
-              )}
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/[0.07] text-primary">
                 <service.icon className="h-5 w-5" aria-hidden="true" />
               </div>
