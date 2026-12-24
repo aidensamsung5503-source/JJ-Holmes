@@ -87,6 +87,14 @@ export const workPhotos: WorkPhoto[] = [
     h: 706,
     focal: "50% 50%",
   },
+  {
+    src: `${base}images/work/fleet.jpg`,
+    alt: "Two JJ Holmes branded work bakkies — the single-cab service rig with canopy and the double-cab — parked nose-to-nose on the lawn",
+    caption: "The fleet, ready for the next call-out.",
+    w: 1536,
+    h: 820,
+    focal: "50% 45%",
+  },
 ];
 
 /** The hero-grade bakkie crop (tighter band, brighter presence). */

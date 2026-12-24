@@ -41,6 +41,13 @@ const MAP = [
     crop: { top: 300, height: 706 }, // slightly more context (gallery)
     strength: "strong",
   },
+  // the fleet: real two-bakkie shot, bottom lawn trimmed, standard de-AI grade
+  {
+    match: "both bakkies",
+    out: "fleet.jpg",
+    edge: 1536,
+    crop: { top: 0, height: 820 },
+  },
 ];
 
 const files = readdirSync(SOURCE_DIR);

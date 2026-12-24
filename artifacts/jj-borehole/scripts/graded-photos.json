@@ -25,7 +25,7 @@
     "out": "tanks-passage.jpg",
     "w": 1200,
     "h": 1600,
-    "kb": 246
+    "kb": 247
   },
   {
     "src": "full setup.jpeg",
@@ -39,7 +39,7 @@
     "out": "pump-retrieval.jpg",
     "w": 1024,
     "h": 1536,
-    "kb": 358
+    "kb": 359
   },
   {
     "src": "Platfrom before tanks and settp.jpeg",
@@ -60,7 +60,7 @@
     "out": "hero-bakkie.jpg",
     "w": 1254,
     "h": 622,
-    "kb": 104
+    "kb": 105
   },
   {
     "src": "final car - Copy.jpeg",
@@ -68,5 +68,12 @@
     "w": 1254,
     "h": 706,
     "kb": 115
+  },
+  {
+    "src": "both bakkies.jpeg",
+    "out": "fleet.jpg",
+    "w": 1536,
+    "h": 820,
+    "kb": 252
   }
 ]
