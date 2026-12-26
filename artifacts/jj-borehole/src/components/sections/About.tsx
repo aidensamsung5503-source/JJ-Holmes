@@ -44,7 +44,8 @@ export function About() {
                 Forty years of getting water right the first time.
               </h2>
               <p className="mt-5 max-w-3xl text-[1.02rem] leading-relaxed text-[hsl(var(--band-fg))]/90">
-                JJ Holmes has drilled and equipped boreholes since 1984. Four decades in the same
+                JJ Holmes has drilled and equipped more than 9,700 boreholes since 1984. Four
+                decades in the same
                 terrain taught us that reliable water is not about the biggest pump — it is about
                 reading the ground, specifying honest materials and matching every component to the
                 aquifer. We also work alongside Stewards and Ljoyds and Alberton Pumps and
@@ -115,7 +116,8 @@ export function About() {
             <p
               className="mt-5 max-w-xl text-[1.02rem] leading-relaxed text-[hsl(var(--band-fg))]/90"
             >
-              JJ Holmes has drilled and equipped boreholes since 1984. Four decades in the same
+              JJ Holmes has drilled and equipped more than 9,700 boreholes since 1984. Four
+              decades in the same
               terrain taught us that reliable water is not about the biggest pump — it is about
               reading the ground, specifying honest materials and matching every component to the
               aquifer.

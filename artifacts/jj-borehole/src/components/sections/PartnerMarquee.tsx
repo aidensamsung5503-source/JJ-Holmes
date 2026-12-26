@@ -21,11 +21,15 @@ export function PartnerMarquee({
   label?: string;
 }) {
   const reduced = prefersReducedMotion();
+  /* teal variant sits on the full-bleed band (bg = --band): text must use
+     --band-fg, NOT --primary-foreground (dark navy = 1.9:1 on the band) */
   const tone =
     variant === "teal"
-      ? "text-primary-foreground/70 border-white/15"
+      ? "text-[hsl(var(--band-fg))]/90 border-white/15"
       : "text-muted-foreground border-border";
-  const dot = variant === "teal" ? "bg-primary-foreground/50" : "bg-secondary/70";
+  const dot =
+    variant === "teal" ? "bg-[hsl(var(--band-fg))]/60" : "bg-secondary/70";
+  const labelTone = variant === "teal" ? "opacity-90" : "opacity-70";
 
   const row = (key: string) => (
     <ul key={key} aria-hidden={key === "b"} className="flex shrink-0 items-center gap-10 pr-10">
@@ -44,7 +48,9 @@ export function PartnerMarquee({
   return (
     <div className={`border-t pt-5 ${tone}`}>
       <div className="flex items-center gap-4">
-        <span className="shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.17em] opacity-70">
+        <span
+          className={`shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.17em] ${labelTone}`}
+        >
           {label}
         </span>
         <div

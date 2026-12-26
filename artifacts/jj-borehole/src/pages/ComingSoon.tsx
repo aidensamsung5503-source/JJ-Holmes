@@ -80,13 +80,17 @@ export default function ComingSoon() {
 
           <h1 className="max-w-[16ch] font-display text-[clamp(2.15rem,7.5vw,5.4rem)] font-extrabold leading-[1] tracking-[-0.03em]">
             A new site is{" "}
-            <span className="block bg-gradient-to-r from-primary to-[hsl(168,55%,55%)] bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-primary to-[hsl(250,70%,68%)] bg-clip-text text-transparent">
               on the way.
             </span>
           </h1>
 
           <p className="mt-6 max-w-[52ch] text-[clamp(1rem,1.4vw,1.15rem)] leading-relaxed text-muted-foreground">
-            JJ Holmes Borehole Pumps is rebuilding its home online. Four decades
+            JJ Holmes Borehole Pumps is rebuilding its home online. Four
+            decades and{" "}
+            <strong className="font-semibold text-[hsl(38,25%,82%)]">
+              more than 9,700 boreholes
+            </strong>{" "}
             of family-run experience —{" "}
             <strong className="font-semibold text-[hsl(38,25%,82%)]">
               borehole drilling, pump installations and solar-powered water

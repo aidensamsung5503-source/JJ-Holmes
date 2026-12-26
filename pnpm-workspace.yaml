@@ -12,6 +12,7 @@ packages:
 
 onlyBuiltDependencies:
   - esbuild
+  - ffmpeg-static
 
 catalog:
   '@replit/vite-plugin-cartographer': ^0.5.21

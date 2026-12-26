@@ -7,6 +7,7 @@ import NumberFlow from "@number-flow/react";
 import { ArrowRight } from "lucide-react";
 
 const stats = [
+  { value: 9700, suffix: "+", format: { useGrouping: true, maximumFractionDigits: 0 }, label: "Boreholes completed" },
   { value: 40, suffix: "+", format: undefined, label: "Years in the field" },
   { value: 9, suffix: "", format: undefined, label: "Provinces on call" },
   { value: 300, suffix: "\u00A0m", format: undefined, label: "Drill depth capability" },
@@ -68,7 +69,7 @@ export function Stats() {
           className={
             bento
               ? "grid grid-cols-2 gap-3 py-4 lg:grid-cols-6"
-              : "grid grid-cols-2 lg:grid-cols-4"
+              : "grid grid-cols-2 lg:grid-cols-5"
           }
         >
           {stats.map((stat, index) => (
@@ -78,10 +79,10 @@ export function Stats() {
               className={
                 bento
                   ? `rounded-xl border border-border bg-background/40 p-5 sm:p-6 ${
-                      index === 0
+                      index <= 1
                         ? "col-span-2 lg:col-span-3 lg:py-8"
-                        : index === 1
-                          ? "col-span-2 lg:col-span-3 lg:py-8"
+                        : index === stats.length - 1
+                          ? "col-span-2 lg:col-span-2"
                           : "lg:col-span-2"
                     }`
                   : `px-2 py-7 sm:px-6 lg:py-8 ${
@@ -122,7 +123,7 @@ export function Stats() {
             <a
               href="#quote"
               data-stat-cell
-              className="col-span-2 flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/[0.07] p-5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary/60 sm:p-6 lg:col-span-2"
+              className="col-span-2 flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/[0.07] p-5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary/60 sm:p-6 lg:col-span-6"
             >
               Start with an assessment
               <ArrowRight className="h-4 w-4 text-primary" aria-hidden="true" />

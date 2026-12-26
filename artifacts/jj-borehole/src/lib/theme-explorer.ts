@@ -1,14 +1,12 @@
 /**
- * Theme explorer — owner-preview only.
+ * Theme system — Royal + bento are the shipped, hard-set defaults.
  *
- * Lets the owner flip the whole site between colour themes and hero
- * layouts while the launch gate is up. Driven by `?preview=1984`:
- *   ?site=1&preview=1984&theme=ember      → starts in a theme
- *   ?site=1&preview=1984&hero=split      → starts in split hero layout
- *   ?site=1&preview=1984&layout=bento    → starts in bento page layout
- * Selections persist to sessionStorage and apply via data-attributes on
- * <html> (data-theme / data-hero / data-layout). The public site is
- * never affected: without the owner key nothing reads or writes these.
+ * Applied via data-attributes on <html> (data-theme / data-hero /
+ * data-layout). The owner preview URL can still override for checks:
+ *   ?site=1&preview=1984&theme=ember      → temporary theme override
+ *   ?site=1&preview=1984&hero=split       → temporary hero layout override
+ *   ?site=1&preview=1984&layout=classic   → temporary page layout override
+ * The public site always receives the defaults: royal / cinema / bento.
  */
 
 import { useEffect, useState } from "react";
@@ -58,27 +56,27 @@ export function isExplorerAvailable(): boolean {
   return ownerActive();
 }
 
-/** Apply from ?theme= override or sessionStorage. Safe to call pre-paint. */
+/** Apply the shipped look. Royal + bento are the universal defaults;
+    the owner preview URL params (theme/hero/layout) still override them.
+    Safe to call pre-paint. */
 export function initExplorer(): void {
   if (typeof document === "undefined") return;
-  if (!ownerActive()) return;
 
   try {
     const params = new URLSearchParams(window.location.search);
-    const qTheme = params.get("theme");
-    const qHero = params.get("hero");
-    const qLayout = params.get("layout");
+    const owner = ownerActive();
+    const qTheme = owner ? params.get("theme") : null;
+    const qHero = owner ? params.get("hero") : null;
+    const qLayout = owner ? params.get("layout") : null;
 
     const theme =
-      qTheme && THEMES.includes(qTheme as ThemeName)
-        ? qTheme
-        : stored(THEME_KEY);
+      qTheme && THEMES.includes(qTheme as ThemeName) ? qTheme : "royal";
     const hero =
       qHero && HERO_LAYOUTS.includes(qHero as HeroLayout) ? qHero : stored(HERO_KEY);
     const pageLayout =
       qLayout && PAGE_LAYOUTS.includes(qLayout as PageLayout)
         ? qLayout
-        : stored(LAYOUT_KEY);
+        : "bento";
 
     if (theme && THEMES.includes(theme as ThemeName)) {
       document.documentElement.dataset.theme = theme;
@@ -95,9 +93,9 @@ export function initExplorer(): void {
 }
 
 export function currentTheme(): ThemeName {
-  if (typeof document === "undefined") return "rig";
+  if (typeof document === "undefined") return "royal";
   const t = document.documentElement.dataset.theme as ThemeName | undefined;
-  return t && THEMES.includes(t) ? t : "rig";
+  return t && THEMES.includes(t) ? t : "royal";
 }
 
 export function currentHeroLayout(): HeroLayout {
@@ -107,9 +105,9 @@ export function currentHeroLayout(): HeroLayout {
 }
 
 export function currentPageLayout(): PageLayout {
-  if (typeof document === "undefined") return "classic";
+  if (typeof document === "undefined") return "bento";
   const l = document.documentElement.dataset.layout as PageLayout | undefined;
-  return l && PAGE_LAYOUTS.includes(l) ? l : "classic";
+  return l && PAGE_LAYOUTS.includes(l) ? l : "bento";
 }
 
 export function setTheme(theme: ThemeName): void {

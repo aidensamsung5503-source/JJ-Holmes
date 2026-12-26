@@ -1,0 +1,86 @@
+/* ==========================================================================
+   ROYAL HIGH-CONTRAST PASS — the shipped look (hard-set theme).
+   Layered after index.css (see main.tsx import order) so it wins the
+   cascade without touching the byte-sensitive original.
+
+   Two-accent model:
+   --primary = bright periwinkle tint for text/icons/links/borders
+               (~9:1 against the background — labels, badges, chips pop)
+   --cta     = saturated royal blue for button surfaces, white labels
+               (~5:1 — buttons finally read as the primary action)
+
+   Cards sit on a deeper background with a visible edge so panels
+   separate instead of blending in.
+   ========================================================================== */
+
+/* Fallbacks for non-royal themes (kept for owner-preview overrides):
+   CTA mirrors the base primary so nothing renders with undefined vars. */
+:root {
+  --cta: var(--primary);
+  --cta-foreground: var(--primary-foreground);
+}
+
+/* ------------------------------------------------------------------ */
+/* ROYAL tokens — deep navy base, near-white text, bright accents      */
+/* ------------------------------------------------------------------ */
+[data-theme="royal"] {
+  --background: 240 34% 5%;
+  --foreground: 230 45% 97%;
+
+  --card: 240 26% 10%;
+  --card-foreground: 230 45% 97%;
+  --card-border: 240 26% 20%;
+
+  --border: 240 24% 17%;
+  --line-hairline: 240 22% 12%;
+  --line-faint: 240 22% 15%;
+
+  --muted: 240 20% 13%;
+  --muted-foreground: 234 18% 71%;
+
+  --primary: 240 92% 78%;
+  --primary-foreground: 240 45% 12%;
+  --primary-border: 240 80% 60%;
+
+  --secondary: 230 15% 62%;
+  --secondary-foreground: 240 40% 8%;
+
+  --accent: 240 80% 66%;
+  --accent-foreground: 240 45% 10%;
+  --accent-border: 240 70% 55%;
+
+  --input: 240 18% 13%;
+  --ring: 240 92% 78%;
+
+  /* Headline gradient — brighter tiers so the big display text clears
+     its threshold against the deep background */
+  --grad-a: 240 88% 68%;
+  --grad-b: 240 95% 74%;
+  --grad-c: 250 70% 70%;
+
+  --scene-water: 240 84% 62%;
+  --scene-water-bright: 250 95% 74%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons — saturated royal surface + white label.                    */
+/* Literal HSL values (not tokens): a minify pass elided the --cta     */
+/* custom properties once already; literals are immune.                */
+/* Unlayered rules beat the Tailwind utility layer unconditionally.    */
+/* ------------------------------------------------------------------ */
+[data-theme="royal"] .btn-primary {
+  background-color: hsl(240 84% 62%);
+  color: hsl(0 0% 100%);
+  box-shadow:
+    0 2px 4px hsl(240 84% 62% / 0.25),
+    0 8px 24px -8px hsl(240 84% 62% / 0.45);
+}
+[data-theme="royal"] .btn-primary:hover {
+  background-color: hsl(240 84% 62% / 0.88);
+  box-shadow:
+    0 2px 4px hsl(240 84% 62% / 0.3),
+    0 10px 28px -8px hsl(240 84% 62% / 0.55);
+}
+[data-theme="royal"] .btn-primary:active {
+  background-color: hsl(240 84% 62%);
+}
