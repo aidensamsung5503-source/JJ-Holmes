@@ -10,8 +10,6 @@ const stats = [
   { value: 9700, suffix: "+", format: { useGrouping: true, maximumFractionDigits: 0 }, label: "Boreholes completed" },
   { value: 40, suffix: "+", format: undefined, label: "Years in the field" },
   { value: 9, suffix: "", format: undefined, label: "Provinces on call" },
-  { value: 300, suffix: "\u00A0m", format: undefined, label: "Drill depth capability" },
-  { value: null, static: "24/7", label: "Emergency response" },
 ];
 
 export function Stats() {
@@ -69,7 +67,7 @@ export function Stats() {
           className={
             bento
               ? "grid grid-cols-2 gap-3 py-4 lg:grid-cols-6"
-              : "grid grid-cols-2 lg:grid-cols-5"
+              : "grid grid-cols-2 lg:grid-cols-3"
           }
         >
           {stats.map((stat, index) => (
@@ -78,13 +76,7 @@ export function Stats() {
               data-stat-cell
               className={
                 bento
-                  ? `rounded-xl border border-border bg-background/40 p-5 sm:p-6 ${
-                      index <= 1
-                        ? "col-span-2 lg:col-span-3 lg:py-8"
-                        : index === stats.length - 1
-                          ? "col-span-2 lg:col-span-2"
-                          : "lg:col-span-2"
-                    }`
+                  ? "col-span-2 rounded-xl border border-border bg-background/40 p-5 sm:p-6 lg:col-span-2 lg:py-8"
                   : `px-2 py-7 sm:px-6 lg:py-8 ${
                       index !== 0 ? "lg:border-l lg:border-border" : ""
                     } ${index % 2 === 1 ? "border-l border-border lg:border-l" : ""} ${
@@ -97,24 +89,18 @@ export function Stats() {
               </dt>
               <dd
                 className={`mt-2 font-display font-bold tracking-tight text-foreground ${
-                  bento && index <= 1
-                    ? "text-[2.6rem] sm:text-[3.1rem]"
-                    : "text-[1.85rem] sm:text-[2.2rem]"
+                  bento ? "text-[2.6rem] sm:text-[3.1rem]" : "text-[1.85rem] sm:text-[2.2rem]"
                 }`}
               >
-                {stat.value === null ? (
-                  <span aria-label={stat.static}>{stat.static}</span>
-                ) : (
-                  <NumberFlow
-                    ref={(el: HTMLElement | null) => {
-                      flowRefs.current[index] = el;
-                    }}
-                    value={countUp ? stat.value : 0}
-                    suffix={stat.suffix}
-                    format={stat.format}
-                    willChange
-                  />
-                )}
+                <NumberFlow
+                  ref={(el: HTMLElement | null) => {
+                    flowRefs.current[index] = el;
+                  }}
+                  value={countUp ? stat.value : 0}
+                  suffix={stat.suffix}
+                  format={stat.format}
+                  willChange
+                />
               </dd>
             </div>
           ))}

@@ -30,9 +30,9 @@ const services: Service[] = [
   {
     title: "Borehole Drilling",
     description:
-      "Geophysical siting, rotary and DTH drilling to 300 m, SABS casing and certified yield testing.",
+      "Geophysical siting, rotary and DTH drilling, SABS casing and certified yield testing.",
     icon: Droplets,
-    tags: ["60–300 m", "SABS casing", "Yield certified"],
+    tags: ["Rotary & DTH", "SABS casing", "Yield certified"],
   },
   {
     title: "Pump Installation",
@@ -58,9 +58,9 @@ const services: Service[] = [
   {
     title: "Repairs & Maintenance",
     description:
-      "24/7 emergency response, motor rewinds, filtration upgrades and annual service contracts.",
+      "Emergency response, motor rewinds, filtration upgrades and annual service contracts.",
     icon: Waves,
-    tags: ["2-hour Gauteng", "All brands", "Priority SLA"],
+    tags: ["Emergency callouts", "All brands"],
   },
   {
     title: "Water Tank Supply",
@@ -132,7 +132,7 @@ export function Services() {
 
         <div className="mt-8 flex flex-wrap gap-2">
           <span className="badge badge-primary font-mono text-[0.72rem] uppercase tracking-[0.14em]">
-            Core · Gauteng — 2-Hour Emergency
+            Core · Gauteng — Full Service
           </span>
           <span className="badge badge-secondary font-mono text-[0.72rem] uppercase tracking-[0.14em]">
             Extended · Surrounding Provinces
@@ -192,8 +192,8 @@ export function Services() {
               {
                 tier: "01 · Core area",
                 area: "Gauteng",
-                title: "2-hour emergency response",
-                detail: "Full drilling, pumps, solar and maintenance, with priority dispatch.",
+                title: "Full service",
+                detail: "Full drilling, pumps, solar and maintenance.",
                 places: "Johannesburg · Sandton · Pretoria · Midrand · Ekurhuleni · Alberton",
                 solid: true,
                 accent: "bg-primary",
@@ -212,7 +212,7 @@ export function Services() {
                 area: "South Africa",
                 title: "Emergency callouts only",
                 detail: "Breakdowns and critical water loss. Scope and arrival time agreed on the call.",
-                places: "All provinces · on-call 24/7",
+                places: "All provinces · arranged per call",
                 solid: false,
                 accent: "bg-muted-foreground",
               },

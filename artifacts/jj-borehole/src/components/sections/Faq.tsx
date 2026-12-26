@@ -74,7 +74,7 @@ export function Faq() {
                 william@jjholmesboreholepumps.co.za
               </a>
               <p className="mt-4 border-t border-border pt-4 text-[0.8125rem] leading-relaxed text-muted-foreground">
-                Mon–Fri 07:00–17:00 · Sat 08:00–13:00 · 24/7 emergency line
+                Mon–Fri 08:00–17:00 · WhatsApp any time, we reply as soon as we can
               </p>
             </div>
           </div>

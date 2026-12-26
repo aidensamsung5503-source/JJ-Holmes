@@ -59,7 +59,8 @@ export function Footer() {
               Talk to a specialist, not a call centre.
             </p>
             <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-foreground/80">
-              WhatsApp or email reaches the team directly. Emergencies are answered 24/7.
+              WhatsApp or email reaches the team directly. We reply as soon as
+              we possibly can.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -177,9 +178,9 @@ export function Footer() {
                   <Clock className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>
-                  Mon–Fri 07:00–17:00
+                  Mon–Fri 08:00–17:00
                   <br />
-                  Sat 08:00–13:00 · 24/7 emergency
+                  WhatsApp any time · we reply as soon as we can
                 </span>
               </li>
             </ul>

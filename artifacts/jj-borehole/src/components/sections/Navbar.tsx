@@ -126,11 +126,11 @@ export function Navbar() {
               href="https://wa.me/27697823969"
               target="_blank"
               rel="noreferrer"
-              aria-label="24/7 dispatch on WhatsApp"
+              aria-label="Dispatch desk on WhatsApp, office hours Mon to Fri 08:00 to 17:00"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
             >
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" aria-hidden="true" />
-              24/7 DISPATCH · SAST {clock}
+              DISPATCH · SAST {clock}
               <MessageCircle className="h-3 w-3 text-primary" aria-hidden="true" />
             </a>
             <button

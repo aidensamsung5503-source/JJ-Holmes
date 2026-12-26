@@ -46,12 +46,6 @@ export default function Terms() {
             purpose. Technical decisions should be based on a formal site assessment, not this website.
           </p>
 
-          <h2 className="font-display text-step-2 font-bold text-foreground">Emergency response</h2>
-          <p>
-            Response-time targets (e.g. 2-hour emergency response in Gauteng) apply to clients under an
-            active service-level agreement and depend on location, access and parts availability.
-          </p>
-
           <h2 className="font-display text-step-2 font-bold text-foreground">Liability</h2>
           <p>
             To the extent permitted by law, JJ Holmes Borehole Pumps is not liable for indirect or

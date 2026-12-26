@@ -32,7 +32,7 @@ export function SubPageHeader() {
           className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
         >
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" aria-hidden="true" />
-          <span className="hidden sm:inline">24/7 WhatsApp</span>
+          <span className="hidden sm:inline">WhatsApp us</span>
           <MessageCircle className="h-3.5 w-3.5 text-primary sm:hidden" aria-hidden="true" />
         </a>
       </div>

@@ -1,76 +1,56 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# JJ Holmes Borehole Pumps — Apache / LiteSpeed config
-# Domain: jjholmesboreholepumps.co.za (Afrihost shared hosting, cPanel)
-# Upload this file next to index.html, inside public_html.
-# ─────────────────────────────────────────────────────────────────────────────
+# ==========================================================================
+# JJ Holmes Borehole Pumps — Apache config for the Afrihost hosting launch.
+# Inert on GitHub Pages (Apache-only directives); upload to the web root on
+# launch day alongside the contents of dist/public.
+#
+# 1. Force HTTPS and the bare domain (canonical = https://jjholmesboreholepumps.co.za)
+# 2. Security headers (see SECURITY.md notes in the repo)
+# 3. Long-lived caching for hashed assets, no-cache for the HTML shell
+# ==========================================================================
 
-Options -MultiViews
-DirectoryIndex index.html
+RewriteEngine On
 
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
+# Force HTTPS (skip behind the load balancer's TLS termination)
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # ACME / AutoSSL validation must never be redirected, or renewals fail.
-  RewriteRule ^\.well-known/ - [L]
+# Canonicalise www -> apex
+RewriteCond %{HTTP_HOST} ^www\.jjholmesboreholepumps\.co\.za [NC]
+RewriteRule ^ https://jjholmesboreholepumps.co.za%{REQUEST_URI} [L,R=301]
 
-  # ── One canonical origin ──────────────────────────────────────────────────
-  # Force HTTPS and drop the www. prefix. SSL is already active on this
-  # account, so this is safe; if the certificate ever lapses, comment these
-  # three lines out until it is reissued.
-  RewriteCond %{HTTPS} !=on [OR]
-  RewriteCond %{HTTP_HOST} ^www\. [NC]
-  RewriteRule ^ https://jjholmesboreholepumps.co.za%{REQUEST_URI} [L,R=301]
-
-  # ── Single-page app routing ───────────────────────────────────────────────
-  # Real files (assets, images, sitemap) are served directly. Anything else
-  # (/privacy, /terms, /configurator, /insurance) loads the app shell, so deep
-  # links work without a 404.
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
-
-  RewriteRule ^ index.html [L]
+# --- Security headers -----------------------------------------------------
+# CSP note: 'unsafe-inline' on scripts is required by the JSON-LD structured
+# data block (no hash pinning). The site has no backend, no cookies and no
+# third-party scripts, so the practical risk this leaves open is minimal;
+# revisit if a contact form or analytics is ever added.
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # HSTS — enable only once HTTPS is confirmed working on the domain
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
 
-# ── Caching ──────────────────────────────────────────────────────────────────
-<IfModule mod_headers.c>
-  # The shell must always be revalidated, otherwise a new deploy stays hidden
-  # behind the browser cache.
-  <FilesMatch "\.html$">
-    Header set Cache-Control "no-cache, must-revalidate"
-  </FilesMatch>
+# --- Caching ---------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+</IfModule>
 
-  # Filenames are content-hashed by the build, so they can be cached forever.
-  <FilesMatch "\.(js|css)$">
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|jpg|jpeg|webp|png|svg|mp4)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-
-  # Images and fonts keep their names across deploys — cache for 30 days.
-  <FilesMatch "\.(png|jpe?g|webp|svg|ico|woff2?)$">
-    Header set Cache-Control "public, max-age=2592000"
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
   </FilesMatch>
-
-  Header set X-Content-Type-Options "nosniff"
-  Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
-
-# ── Compression ──────────────────────────────────────────────────────────────
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
-  AddOutputFilterByType DEFLATE application/javascript application/json
-  AddOutputFilterByType DEFLATE application/xml image/svg+xml
-</IfModule>
-
-# ── Block deployment and server internals ────────────────────────────────────
-# The FTP deploy keeps a sync manifest in the web root; it should not be
-# readable from the internet.
-<FilesMatch "^(\.ftp-deploy-sync-state\.json|\.ftpquota|\.user\.ini|php\.ini)$">
-  <IfModule mod_authz_core.c>
-    Require all denied
-  </IfModule>
-  <IfModule !mod_authz_core.c>
-    Order allow,deny
-    Deny from all
-  </IfModule>
-</FilesMatch>

@@ -23,7 +23,7 @@ const steps = [
   { number: "01", title: "Survey & site", detail: "Geophysics, access and demand profile" },
   { number: "02", title: "Drill & case", detail: "Casing, screening and development" },
   { number: "03", title: "Equip & commission", detail: "Pump, controls, solar and testing" },
-  { number: "04", title: "Maintain", detail: "Annual service and 24/7 support" },
+  { number: "04", title: "Maintain", detail: "Annual service contracts" },
 ];
 
 export function About() {

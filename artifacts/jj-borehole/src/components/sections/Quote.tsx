@@ -142,7 +142,7 @@ export function Quote() {
             <SectionHeading
               eyebrow="Start a project"
               title={<span id="quote-heading">Tell us about your site.</span>}
-              description="A few details are enough for us to come back with a realistic scope and an indicative price. If it is an emergency, message us and we will prioritise it — we answer 24/7."
+              description="A few details are enough for us to come back with a realistic scope and an indicative price. If it is urgent, message us — we will get back to you as soon as we possibly can."
             />
 
             <ul className="mt-8 space-y-3">

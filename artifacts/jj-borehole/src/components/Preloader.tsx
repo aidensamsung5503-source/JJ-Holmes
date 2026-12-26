@@ -335,7 +335,7 @@ export default function Preloader({ stalled = false }: { stalled?: boolean }) {
 
             <p className="mt-2.5 text-[0.86rem] leading-relaxed text-white/55">
               We&rsquo;re finishing the last checks before launch. For a quote today,
-              message the team â€” we answer 24/7.
+              message the team â€” we reply as soon as we possibly can.
             </p>
 
             <div className="mt-5 flex flex-col gap-2 sm:flex-row">

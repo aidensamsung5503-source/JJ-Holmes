@@ -136,7 +136,7 @@ export default function ComingSoon() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="mb-0.5 block font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
-                  WhatsApp · 24/7
+                  WhatsApp · we reply as soon as we can
                 </span>
                 <span className="block text-[0.9rem] font-medium leading-snug text-[hsl(38,22%,86%)]">
                   Chat with the team

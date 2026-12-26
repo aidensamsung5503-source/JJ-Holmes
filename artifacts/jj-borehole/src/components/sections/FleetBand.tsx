@@ -127,7 +127,7 @@ export function FleetBand() {
             WhatsApp the team
           </a>
           <span className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-foreground/60">
-            24/7 · Estimate only, not a quote
+            Estimate only, not a quote
           </span>
         </div>
       </div>
