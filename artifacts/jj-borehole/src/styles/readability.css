@@ -74,3 +74,61 @@
   background-color: hsl(187 85% 62%);
   background-color: hsl(var(--accent-aqua));
 }
+
+/* ==========================================================================
+   THE DESCENT — scene regrade (architectural strata banding + gold hardware)
+   The 3D cutaway reads --scene-* tokens; these overrides regrade it to the
+   dark Royal direction: neutral architectural banding, aqua water aligned
+   with the site accent, gold reserved for hardware and strata seams.
+   ========================================================================== */
+[data-theme="royal"] {
+  /* strata: topsoil -> weathered slate -> quartzite -> dolomite -> deep */
+  --scene-rock-1: 240 20% 10%;
+  --scene-rock-2: 240 15% 16%;
+  --scene-rock-3: 220 14% 23%;
+  --scene-rock-4: 216 18% 17%;
+  --scene-rock-5: 200 22% 11%;
+
+  /* water aligned with the aqua accent system */
+  --scene-water: 187 70% 50%;
+  --scene-water-bright: 187 85% 62%;
+
+  /* gold — hardware + seams only */
+  --scene-gold: 38 60% 55%;
+  --scene-gold-bright: 42 70% 64%;
+}
+
+/* ==========================================================================
+   MICRO-3D BENTO POLISH — pointer-fine perspective tilt + edge light.
+   JS (bento-polish.ts) sets --rx/--ry/--mx/--my per card on pointermove;
+   everything here is GPU-composited and disabled for reduced motion via
+   the JS layer (it never writes vars in that mode).
+   ========================================================================== */
+@media (pointer: fine) {
+  [data-tilt] {
+    position: relative;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+      translateZ(0);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+  /* aqua edge-light that follows the cursor */
+  [data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      hsl(187 85% 62% / 0.1),
+      transparent 65%
+    );
+  }
+  [data-tilt]:hover::after {
+    opacity: 1;
+  }
+}
+

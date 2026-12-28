@@ -16,9 +16,18 @@
 /* one-time camera intro. All static under reduced motion.             */
 /* ------------------------------------------------------------------ */
 
-import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
+import {
+  Component,
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentRef,
+  type ReactNode,
+} from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Edges, Html, Line, OrbitControls } from "@react-three/drei";
+import { Edges, Html, Line, OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 
 /* ------------------------------------------------------------------ */
@@ -32,12 +41,16 @@ import * as THREE from "three";
 type SceneColors = {
   water: string;
   waterBright: string;
+  gold: string;
+  goldBright: string;
   rocks: string[];
 };
 
 const DEFAULT_COLORS: SceneColors = {
   water: "hsl(168 50% 45%)",
   waterBright: "hsl(168 66% 62%)",
+  gold: "hsl(38 60% 55%)",
+  goldBright: "hsl(42 70% 64%)",
   rocks: [
     "hsl(215 33% 35%)",
     "hsl(215 33% 28%)",
@@ -59,6 +72,8 @@ function readSceneColors(): SceneColors {
     return {
       water: get("--scene-water", DEFAULT_COLORS.water),
       waterBright: get("--scene-water-bright", DEFAULT_COLORS.waterBright),
+      gold: get("--scene-gold", DEFAULT_COLORS.gold),
+      goldBright: get("--scene-gold-bright", DEFAULT_COLORS.goldBright),
       rocks: [1, 2, 3, 4, 5].map((i) =>
         get(`--scene-rock-${i}`, DEFAULT_COLORS.rocks[i - 1])
       ),
@@ -119,7 +134,7 @@ type AnimProps = { depth: number; reduced: boolean };
 /* Strata — split slabs around the shaft channel, blueprint edges      */
 /* ------------------------------------------------------------------ */
 
-function Strata({ c }: { c: SceneColors }) {
+function Strata({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
   const slabs = useMemo(
     () =>
       c.rocks.map((color, i) => ({
@@ -169,10 +184,10 @@ function Strata({ c }: { c: SceneColors }) {
             <boxGeometry args={[leftW, 0.01, SLAB_D]} />
             <meshStandardMaterial
               color="#0c1016"
-              emissive={c.water}
-              emissiveIntensity={0.9}
+              emissive={gold ? c.goldBright : c.water}
+              emissiveIntensity={gold ? 0.75 : 0.9}
               transparent
-              opacity={0.35}
+              opacity={gold ? 0.3 : 0.35}
               roughness={0.6}
             />
           </mesh>
@@ -180,10 +195,10 @@ function Strata({ c }: { c: SceneColors }) {
             <boxGeometry args={[rightW, 0.01, SLAB_D]} />
             <meshStandardMaterial
               color="#0c1016"
-              emissive={c.water}
-              emissiveIntensity={0.9}
+              emissive={gold ? c.goldBright : c.water}
+              emissiveIntensity={gold ? 0.75 : 0.9}
               transparent
-              opacity={0.35}
+              opacity={gold ? 0.3 : 0.35}
               roughness={0.6}
             />
           </mesh>
@@ -210,7 +225,7 @@ function Strata({ c }: { c: SceneColors }) {
 /* Surface kit — wellhead, pressure gauge, solar array, storage tank   */
 /* ------------------------------------------------------------------ */
 
-function SurfaceKit({ c }: { c: SceneColors }) {
+function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
   const steel = "#7d8b9c";
   return (
     <group>
@@ -260,6 +275,13 @@ function SurfaceKit({ c }: { c: SceneColors }) {
                 emissiveIntensity={0.4}
               />
             </mesh>
+            {/* gold mount bolt — hardware accent */}
+            {gold ? (
+              <mesh position={[0, 0.36, 0.07]}>
+                <sphereGeometry args={[0.016, 8, 8]} />
+                <meshStandardMaterial color={c.goldBright} metalness={0.85} roughness={0.3} />
+              </mesh>
+            ) : null}
           </group>
         ))}
       </group>
@@ -288,19 +310,23 @@ function SurfaceKit({ c }: { c: SceneColors }) {
 /* Borehole shaft — liner, collar, cable, pump (with life)             */
 /* ------------------------------------------------------------------ */
 
-function BoreholeShaft({ reduced, c }: { reduced: boolean; c: SceneColors }) {
+function BoreholeShaft({
+  reduced,
+  c,
+  gold = false,
+  pumpUrl,
+}: {
+  reduced: boolean;
+  c: SceneColors;
+  gold?: boolean;
+  pumpUrl?: string;
+}) {
   const pumpRef = useRef<THREE.Group>(null);
-  const statusRef = useRef<THREE.Mesh>(null);
 
   useFrame(({ clock }) => {
     if (reduced) return;
-    const t = clock.elapsedTime;
     if (pumpRef.current) {
-      pumpRef.current.position.y = -2.0 + Math.sin(t * 34) * 0.004;
-    }
-    if (statusRef.current) {
-      const m = statusRef.current.material as THREE.MeshBasicMaterial;
-      m.opacity = 0.55 + Math.sin(t * 3.4) * 0.45;
+      pumpRef.current.position.y = -2.0 + Math.sin(clock.elapsedTime * 34) * 0.004;
     }
   });
 
@@ -318,41 +344,152 @@ function BoreholeShaft({ reduced, c }: { reduced: boolean; c: SceneColors }) {
           emissiveIntensity={0.55}
         />
       </mesh>
-      {/* steel casing ring at the top collar */}
+      {/* casing collar ring — brushed gold in the Descent chapter */}
       <mesh position={[0, 0.05, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.38, 0.055, 16, 40]} />
-        <meshStandardMaterial color="#8b96a3" metalness={0.7} roughness={0.3} />
+        <meshStandardMaterial
+          color={gold ? c.goldBright : "#8b96a3"}
+          metalness={gold ? 0.85 : 0.7}
+          roughness={gold ? 0.32 : 0.3}
+        />
       </mesh>
+      {/* gold practical — warm ring light at the collar */}
+      {gold ? (
+        <pointLight
+          position={[0, 0.5, 0.55]}
+          color={c.goldBright}
+          intensity={1.15}
+          distance={2.4}
+          decay={1.6}
+        />
+      ) : null}
       {/* suspension cable */}
       <mesh position={[0, -0.85, 0]}>
         <cylinderGeometry args={[0.01, 0.01, 1.6, 6]} />
         <meshStandardMaterial color="#11161f" roughness={0.9} />
       </mesh>
-      {/* submersible pump body + motor box detail */}
+      {/* submersible pump (procedural by default; small GLB slot available) */}
       <group ref={pumpRef} position={[0, -2.0, 0]}>
-        <mesh>
-          <cylinderGeometry args={[0.15, 0.15, 0.46, 20]} />
-          <meshStandardMaterial color="#3a4a5f" metalness={0.6} roughness={0.35} />
-        </mesh>
-        <mesh position={[0, 0.3, 0]}>
-          <boxGeometry args={[0.22, 0.13, 0.22]} />
-          <meshStandardMaterial color="#46566e" metalness={0.5} roughness={0.45} />
-        </mesh>
-        {/* status glow — reads at any angle */}
-        <mesh ref={statusRef} position={[0, 0.08, 0.16]}>
-          <sphereGeometry args={[0.035, 12, 12]} />
-          <meshBasicMaterial color={c.waterBright} transparent toneMapped={false} />
-        </mesh>
+        <PumpMesh url={pumpUrl} gold={gold} c={c} />
       </group>
     </group>
   );
+}
+
+/* Procedural pump — zero external bytes, blueprint-grade detail */
+function ProceduralPump({ gold, c }: { gold: boolean; c: SceneColors }) {
+  const statusRef = useRef<THREE.Mesh>(null);
+  useFrame(({ clock }) => {
+    if (statusRef.current) {
+      const m = statusRef.current.material as THREE.MeshBasicMaterial;
+      m.opacity = 0.55 + Math.sin(clock.elapsedTime * 3.4) * 0.45;
+    }
+  });
+  return (
+    <group>
+      <mesh>
+        <cylinderGeometry args={[0.15, 0.15, 0.46, 20]} />
+        <meshStandardMaterial
+          color="#46587a"
+          metalness={0.6}
+          roughness={0.35}
+          emissive="#1d3a56"
+          emissiveIntensity={0.5}
+        />
+      </mesh>
+      <mesh position={[0, 0.3, 0]}>
+        <boxGeometry args={[0.22, 0.13, 0.22]} />
+        <meshStandardMaterial
+          color="#52627a"
+          metalness={0.5}
+          roughness={0.45}
+          emissive="#22344e"
+          emissiveIntensity={0.4}
+        />
+      </mesh>
+      {/* gold motor bands — hardware accent */}
+      {gold ? (
+        <>
+          <mesh position={[0, -0.16, 0]}>
+            <cylinderGeometry args={[0.153, 0.153, 0.028, 20]} />
+            <meshStandardMaterial color={c.gold} metalness={0.85} roughness={0.35} />
+          </mesh>
+          <mesh position={[0, 0.235, 0]}>
+            <cylinderGeometry args={[0.161, 0.161, 0.02, 20]} />
+            <meshStandardMaterial color={c.goldBright} metalness={0.85} roughness={0.3} />
+          </mesh>
+        </>
+      ) : null}
+      {/* status glow — reads at any angle */}
+      <mesh ref={statusRef} position={[0, 0.08, 0.16]}>
+        <sphereGeometry args={[0.035, 12, 12]} />
+        <meshBasicMaterial color={c.waterBright} transparent toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+/* GLB pump slot — supply public/models/pump.glb (<200 KB, <40k tris);
+   load failure falls back to the procedural pump, never breaking the page */
+function PumpMesh({ url, gold, c }: { url?: string; gold: boolean; c: SceneColors }) {
+  if (!url) return <ProceduralPump gold={gold} c={c} />;
+  return (
+    <PumpBoundary fallback={<ProceduralPump gold={gold} c={c} />}>
+      <Suspense fallback={<ProceduralPump gold={gold} c={c} />}>
+        <GltfPump url={url} c={c} />
+      </Suspense>
+    </PumpBoundary>
+  );
+}
+
+function GltfPump({ url, c }: { url: string; c: SceneColors }) {
+  const { scene } = useGLTF(url) as unknown as { scene: THREE.Group };
+  const inner = useMemo(() => {
+    const clone = scene.clone(true);
+    const box = new THREE.Box3().setFromObject(clone);
+    const size = new THREE.Vector3();
+    box.getSize(size);
+    clone.scale.setScalar(0.5 / Math.max(size.y, 0.0001));
+    const box2 = new THREE.Box3().setFromObject(clone);
+    const center = new THREE.Vector3();
+    box2.getCenter(center);
+    clone.position.sub(center);
+    return clone;
+  }, [scene]);
+  return (
+    <group>
+      <primitive object={inner} />
+      <mesh position={[0, 0.08, 0.17]}>
+        <sphereGeometry args={[0.035, 12, 12]} />
+        <meshBasicMaterial color={c.waterBright} transparent opacity={0.9} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+class PumpBoundary extends Component<
+  { children: ReactNode; fallback: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
 }
 
 /* ------------------------------------------------------------------ */
 /* Water table — glowing disc, shimmer, ripple, pulsing light          */
 /* ------------------------------------------------------------------ */
 
-function WaterTable({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
+function WaterTable({
+  depth,
+  reduced,
+  c,
+  depthRef,
+}: AnimProps & { c: SceneColors; depthRef?: { current: number } }) {
   const groupRef = useRef<THREE.Group>(null);
   const lightRef = useRef<THREE.PointLight>(null);
   const shimmerRef = useRef<THREE.Mesh>(null);
@@ -360,9 +497,11 @@ function WaterTable({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
   const smooth = useRef(depth);
 
   useFrame(({ clock }, delta) => {
+    /* scrub channel wins when present (written by the chapter on scroll) */
+    const target = depthRef ? depthRef.current : depth;
     smooth.current = reduced
-      ? depth
-      : THREE.MathUtils.damp(smooth.current, depth, 4, delta);
+      ? target
+      : THREE.MathUtils.damp(smooth.current, target, 4, delta);
     const y = waterYFor(smooth.current);
     if (groupRef.current) groupRef.current.position.y = y;
     if (lightRef.current) {
@@ -428,7 +567,12 @@ function WaterTable({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
 
 const BUBBLE_COUNT = 42;
 
-function Bubbles({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
+function Bubbles({
+  depth,
+  reduced,
+  c,
+  depthRef,
+}: AnimProps & { c: SceneColors; depthRef?: { current: number } }) {
   const pointsRef = useRef<THREE.Points>(null);
   const waterY = useRef(waterYFor(depth));
 
@@ -449,7 +593,7 @@ function Bubbles({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
   }, []);
 
   useFrame((_, delta) => {
-    const target = waterYFor(depth);
+    const target = depthRef ? depthRef.current : depth;
     waterY.current = reduced ? target : THREE.MathUtils.damp(waterY.current, target, 4, delta);
     if (reduced) return;
     const attr = pointsRef.current?.geometry.getAttribute("position");
@@ -586,16 +730,22 @@ function FlowLine({ reduced, c }: { reduced: boolean; c: SceneColors }) {
 /* Depth ruler — ticks, labels, travelling marker                      */
 /* ------------------------------------------------------------------ */
 
-function DepthRuler({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
+function DepthRuler({
+  depth,
+  reduced,
+  c,
+  depthRef,
+}: AnimProps & { c: SceneColors; depthRef?: { current: number } }) {
   const markerRef = useRef<THREE.Mesh>(null);
   const [labelY, setLabelY] = useState(waterYFor(depth));
   const [labelM, setLabelM] = useState(yToMetres(waterYFor(depth)));
 
   const smooth = useRef(depth);
   useFrame((_, delta) => {
+    const target = depthRef ? depthRef.current : depth;
     smooth.current = reduced
-      ? depth
-      : THREE.MathUtils.damp(smooth.current, depth, 4, delta);
+      ? target
+      : THREE.MathUtils.damp(smooth.current, target, 4, delta);
     const y = waterYFor(smooth.current);
     if (markerRef.current) markerRef.current.position.y = y;
     const m = yToMetres(y);
@@ -733,8 +883,11 @@ function useAnnotations(depth: number): Annotation[] {
   );
 }
 
-function Annotations({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
+function Annotations({ depth, reduced, c, gold = false }: AnimProps & { c: SceneColors; gold?: boolean }) {
   const notes = useAnnotations(depth);
+  /* in the Descent chapter the aquifer callout is covered by the beat
+     captions — drop it there to avoid a HUD collision */
+  const visible = gold ? notes.filter((n) => n.id !== "aquifer") : notes;
   const [shown, setShown] = useState(reduced);
 
   useEffect(() => {
@@ -745,7 +898,7 @@ function Annotations({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
 
   return (
     <group>
-      {notes.map((n, i) => {
+      {visible.map((n, i) => {
         const label: [number, number, number] = [
           n.anchor[0] + n.labelOffset[0],
           n.anchor[1] + n.labelOffset[1],
@@ -832,7 +985,14 @@ function Annotations({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
 /* Ambient motes above ground — dust in the light                      */
 /* ------------------------------------------------------------------ */
 
-function Scene({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
+function Scene({
+  depth,
+  reduced,
+  c,
+  gold = false,
+  pumpUrl,
+  depthRef,
+}: AnimProps & { c: SceneColors; gold?: boolean; pumpUrl?: string; depthRef?: { current: number } }) {
   const groupRef = useRef<THREE.Group>(null);
 
   useFrame(({ clock }) => {
@@ -842,15 +1002,15 @@ function Scene({ depth, reduced, c }: AnimProps & { c: SceneColors }) {
 
   return (
     <group ref={groupRef} position={[-0.6, 0, 0]} scale={SCENE_SCALE}>
-      <Strata c={c} />
-      <SurfaceKit c={c} />
-      <BoreholeShaft reduced={reduced} c={c} />
+      <Strata c={c} gold={gold} />
+      <SurfaceKit c={c} gold={gold} />
+      <BoreholeShaft reduced={reduced} c={c} gold={gold} pumpUrl={pumpUrl} />
       <FlowLine reduced={reduced} c={c} />
       <RisingMotes reduced={reduced} c={c} />
-      <Bubbles depth={depth} reduced={reduced} c={c} />
-      <WaterTable depth={depth} reduced={reduced} c={c} />
-      <DepthRuler depth={depth} reduced={reduced} c={c} />
-      <Annotations depth={depth} reduced={reduced} c={c} />
+      <Bubbles depth={depth} reduced={reduced} c={c} depthRef={depthRef} />
+      <WaterTable depth={depth} reduced={reduced} c={c} depthRef={depthRef} />
+      <DepthRuler depth={depth} reduced={reduced} c={c} depthRef={depthRef} />
+      <Annotations depth={depth} reduced={reduced} c={c} gold={gold} />
     </group>
   );
 }
@@ -917,36 +1077,152 @@ function CameraIntro({ reduced, onDone }: { reduced: boolean; onDone: () => void
 }
 
 /* ------------------------------------------------------------------ */
+/* Descent camera — scroll-progress-driven beat path + mouse parallax  */
+/* Beat 1 surface -> beat 2 through strata -> beat 3 pump & aquifer    */
+/* ------------------------------------------------------------------ */
+
+const smoothstep = (t: number) => t * t * (3 - 2 * t);
+
+function DescentCamera({
+  progress,
+  progressRef,
+  reduced,
+}: {
+  progress: number;
+  progressRef?: { current: number };
+  reduced: boolean;
+}) {
+  const smooth = useRef(progress);
+  const mouse = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    if (reduced) return;
+    const onMove = (e: PointerEvent) => {
+      mouse.current.x = e.clientX / window.innerWidth - 0.5;
+      mouse.current.y = e.clientY / window.innerHeight - 0.5;
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [reduced]);
+
+  useFrame(({ camera }, delta) => {
+    /* scrub channel wins when present (written by the chapter on scroll) */
+    const target = progressRef ? progressRef.current : progress;
+    smooth.current = reduced
+      ? target
+      : THREE.MathUtils.damp(smooth.current, target, 3.2, delta);
+    const p = smooth.current;
+    const e = smoothstep(p);
+    /* descend + close in — beat 3 aligns the camera straight down the
+       cutaway slot (the Scene group offsets x by -0.6, so the slot centre
+       is SHAFT_X - 0.6) so the pump inside is framed head-on */
+    const camY = THREE.MathUtils.lerp(1.0, -0.9, e);
+    const camZ = THREE.MathUtils.lerp(10.2, 4.6, e);
+    const camX = THREE.MathUtils.lerp(5.6, SHAFT_X - 0.6, e);
+    const targetX = THREE.MathUtils.lerp(SHAFT_X * 0.55, SHAFT_X - 0.6, e);
+    const targetY = THREE.MathUtils.lerp(0.35, -1.95, e);
+    camera.position.set(
+      camX + mouse.current.x * 0.55,
+      camY + mouse.current.y * 0.4,
+      camZ
+    );
+    camera.lookAt(targetX, targetY, 0);
+  });
+
+  return null;
+}
+
+/* ------------------------------------------------------------------ */
 /* Exported component                                                  */
 /* ------------------------------------------------------------------ */
 
-export function BoreholeScene({ depth = 0.55 }: { depth?: number }) {
+export function BoreholeScene({
+  depth = 0.55,
+  mode = "inspector",
+  progress = 0.5,
+  pumpUrl,
+  depthRef,
+  progressRef,
+  active,
+}: {
+  depth?: number;
+  mode?: "inspector" | "descent";
+  progress?: number;
+  pumpUrl?: string;
+  /* scroll-scrub channels: the chapter writes refs on scroll (no React
+     re-render per frame); the scene reads them inside useFrame. */
+  depthRef?: { current: number };
+  progressRef?: { current: number };
+  /* frameloop gate — pause rendering while the chapter is off-screen */
+  active?: boolean;
+}) {
   const reduced =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const [introDone, setIntroDone] = useState(reduced);
   const c = useSceneColors();
+  const descent = mode === "descent";
+  /* descent: the water table rides the chapter progress (shallow -> deep) */
+  const effDepth = descent
+    ? depthRef
+      ? depthRef.current
+      : THREE.MathUtils.lerp(0.2, 0.95, smoothstep(THREE.MathUtils.clamp(progress, 0, 1)))
+    : depth;
 
   return (
     <Canvas
       flat
-      dpr={[1, 1.75]}
+      dpr={descent ? [1, 1.5] : [1, 1.75]}
       gl={{ antialias: true, alpha: true }}
+      frameloop={descent && active === false ? "never" : "always"}
       camera={{
         fov: CAM_FOV,
-        position: reduced ? CAM_POS : CAM_INTRO,
+        position: descent ? [5.6, 1.35, 10.6] : reduced ? CAM_POS : CAM_INTRO,
         near: 0.1,
         far: 60,
       }}
     >
-      <fog attach="fog" args={["#0e1621", 18, 38]} />
-      <ambientLight intensity={0.85} color="#4c5c72" />
-      <directionalLight position={[6, 8, 6]} intensity={1.6} color="#cfd8e3" />
-      <directionalLight position={[-6, 3, -4]} intensity={0.5} color="#33465e" />
-      <directionalLight position={[-2, 1.2, 10]} intensity={0.9} color="#7e93ac" />
-      <Scene depth={depth} reduced={reduced} c={c} />
-      {!introDone ? <CameraIntro reduced={reduced} onDone={() => setIntroDone(true)} /> : null}
-      <Controls depth={depth} reduced={reduced} introDone={introDone} />
+      <fog
+        attach="fog"
+        args={
+          descent
+            ? ["#080811", 13, 32] /* melt into the Royal page background */
+            : ["#0e1621", 18, 38]
+        }
+      />
+      {descent ? (
+        <>
+          {/* cinematic rig: warm raking key + cool aqua up-light, low ambient */}
+          <ambientLight intensity={0.35} color="#39465c" />
+          <directionalLight position={[7, 9, 5]} intensity={1.25} color="#ffd9a8" />
+          <directionalLight position={[-6, 2, -4]} intensity={0.4} color="#33465e" />
+          {/* aqua under-glow inside the cutaway slot — a point light so the
+              pump and water read from inside the shaft */}
+          <pointLight
+            position={[SHAFT_X, -2.75, 0.8]}
+            intensity={2.4}
+            distance={3.4}
+            decay={1.4}
+            color="#57d8ea"
+          />
+        </>
+      ) : (
+        <>
+          <ambientLight intensity={0.85} color="#4c5c72" />
+          <directionalLight position={[6, 8, 6]} intensity={1.6} color="#cfd8e3" />
+          <directionalLight position={[-6, 3, -4]} intensity={0.5} color="#33465e" />
+          <directionalLight position={[-2, 1.2, 10]} intensity={0.9} color="#7e93ac" />
+        </>
+      )}
+      <Scene depth={effDepth} reduced={reduced} c={c} gold={descent} pumpUrl={pumpUrl} depthRef={depthRef} />
+      {descent ? (
+        <DescentCamera progress={progress} progressRef={progressRef} reduced={reduced} />
+      ) : (
+        <>
+          {!introDone ? <CameraIntro reduced={reduced} onDone={() => setIntroDone(true)} /> : null}
+          <Controls depth={effDepth} reduced={reduced} introDone={introDone} />
+        </>
+      )}
     </Canvas>
   );
 }

@@ -96,6 +96,7 @@ export function Services() {
         duration: 0.85,
         stagger: 0.08,
         ease: "expo.out",
+        clearProps: "transform",
         scrollTrigger: { trigger: grid, start: "top 82%", once: true },
       });
     },
@@ -153,6 +154,7 @@ export function Services() {
             <article
               key={service.title}
               data-card
+              data-tilt
               className={`group flex flex-col rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)] ${
                 bento && spans[i] ? spans[i] : ""
               }`}
@@ -217,7 +219,7 @@ export function Services() {
                 accent: "bg-muted-foreground",
               },
             ].map((tier) => (
-              <div key={tier.tier} className="bg-card p-5 sm:p-6">
+              <div key={tier.tier} data-tilt className="bg-card p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
                   <span>{tier.tier}</span>
                   <span

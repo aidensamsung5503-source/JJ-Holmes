@@ -25,7 +25,7 @@ export function Testimonials() {
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {/* Real WhatsApp message received by Chene in the office */}
-          <figure className="flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-7">
+          <figure data-tilt className="flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 rounded-md bg-[#25D366]/10 px-2.5 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-[#4ae08a]">
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -48,7 +48,7 @@ export function Testimonials() {
           </figure>
 
           {/* Afrikaans client — the 12/10 rating */}
-          <figure className="flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-7">
+          <figure data-tilt className="flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <QuoteIcon className="h-6 w-6 text-secondary/50" aria-hidden="true" />
               <div className="font-display text-[2rem] leading-none jj-aqua-text" aria-label="Rated 12 out of 10">
@@ -73,7 +73,7 @@ export function Testimonials() {
           </figure>
 
           {/* SA Home Loans panel letters */}
-          <figure className="flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-7">
+          <figure data-tilt className="flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <span className="inline-flex rounded-md bg-primary/[0.07] px-2.5 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-primary">
                 Panel partner

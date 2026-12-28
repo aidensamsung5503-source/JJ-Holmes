@@ -1,15 +1,9 @@
 "use client";
 
-import { Suspense, lazy, useRef, useState, useEffect } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionHeading } from "./SectionHeading";
-import { scrollToId, gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/smooth-scroll";
-
-/* 3D scene is code-split — three.js only downloads when this section nears view. */
-const BoreholeScene = lazy(() =>
-  import("@/components/three/BoreholeScene").then((m) => ({ default: m.BoreholeScene })),
-);
+import { scrollToId } from "@/lib/smooth-scroll";
 
 const surveyItems = [
   "Yield, static and dynamic water levels",
@@ -36,7 +30,7 @@ const systemParts = [
   {
     number: "04",
     title: "Submersible pump",
-    detail: "Matched to tested yield and head — never oversized.",
+    detail: "Matched to tested yield and head â€” never oversized.",
   },
   {
     number: "05",
@@ -65,7 +59,7 @@ function SiteVisual() {
           decoding="async"
           className="block w-full transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        {/* Blueprint corner ticks — subtle technical identity */}
+        {/* Blueprint corner ticks â€” subtle technical identity */}
         <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/40" aria-hidden="true" />
         <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
         <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
@@ -75,7 +69,7 @@ function SiteVisual() {
         {/* Bottom scrim ensures caption/grid remain readable over the image */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
         {/* Left edge: the source diagram's depth labels are clipped at the
-            file edge — fade that sliver out so the crop never reads as broken */}
+            file edge â€” fade that sliver out so the crop never reads as broken */}
         <div
           className="pointer-events-none absolute inset-y-0 left-0 w-[10%]"
           style={{ background: "linear-gradient(90deg, hsl(215 30% 9%), transparent)" }}
@@ -87,74 +81,10 @@ function SiteVisual() {
 }
 
 /**
- * Interactive 3D cross-section — replaces the flat image on desktop,
- * scroll-scrubbed: descending scrubs the water table deeper into the shaft.
- * Mobile (or WebGL-less) keeps the 2D diagram. Loaded on approach only.
+ * The interactive 3D cross-section lives in the Descent chapter after the hero
+ * (scroll-choreographed, one canvas for the whole page). This section keeps the
+ * flat survey diagram + the five-part system breakdown.
  */
-function Scene3D() {
-  const wrap = useRef<HTMLDivElement>(null);
-  const [nearView, setNearView] = useState(false);
-  const [depth, setDepth] = useState(0.45);
-  const reduce = useReducedMotion();
-
-  const can3D =
-    typeof window !== "undefined" &&
-    window.matchMedia("(min-width: 980px)").matches &&
-    typeof WebGLRenderingContext !== "undefined";
-
-  useEffect(() => {
-    if (!can3D || !wrap.current) return;
-    // arm the lazy chunk just before the section scrolls into range
-    const st = ScrollTrigger.create({
-      trigger: wrap.current,
-      start: "top bottom+=300",
-      once: true,
-      onEnter: () => setNearView(true),
-    });
-    return () => st.kill();
-  }, [can3D]);
-
-  useEffect(() => {
-    if (!can3D || reduce) return;
-    const st = ScrollTrigger.create({
-      trigger: wrap.current,
-      start: "top bottom",
-      end: "bottom top",
-      onUpdate: (self) => setDepth(self.progress),
-    });
-    return () => st.kill();
-  }, [can3D, reduce]);
-
-  if (!can3D) return null;
-
-  return (
-    <div
-      ref={wrap}
-      data-scene3d
-      className="relative mx-auto mt-6 h-[480px] w-full max-w-5xl overflow-hidden rounded-[20px] border border-border bg-gradient-to-b from-[hsl(215_30%_9%)] to-[hsl(215_32%_6%)] shadow-[0_32px_64px_-32px_rgba(0,16,32,0.6)]"
-    >
-      {nearView ? (
-        <Suspense
-          fallback={
-            <div className="absolute inset-0 grid place-items-center font-mono text-[0.72rem] uppercase tracking-[0.15em] text-muted-foreground/60">
-              Loading 3D survey…
-            </div>
-          }
-        >
-          <BoreholeScene depth={reduce ? 0.7 : depth} />
-        </Suspense>
-      ) : null}
-      {/* corner ticks + HUD labels keep the engineering-drawing identity */}
-      <span className="pointer-events-none absolute left-3 top-3 z-10 h-5 w-5 border-l border-t border-white/40" aria-hidden="true" />
-      <span className="pointer-events-none absolute right-3 top-3 z-10 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
-      <span className="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
-      <span className="pointer-events-none absolute bottom-3 right-3 z-10 h-5 w-5 border-b border-r border-white/40" aria-hidden="true" />
-      <span className="pointer-events-none absolute left-1/2 top-3 z-10 -translate-x-1/2 font-mono text-[0.72rem] uppercase tracking-[0.17em] text-white/75">
-        Live section · drag to inspect
-      </span>
-    </div>
-  );
-}
 
 export function SystemDesign() {
   const go = (id: string) => scrollToId(id);
@@ -183,7 +113,7 @@ export function SystemDesign() {
                 Every quote starts with the ground.
               </span>
             }
-            description="No shelf packages and no guessed numbers. We test the yield, log the strata and size every component to your water — then put the scope in writing."
+            description="No shelf packages and no guessed numbers. We test the yield, log the strata and size every component to your water â€” then put the scope in writing."
           />
 
         </div>
@@ -191,8 +121,6 @@ export function SystemDesign() {
         <div className="mt-10">
           <SiteVisual />
         </div>
-
-        <Scene3D />
 
         <div className="mt-10 grid items-start gap-8 border-t border-border pt-8 lg:grid-cols-[1fr_auto]">
           <div>

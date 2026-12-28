@@ -48,6 +48,7 @@ export function Stats() {
         duration: 0.7,
         stagger: 0.09,
         ease: "power3.out",
+        clearProps: "transform",
         scrollTrigger: { trigger: band.current, start: "top 88%", once: true },
       });
     },
@@ -74,6 +75,7 @@ export function Stats() {
             <div
               key={stat.label}
               data-stat-cell
+              data-tilt
               className={
                 bento
                   ? "col-span-2 rounded-xl border border-border bg-background/40 p-5 sm:p-6 lg:col-span-2 lg:py-8"
