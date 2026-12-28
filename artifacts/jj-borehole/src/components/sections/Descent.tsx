@@ -150,8 +150,10 @@ export function Descent() {
       onUpdate: (self) => {
         const p = self.progress;
         if (twinRef.current) {
-          const reveal = 62 - p * 62; // 62% hidden -> fully revealed
-          twinRef.current.style.clipPath = `inset(0% 0% ${reveal.toFixed(2)}% 0%)`;
+          /* ground cover shrinks away as you descend — inset bottom grows
+             from 0% (fully covered) to 100% (diagram fully revealed) */
+          const cover = (p * 100).toFixed(2);
+          twinRef.current.style.clipPath = `inset(0% 0% ${cover}% 0%)`;
         }
         if (twinMarkerRef.current) {
           twinMarkerRef.current.style.top = `${(12 + p * 74).toFixed(2)}%`;
@@ -303,6 +305,16 @@ export function Descent() {
                 <span className="h-px w-10 bg-[hsl(187_85%_62%/0.6)]" />
               </span>
             </div>
+            {/* caption scrim — the diagram's lower half is bright; captions
+                must read over it exactly as they do over the 3D stage */}
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%]"
+              style={{
+                background:
+                  "linear-gradient(180deg, transparent 0%, hsl(var(--background) / 0.55) 55%, hsl(var(--background) / 0.92) 100%)",
+              }}
+              aria-hidden="true"
+            />
           </div>
         )}
 
