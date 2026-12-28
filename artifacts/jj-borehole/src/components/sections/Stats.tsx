@@ -109,7 +109,7 @@ export function Stats() {
             <a
               href="#quote"
               data-stat-cell
-              className="col-span-2 flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/[0.07] p-5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary/60 sm:p-6 lg:col-span-6"
+              className="col-span-2 flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/[0.07] p-5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-primary transition-colors hover:border-primary/60 hover:bg-primary/[0.12] sm:p-6 lg:col-span-6"
             >
               Start with an assessment
               <ArrowRight className="h-4 w-4 text-primary" aria-hidden="true" />

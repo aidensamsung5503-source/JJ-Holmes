@@ -36,10 +36,10 @@ function bootProgress(t: number): number {
 const BOOT_LOG = [
   { at: 0, label: "Initialising borehole interface" },
   { at: 18, label: "Mapping subsurface strata" },
-  { at: 42, label: "Setting casing Â· 165mm PVC" },
+  { at: 42, label: "Setting casing · 165mm PVC" },
   { at: 68, label: "Priming pump stages" },
   { at: 92, label: "Confirming aquifer yield" },
-  { at: 100, label: "Water strike Â· system nominal" },
+  { at: 100, label: "Water strike · system nominal" },
 ] as const;
 
 function formatSast(date: Date) {
@@ -147,7 +147,7 @@ export default function Preloader({ stalled = false }: { stalled?: boolean }) {
 
   const gateFailed = stalled && failed;
   const status = gateFailed
-    ? { at: 99, label: "Site clearance denied Â· not yet public" }
+    ? { at: 99, label: "Site clearance denied · not yet public" }
     : ([...BOOT_LOG].reverse().find((s) => progress >= s.at) ?? BOOT_LOG[0]);
   const struck = progress === 100 && !gateFailed;
 
@@ -266,7 +266,7 @@ export default function Preloader({ stalled = false }: { stalled?: boolean }) {
               <span className="ml-1.5 inline-block h-3 w-[7px] animate-[pl-cursor_1s_steps(1)_infinite] bg-white/70" />
             </p>
             <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">
-              Depth {(progress * 1.65).toFixed(1)} / 165.0 m Â· Est. 1984 Â· Gauteng
+              Depth {(progress * 1.65).toFixed(1)} / 165.0 m · Est. 1984 · Gauteng
             </p>
           </div>
           <div className="flex items-baseline gap-1.5">
@@ -326,7 +326,7 @@ export default function Preloader({ stalled = false }: { stalled?: boolean }) {
             </span>
 
             <p className="mt-4 font-mono text-[11.5px] uppercase tracking-[0.17em] text-white/65">
-              Connection stalled Â· 099%
+              Connection stalled · 099%
             </p>
 
             <h2 className="mt-2 font-display text-[1.55rem] font-bold leading-[1.15] tracking-tight text-white">

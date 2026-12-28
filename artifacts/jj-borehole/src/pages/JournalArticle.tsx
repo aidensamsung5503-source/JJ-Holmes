@@ -52,7 +52,7 @@ export default function JournalArticle() {
     <main id="main" className="min-h-screen bg-background">
       <SubPageHeader />
 
-      <article className="container mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6 lg:pb-28">
+      <article className="container mx-auto max-w-[42rem] px-4 pb-20 pt-10 sm:px-6 lg:pb-28">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}

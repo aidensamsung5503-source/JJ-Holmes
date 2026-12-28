@@ -44,6 +44,16 @@
   color: hsl(var(--foreground) / 0.92);
 }
 
+/* ---- coverage / badge legibility (label diet) ---- */
+[data-theme="royal"] .badge-secondary {
+  color: hsl(234 18% 82%);
+  border-color: hsl(240 24% 30%);
+}
+[data-theme="royal"] .badge:not(.badge-primary):not(.badge-secondary) {
+  color: hsl(234 18% 82%);
+  border-color: hsl(240 24% 30%);
+}
+
 /* ---- aqua helpers (literal HSL fallbacks included on purpose: a minify
    pass elided --cta tokens once; these are the data-accent workhorses) ---- */
 .jj-aqua-text {

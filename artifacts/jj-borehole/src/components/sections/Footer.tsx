@@ -86,7 +86,7 @@ export function Footer() {
               rel="noreferrer"
               className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 bg-white/[0.06] px-5 text-sm font-semibold text-foreground transition-colors hover:border-[hsl(38_90%_65%)] hover:bg-white/[0.12]"
             >
-              <Star className="h-4 w-4" aria-hidden="true" />
+              <Star className="h-4 w-4 text-[hsl(38_90%_65%)]" aria-hidden="true" />
               Review us on Google
             </a>
           </div>
