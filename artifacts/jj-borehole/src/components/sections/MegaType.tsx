@@ -97,7 +97,7 @@ export function MegaType() {
         <div className="mt-2 overflow-hidden">
           <p
             aria-hidden="true"
-            className="flex items-baseline font-display text-[clamp(5rem,17vw,15rem)] font-bold leading-[0.82] tracking-[-0.02em] text-primary drop-shadow-[0_2px_18px_hsl(0_0%_100%_/_0.25)]"
+            className="jj-aqua-text flex items-baseline font-display text-[clamp(5rem,17vw,15rem)] font-bold leading-[0.82] tracking-[-0.02em] drop-shadow-[0_2px_18px_hsl(0_0%_100%_/_0.25)]"
           >
             {WORD.split("").map((letter, i) => (
               <span key={i} data-mega-letter className="inline-block will-change-transform">
