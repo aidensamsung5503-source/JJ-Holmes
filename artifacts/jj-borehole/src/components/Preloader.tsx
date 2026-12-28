@@ -303,14 +303,14 @@ export default function Preloader({ stalled = false }: { stalled?: boolean }) {
         </div>
       </div>
 
-      {/* Skip affordance â€” film variant only */}
+      {/* Skip affordance - film variant only */}
       {skipVisible && !exiting && (
         <button
           type="button"
           onClick={() => setExiting(true)}
           className="absolute bottom-28 right-5 z-30 rounded-full border border-white/25 bg-black/35 px-4 py-1.5 font-mono text-[11.5px] uppercase tracking-[0.16em] text-white/75 backdrop-blur-sm transition-colors hover:border-white/60 hover:text-white md:bottom-32 md:right-9"
         >
-          Skip film â–¸
+          Skip film ›
         </button>
       )}
 

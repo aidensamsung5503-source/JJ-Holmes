@@ -15,9 +15,9 @@ const serviceLinks = [
 const companyLinks = [
   ["Our approach", "about"],
   ["Field reports", "projects"],
+  ["Proof wall", "gallery"],
   ["System design", "system"],
   ["Technical FAQ", "faq"],
-  ["Journal", "blog"],
 ] as const;
 
 const contactItems = [
@@ -37,7 +37,7 @@ const contactItems = [
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const logoSrc = `${import.meta.env.BASE_URL}logo-light.png`;
+  const logoSrc = `${import.meta.env.BASE_URL}logo-full-navy.png`;
 
   return (
     <footer
@@ -48,6 +48,17 @@ export function Footer() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_12%_0%,hsl(168_50%_45%_/_0.16),transparent_70%)]"
+      />
+      {/* giant letterhead watermark — original navy ink, ghosted into the dark */}
+      <img
+        aria-hidden="true"
+        src={`${import.meta.env.BASE_URL}logo-full-navy.png`}
+        alt=""
+        width={1448}
+        height={682}
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute -right-[10%] top-[4%] w-[min(68vw,720px)] opacity-[0.11] mix-blend-luminosity"
       />
       <div className="section-container relative py-16 lg:py-20">
         <div className="mb-14 flex flex-col gap-6 border-b border-white/15 pb-10 lg:flex-row lg:items-end lg:justify-between">
@@ -94,13 +105,18 @@ export function Footer() {
 
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_0.8fr_1.2fr] lg:gap-10">
           <div>
-            <img
-              src={logoSrc}
-              alt="JJ Holmes Borehole Pumps"
-              width={710}
-              height={314}
-              className="h-28 w-auto object-contain transition-transform duration-300 hover:scale-[1.05]"
-            />
+            {/* the letterhead itself: original navy ink on a white plate */}
+            <span className="inline-block rounded-2xl bg-white/95 p-4 shadow-[0_18px_40px_-18px_rgba(0,10,30,0.7)] ring-1 ring-white/40">
+              <img
+                src={logoSrc}
+                alt="JJ Holmes Borehole Pumps (Pty) Ltd — Member of the Borehole Water Association of Southern Africa, Insurance Approved Service Providers"
+                width={1448}
+                height={682}
+                loading="lazy"
+                decoding="async"
+                className="w-56 sm:w-64 lg:w-72 object-contain"
+              />
+            </span>
             <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-foreground/80">
               Borehole drilling, pump systems and solar-powered water systems for homes, farms and
               businesses since 1984.

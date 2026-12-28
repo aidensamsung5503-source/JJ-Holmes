@@ -7,6 +7,7 @@ import "./styles/photo-pass.css";
 import "./styles/preloader.css";
 import "./styles/royal-contrast.css";
 import "./styles/readability.css";
+import "./styles/glass.css";
 
 // Apply owner-preview theme/hero choice before first paint (no flash).
 initExplorer();

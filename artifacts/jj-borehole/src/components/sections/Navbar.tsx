@@ -9,10 +9,9 @@ const navLinks = [
   { name: "Services", href: "#services", page: false },
   { name: "Approach", href: "#about", page: false },
   { name: "Projects", href: "#projects", page: false },
+  { name: "Gallery", href: "#gallery", page: false },
   { name: "System", href: "#system", page: false },
   { name: "FAQ", href: "#faq", page: false },
-  { name: "Journal", href: "#blog", page: false },
-  { name: "Configurator", href: "#configurator", page: false },
   { name: "Insurance work", href: "/insurance", page: true },
 ];
 

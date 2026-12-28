@@ -1,0 +1,76 @@
+/* ==================================================================
+   glass.css — the site floats on the WebGL water-field (WaterField).
+   Sections go transparent so the field shows through; cards become
+   translucent glass. Scoped by section id — nothing global breaks.
+   Loaded after readability.css so it wins on background layers.
+   ================================================================== */
+
+/* --- the canvas itself --- */
+.wf-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.wf-canvas > div,
+.wf-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* --- stacking: every section sits above the fixed field;
+       header (navbar) and the floating buttons keep their own z --- */
+main#main > :not(.wf-canvas):not(header):not(.fixed) {
+  position: relative;
+  z-index: 10;
+}
+
+/* --- section backdrops: transparent, the water shows --- */
+#stats,
+#services,
+#about,
+#system,
+#projects,
+#gallery,
+#testimonials,
+#faq,
+#quote,
+#brand {
+  background: transparent !important;
+}
+
+/* the approach band keeps its periwinkle identity, but glassed */
+#about {
+  background: hsl(var(--band) / 0.58) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* --- cards: translucent glass so the field breathes through --- */
+#stats [class*="bg-card"],
+#services [class*="bg-card"],
+#projects [class*="bg-card"],
+#gallery [class*="bg-card"],
+#testimonials [class*="bg-card"],
+#faq [class*="bg-card"],
+#quote [class*="bg-card"],
+#about [class*="bg-card"] {
+  background-color: hsl(var(--card) / 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#stats [class*="bg-background"],
+#faq [class*="bg-background"],
+#quote [class*="bg-background"],
+#testimonials [class*="bg-background"] {
+  background-color: hsl(var(--card) / 0.66);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* --- footer: stays the solid anchor, just a touch more glass --- */
+#contact {
+  backdrop-filter: none;
+}
