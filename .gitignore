@@ -48,3 +48,6 @@ Thumbs.db
 .cache/
 .local/
 .aider*
+audit-after.json
+audit-before.json
+verify-shots/
