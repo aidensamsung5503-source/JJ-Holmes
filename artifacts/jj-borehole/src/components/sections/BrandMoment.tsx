@@ -118,6 +118,7 @@ export function BrandMoment() {
           style={{
             y: reduce ? 0 : y,
             scale: reduce ? 1 : scale,
+            backgroundColor: "hsl(0 0% 100% / 0.92)",
             background:
               "linear-gradient(160deg, hsl(0 0% 100% / 0.94) 0%, hsl(230 40% 96% / 0.9) 100%)",
             boxShadow:
@@ -152,7 +153,7 @@ export function BrandMoment() {
             }}
           />
           {/* mono stamp strip — Planes' card-label language, our facts */}
-          <span className="mt-[min(4vw,30px)] block border-t border-[hsl(240_30%_20%_/_0.14)] pt-3 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-[hsl(240_25%_35%)]">
+          <span className="mt-[min(4vw,30px)] block border-t border-[hsl(240_30%_20%_/_0.14)] pt-3 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-[hsl(240_25%_35%)] bg-white">
             Member since 1984 · Alberton HQ
           </span>
         </motion.div>

@@ -8,9 +8,12 @@ import { motion, useReducedMotion } from "framer-motion";
  * All decorative, aria-hidden, pointer-transparent.
  */
 
-/* fixed corner labels: depth ticks up as you descend, aquifer status */
+/* fixed corner chips: aquifer status + scroll depth. They sit bottom-left
+   (the floating WhatsApp stack owns bottom-right) and fade out while the
+   footer is on screen so they never cover the legal line. */
 export function HudLabels() {
   const depthRef = useRef<HTMLSpanElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let raf = 0;
@@ -26,26 +29,45 @@ export function HudLabels() {
     read();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+
+    /* fade the chips out over the footer */
+    let observer: IntersectionObserver | null = null;
+    const footer = document.getElementById("contact");
+    if (footer && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          stackRef.current?.classList.toggle("opacity-0", entry.isIntersecting);
+        },
+        { threshold: 0.15 },
+      );
+      observer.observe(footer);
+    }
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
+      observer?.disconnect();
     };
   }, []);
 
+  const chip =
+    "flex items-center gap-2 rounded-full border border-border/80 bg-background/75 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground backdrop-blur-md shadow-[0_10px_24px_-14px_hsl(240_50%_2%_/_0.9)] transition-opacity duration-500";
+
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 hidden md:block">
-      <p className="absolute right-6 top-24 flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.22em] text-muted-foreground/70">
-        <span className="relative flex h-1.5 w-1.5">
-          <span className="jj-aqua-bg absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" />
-          <span className="jj-aqua-bg relative inline-flex h-1.5 w-1.5 rounded-full" />
+      <div ref={stackRef} className="absolute bottom-6 left-6 flex flex-col items-start gap-2 transition-opacity duration-500">
+        <span className={chip}>
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="jj-aqua-bg absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" />
+            <span className="jj-aqua-bg relative inline-flex h-1.5 w-1.5 rounded-full" />
+          </span>
+          Aquifer · online
         </span>
-        Aquifer · online
-      </p>
-      <p className="absolute right-6 top-[8.25rem] flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.22em] text-muted-foreground/70">
-        <span className="inline-block animate-bounce motion-reduce:animate-none">▼</span>
-        Depth <span ref={depthRef} className="jj-aqua-text tabular-nums">0.0%</span>
-      </p>
+        <span className={chip}>
+          <span className="jj-aqua-text inline-block animate-bounce motion-reduce:animate-none">▼</span>
+          Depth <span ref={depthRef} className="jj-aqua-text tabular-nums">0.0%</span>
+        </span>
+      </div>
     </div>
   );
 }
