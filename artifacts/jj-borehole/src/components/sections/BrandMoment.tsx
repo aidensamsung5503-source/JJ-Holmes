@@ -50,11 +50,70 @@ export function BrandMoment() {
       />
 
       <div className="relative mx-auto flex max-w-[1440px] flex-col items-center px-6 text-center sm:px-10">
+        {/* silk halo — a slow conic of aqua/periwinkle light orbiting the plate,
+            so the letterhead reads as suspended in water */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[150%] w-[min(120vw,1100px)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+          style={{
+            background:
+              "conic-gradient(from 0deg, transparent 0deg, hsl(187 85% 62% / 0.10) 60deg, transparent 150deg, hsl(240 92% 78% / 0.09) 230deg, transparent 330deg)",
+          }}
+          animate={reduce ? undefined : { rotate: 360 }}
+          transition={reduce ? undefined : { duration: 90, repeat: Infinity, ease: "linear" }}
+        />
+        {/* water-strike constellation — hairline spokes + tip dots radiating
+            from behind the letterhead plate (deterministic, seeded) */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(125vw,1150px)] -translate-x-1/2 -translate-y-1/2"
+          initial={reduce ? { opacity: 0.5 } : { opacity: 0, scale: 0.92 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-120px" }}
+          transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <svg
+            viewBox="-100 -100 200 200"
+            fill="none"
+            className={`h-full w-full ${reduce ? "" : "animate-[spin_140s_linear_infinite]"}`}
+          >
+            {Array.from({ length: 150 }, (_, i) => {
+              const h1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+              const h2 = Math.abs(Math.sin(i * 78.233) * 12543.123) % 1;
+              const theta = (i / 150) * Math.PI * 2 + (h1 - 0.5) * 0.07;
+              const rTip = 58 + 37 * h2;
+              const x = Math.cos(theta) * rTip;
+              const y = Math.sin(theta) * rTip;
+              return (
+                <g key={i}>
+                  <line
+                    x1={Math.cos(theta) * 54}
+                    y1={Math.sin(theta) * 54}
+                    x2={x}
+                    y2={y}
+                    stroke="hsl(187 60% 86%)"
+                    strokeOpacity={0.16 + 0.2 * h1}
+                    strokeWidth={0.22}
+                  />
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r={0.7 + 1.1 * h1}
+                    fill="hsl(187 60% 86%)"
+                    fillOpacity={0.3 + 0.45 * h2}
+                  />
+                </g>
+              );
+            })}
+          </svg>
+        </motion.div>
+
         {/* the letterhead card: original navy ink on a frosted light plate,
             floating on the water-field — the brand literally sits on the desk */}
         <motion.div
           {...enter(0)}
           data-tilt
+          id="brand-plate"
           className="relative rounded-[26px] px-[min(7vw,64px)] py-[min(6vw,52px)]"
           style={{
             y: reduce ? 0 : y,
@@ -92,6 +151,10 @@ export function BrandMoment() {
               filter: "drop-shadow(0 2px 6px hsl(240 40% 20% / 0.18))",
             }}
           />
+          {/* mono stamp strip — Planes' card-label language, our facts */}
+          <span className="mt-[min(4vw,30px)] block border-t border-[hsl(240_30%_20%_/_0.14)] pt-3 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-[hsl(240_25%_35%)]">
+            Member since 1984 · Alberton HQ
+          </span>
         </motion.div>
 
         <motion.p

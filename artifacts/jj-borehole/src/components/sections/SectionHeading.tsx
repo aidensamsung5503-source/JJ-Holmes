@@ -10,6 +10,41 @@ interface SectionHeadingProps {
   className?: string;
 }
 
+/* Wrap every text word in an inline-block span so each can focus
+   (blur -> sharp) individually — the Planes headline move, applied
+   to every section heading. Existing element wrappers (e.g. the
+   <span id="services-heading">) are preserved. */
+function wrapWords(root: HTMLElement): HTMLElement[] {
+  const spans: HTMLElement[] = [];
+  const walk = (node: Node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const text = node.textContent ?? "";
+      if (!text.trim()) return;
+      const frag = document.createDocumentFragment();
+      for (const part of text.split(/(\s+)/)) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+          continue;
+        }
+        const span = document.createElement("span");
+        span.textContent = part;
+        span.style.display = "inline-block";
+        span.style.willChange = "filter, opacity";
+        frag.appendChild(span);
+        spans.push(span);
+      }
+      node.parentNode?.replaceChild(frag, node);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const el = node as Element;
+      if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.hasAttribute("data-no-split")) return;
+      el.childNodes.forEach(walk);
+    }
+  };
+  root.childNodes.forEach(walk);
+  return spans;
+}
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -31,6 +66,10 @@ export function SectionHeading({
       gsap.set(el.querySelectorAll("[data-sh-title]"), { yPercent: 108 });
       gsap.set(el.querySelectorAll("[data-sh-desc]"), { opacity: 0, y: 16 });
 
+      /* per-word focus: split now, blur/dim each word, then sharpen in sequence */
+      const words = wrapWords(el.querySelector("[data-sh-title]") as HTMLElement);
+      gsap.set(words, { opacity: 0.12, filter: "blur(7px)" });
+
       const tl = gsap.timeline({
         scrollTrigger: { trigger: el, start: "top 85%", once: true },
       });
@@ -50,6 +89,18 @@ export function SectionHeading({
           el.querySelectorAll("[data-sh-title]"),
           { yPercent: 0, duration: 0.9, ease: "expo.out" },
           "-=0.5",
+        )
+        .to(
+          words,
+          {
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 0.55,
+            stagger: 0.055,
+            ease: "power2.out",
+            clearProps: "filter",
+          },
+          "-=0.55",
         )
         .to(
           el.querySelectorAll("[data-sh-desc]"),

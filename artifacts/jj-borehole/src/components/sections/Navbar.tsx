@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { scrollToId } from "@/lib/smooth-scroll";
 
@@ -135,9 +135,12 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => go("#quote")}
-              className="btn-primary h-10 px-5 text-sm"
+              className="btn-plate h-10 gap-2.5 px-4 text-sm font-semibold"
             >
               Get a quote
+              <span className="btn-chip h-6 w-6" aria-hidden="true">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
             </button>
           </div>
 

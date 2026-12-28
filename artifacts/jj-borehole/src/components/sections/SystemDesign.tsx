@@ -3,6 +3,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionHeading } from "./SectionHeading";
+import { HairlineTrace } from "@/components/chrome/Hud";
 import { scrollToId } from "@/lib/smooth-scroll";
 
 const surveyItems = [
@@ -30,7 +31,7 @@ const systemParts = [
   {
     number: "04",
     title: "Submersible pump",
-    detail: "Matched to tested yield and head â€” never oversized.",
+    detail: "Matched to tested yield and head — never oversized.",
   },
   {
     number: "05",
@@ -47,9 +48,27 @@ function SiteVisual() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative mx-auto w-full max-w-5xl rounded-[20px] bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-xs shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]"
+      className="group relative mx-auto w-full max-w-5xl overflow-hidden rounded-[20px] bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-xs shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]"
     >
-      <div className="relative overflow-hidden rounded-[19px] bg-muted">
+      {/* window chrome — the diagram framed as a field instrument */}
+      <div className="flex items-center justify-between border-b border-border/80 bg-[hsl(var(--card))]/80 px-4 py-2.5 backdrop-blur-md">
+        <div className="flex items-center gap-3">
+          <span className="flex gap-1.5" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-[hsl(0_60%_55%)]/70" />
+            <span className="h-2 w-2 rounded-full bg-[hsl(38_70%_60%)]/70" />
+            <span className="jj-aqua-bg h-2 w-2 rounded-full" />
+          </span>
+          <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground">
+            Field unit · Survey 001
+          </span>
+        </div>
+        <span className="flex items-center gap-2 rounded-md border border-border/80 bg-background/60 px-2 py-1 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground">
+          <span className="jj-aqua-bg h-1.5 w-1.5 animate-pulse rounded-full motion-reduce:animate-none" aria-hidden="true" />
+          Yield: certified
+        </span>
+      </div>
+
+      <div className="relative overflow-hidden bg-muted">
         <img
           src={`${import.meta.env.BASE_URL}images/full-borehole-setup.jpg`}
           alt="Full borehole setup: solar array, pump controller and inverter, borehole wellhead, filtration and storage tank on the surface, with casing, submersible pump and motor, screened intake and the water-bearing aquifer underground"
@@ -59,7 +78,7 @@ function SiteVisual() {
           decoding="async"
           className="block w-full transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        {/* Blueprint corner ticks â€” subtle technical identity */}
+        {/* Blueprint corner ticks — subtle technical identity */}
         <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/40" aria-hidden="true" />
         <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
         <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
@@ -69,12 +88,23 @@ function SiteVisual() {
         {/* Bottom scrim ensures caption/grid remain readable over the image */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
         {/* Left edge: the source diagram's depth labels are clipped at the
-            file edge â€” fade that sliver out so the crop never reads as broken */}
+            file edge — fade that sliver out so the crop never reads as broken */}
         <div
           className="pointer-events-none absolute inset-y-0 left-0 w-[10%]"
           style={{ background: "linear-gradient(90deg, hsl(215 30% 9%), transparent)" }}
           aria-hidden="true"
         />
+      </div>
+
+      {/* status bar */}
+      <div className="flex items-center justify-between border-t border-border/80 bg-[hsl(var(--card))]/80 px-4 py-2 backdrop-blur-md">
+        <span className="font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground">
+          SANS 10299 · SANS 241 · DWS registered
+        </span>
+        <span className="flex items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground">
+          Log complete
+          <span className="jj-aqua-bg inline-block h-3 w-[7px] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+        </span>
       </div>
     </motion.figure>
   );
@@ -105,6 +135,11 @@ export function SystemDesign() {
       />
 
       <div className="section-container relative">
+        {/* hairline trace drawing into the instrument panel */}
+        <HairlineTrace
+          d="M320 0 H110 Q84 0 84 26 V150"
+          className="-top-6 right-0 z-[1] hidden h-40 w-64 lg:block"
+        />
         <div className="max-w-3xl">
           <SectionHeading
             eyebrow="System design"
@@ -113,7 +148,7 @@ export function SystemDesign() {
                 Every quote starts with the ground.
               </span>
             }
-            description="No shelf packages and no guessed numbers. We test the yield, log the strata and size every component to your water â€” then put the scope in writing."
+            description="No shelf packages and no guessed numbers. We test the yield, log the strata and size every component to your water — then put the scope in writing."
           />
 
         </div>

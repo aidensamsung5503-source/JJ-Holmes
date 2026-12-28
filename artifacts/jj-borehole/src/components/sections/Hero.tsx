@@ -31,11 +31,12 @@ const lineContainer: Variants = {
 };
 
 const wordUp: Variants = {
-  hidden: { y: "118%", rotateX: -82, opacity: 0 },
+  hidden: { y: "118%", rotateX: -82, opacity: 0.15, filter: "blur(10px)" },
   show: {
     y: "0%",
     rotateX: 0,
     opacity: 1,
+    filter: "blur(0px)",
     transition: { duration: 1, ease: EASE_OUT_EXPO },
   },
 };
@@ -310,10 +311,12 @@ export function Hero() {
           onMouseMove={btnMove}
           onMouseLeave={btnLeave}
           style={{ x: bsx, y: bsy }}
-          className="btn-primary h-12 gap-2 px-6 text-[0.95rem] will-change-transform"
+          className="btn-plate h-12 gap-3 px-5 text-[0.95rem] font-semibold will-change-transform"
         >
           Request a quote
-          <ArrowRight className="h-4 w-4" />
+          <span className="btn-chip" aria-hidden="true">
+            <ArrowRight className="h-3.5 w-3.5" />
+          </span>
         </motion.button>
         <p className="m-0 inline-flex h-12 items-center gap-2.5 rounded-lg border border-primary/25 bg-primary/[0.07] px-4 text-[0.9rem] font-medium text-foreground/85 backdrop-blur">
           <span className="relative flex h-2.5 w-2.5" aria-hidden="true">

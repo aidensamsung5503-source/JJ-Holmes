@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { BrandMoment } from "@/components/sections/BrandMoment";
+import { HudLabels } from "@/components/chrome/Hud";
 import { Stats } from "@/components/sections/Stats";
 import { Services } from "@/components/sections/Services";
 import { About } from "@/components/sections/About";
@@ -16,10 +17,11 @@ import { WaterField } from "@/components/three/WaterField";
 
 export default function Home() {
   return (
-    <main id="main" className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-background">
+    <main id="main" className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-transparent">
       {/* One WebGL water-field fixed behind the whole page — every section
           floats on it as glass. See WaterField for the performance budget. */}
       <WaterField />
+      <HudLabels />
       <Navbar />
       <Hero />
       <BrandMoment />

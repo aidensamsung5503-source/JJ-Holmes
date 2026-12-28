@@ -57,6 +57,8 @@ const fieldFragment = /* glsl */ `
   uniform float uScroll;   /* 0..1 down the whole page  */
   uniform vec2  uPointer;  /* -1..1, damped             */
   uniform float uAspect;
+  uniform vec2  uBrand;    /* brand-moment anchor, NDC  */
+  uniform float uBrandReveal;
   uniform vec3  uDeep;
   uniform vec3  uLift;
   uniform vec3  uPeri;
@@ -183,6 +185,8 @@ function Field({ scroll, pointer, reduced }: FieldRefs) {
   const bubbleMat = useRef<THREE.ShaderMaterial>(null);
   const smooth = useRef({ scroll: 0, pointer: new THREE.Vector2() });
   const timeRef = useRef(0);
+  const uBrand = useRef(new THREE.Vector2(0, 0));
+  const uBrandReveal = useRef(0);
   const { size } = useThree();
 
   const fieldUniforms = useMemo(
@@ -233,12 +237,13 @@ function Field({ scroll, pointer, reduced }: FieldRefs) {
     s.pointer.y += (pointer.current.y - s.pointer.y) * Math.min(1, d * 2.0);
 
     const aspect = size.width / Math.max(1, size.height);
-    for (const u of [fieldUniforms, bubbleUniforms]) {
-      u.uTime.value = t;
-      u.uAspect.value = aspect;
-    }
+
+    fieldUniforms.uTime.value = t;
+    fieldUniforms.uAspect.value = aspect;
     fieldUniforms.uScroll.value = s.scroll;
     fieldUniforms.uPointer.value.copy(s.pointer);
+    bubbleUniforms.uTime.value = t;
+    bubbleUniforms.uAspect.value = aspect;
   });
 
   return (

@@ -5,6 +5,7 @@ import { gsap, prefersReducedMotion } from "@/lib/smooth-scroll";
 import { useSiteLayout } from "@/lib/theme-explorer";
 import NumberFlow from "@number-flow/react";
 import { ArrowRight } from "lucide-react";
+import { HairlineTrace } from "@/components/chrome/Hud";
 
 const stats = [
   { value: 9700, suffix: "+", format: { useGrouping: true, maximumFractionDigits: 0 }, label: "Boreholes completed" },
@@ -63,6 +64,11 @@ export function Stats() {
       className="border-y border-border bg-card"
     >
       <div className="section-container">
+        {/* hairline trace drawing into the stats band */}
+        <HairlineTrace
+          d="M0 10 H210 Q236 10 236 36 V110"
+          className="top-0 left-0 z-[1] hidden h-28 w-64 lg:block"
+        />
         <dl
           ref={band}
           className={
@@ -78,14 +84,22 @@ export function Stats() {
               data-tilt
               className={
                 bento
-                  ? "col-span-2 rounded-xl border border-border bg-background/40 p-5 sm:p-6 lg:col-span-2 lg:py-8"
-                  : `px-2 py-7 sm:px-6 lg:py-8 ${
+                  ? "halftone relative col-span-2 overflow-hidden rounded-xl border border-border bg-background/40 p-5 sm:p-6 lg:col-span-2 lg:py-8"
+                  : `relative px-2 py-7 sm:px-6 lg:py-8 ${
                       index !== 0 ? "lg:border-l lg:border-border" : ""
                     } ${index % 2 === 1 ? "border-l border-border lg:border-l" : ""} ${
                       index > 1 ? "border-t border-border lg:border-t-0" : ""
                     }`
               }
             >
+              {bento ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-4 top-3.5 font-mono text-[0.56rem] uppercase tracking-[0.2em] text-muted-foreground/60"
+                >
+                  {index === 0 ? "Since 1984" : index === 1 ? "Gauteng HQ" : "SA coverage"}
+                </span>
+              ) : null}
               <dt className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-muted-foreground">
                 {stat.label}
               </dt>
