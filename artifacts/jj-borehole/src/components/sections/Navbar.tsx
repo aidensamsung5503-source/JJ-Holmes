@@ -25,7 +25,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const [clock, setClock] = useState("SAST · --:--:--");
-  const logoSrc = `${import.meta.env.BASE_URL}logo-light.png`;
+  const logoSrc = `${import.meta.env.BASE_URL}logo-compact-light.png`;
   const [, navigate] = useLocation();
 
   useEffect(() => {
