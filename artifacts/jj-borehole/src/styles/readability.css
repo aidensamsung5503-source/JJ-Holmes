@@ -1,0 +1,66 @@
+/* ==========================================================================
+   READABILITY + COLOUR PASS — full pass (aqua second accent).
+   Layered after royal-contrast.css (see main.tsx import order).
+
+   What changed and why:
+   - Cards lifted: brighter surface + stronger edge + soft shadow so panels
+     read as objects instead of outlines on the deep background.
+   - Muted text brightened ~+5 lightness points (labels were legible but dim).
+   - Body copy line-height relaxed slightly for small-size comfort.
+   - --accent-aqua: a second hue reserved for DATA and LIVE elements
+     (stats numerals, service icons, status dots, compliance ticks).
+     Periwinkle stays brand/structure; royal blue stays the CTA surface.
+   - Hero scrim eased so the service bakkie (brand asset) is visible again.
+   ========================================================================== */
+
+[data-theme="royal"] {
+  /* surfaces */
+  --card: 240 28% 12.5%;
+  --card-border: 240 24% 25%;
+  --border: 240 24% 19%;
+
+  /* text */
+  --muted-foreground: 234 18% 76%;
+
+  /* second accent — aqua (data / live / water) */
+  --accent-aqua: 187 85% 62%;
+  --accent-aqua-dim: 187 60% 38%;
+}
+
+/* Lift standard cards off the page (bg-card as a whole class token) */
+[data-theme="royal"] [class~="bg-card"] {
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.05),
+    0 14px 36px -18px hsl(240 60% 2% / 0.6);
+}
+
+/* Small-size body copy breathes */
+[data-theme="royal"] .leading-relaxed {
+  line-height: 1.68;
+}
+
+/* Card copy that was dimmed to 85% reads at 92% */
+[data-theme="royal"] .text-foreground\/85 {
+  color: hsl(var(--foreground) / 0.92);
+}
+
+/* ---- aqua helpers (literal HSL fallbacks included on purpose: a minify
+   pass elided --cta tokens once; these are the data-accent workhorses) ---- */
+.jj-aqua-text {
+  color: hsl(187 85% 62%);
+  color: hsl(var(--accent-aqua));
+}
+.jj-aqua-tile {
+  background-color: hsl(187 85% 62% / 0.1);
+  background-color: hsl(var(--accent-aqua) / 0.1);
+  color: hsl(187 85% 62%);
+  color: hsl(var(--accent-aqua));
+}
+.jj-aqua-dot {
+  background-color: hsl(187 85% 62% / 0.85);
+  background-color: hsl(var(--accent-aqua) / 0.85);
+}
+.jj-aqua-bg {
+  background-color: hsl(187 85% 62%);
+  background-color: hsl(var(--accent-aqua));
+}

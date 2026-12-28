@@ -88,7 +88,7 @@ export function Stats() {
                 {stat.label}
               </dt>
               <dd
-                className={`mt-2 font-display font-bold tracking-tight text-foreground ${
+                className={`mt-2 font-display font-bold tracking-tight jj-aqua-text ${
                   bento ? "text-[2.6rem] sm:text-[3.1rem]" : "text-[1.85rem] sm:text-[2.2rem]"
                 }`}
               >

@@ -317,8 +317,8 @@ export function Hero() {
         </motion.button>
         <p className="m-0 inline-flex h-12 items-center gap-2.5 rounded-lg border border-primary/25 bg-primary/[0.07] px-4 text-[0.9rem] font-medium text-foreground/85 backdrop-blur">
           <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-400" />
+            <span className="jj-aqua-bg absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
+            <span className="jj-aqua-bg relative inline-flex h-2.5 w-2.5 rounded-full" />
           </span>
           Available now
         </p>
@@ -330,7 +330,7 @@ export function Hero() {
             key={item}
             className="flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-muted-foreground"
           >
-            <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+            <Check className="jj-aqua-text h-3.5 w-3.5" aria-hidden="true" />
             {item}
           </li>
         ))}
@@ -495,12 +495,12 @@ export function Hero() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(92deg, hsl(var(--hero-scrim)) 4%, hsl(var(--hero-scrim) / 0.92) 30%, hsl(var(--hero-scrim) / 0.6) 52%, hsl(var(--hero-scrim) / 0.18) 78%)",
+                "linear-gradient(92deg, hsl(var(--hero-scrim)) 4%, hsl(var(--hero-scrim) / 0.88) 30%, hsl(var(--hero-scrim) / 0.5) 52%, hsl(var(--hero-scrim) / 0.08) 78%)",
             }}
           />
           <div
             className="absolute inset-0"
-            style={{ background: "hsl(var(--background) / 0.18)" }}
+            style={{ background: "hsl(var(--background) / 0.08)" }}
           />
           <div
             className="absolute inset-x-0 bottom-0 h-[46%]"

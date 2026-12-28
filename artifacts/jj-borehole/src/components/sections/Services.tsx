@@ -157,7 +157,7 @@ export function Services() {
                 bento && spans[i] ? spans[i] : ""
               }`}
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/[0.07] text-primary">
+              <div className="jj-aqua-tile flex h-11 w-11 items-center justify-center rounded-xl">
                 <service.icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-foreground">
@@ -168,7 +168,7 @@ export function Services() {
               <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4">
                 {service.tags.map((tag) => (
                   <li key={tag} className="flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-muted-foreground">
-                    <span className="h-1 w-1 rounded-full bg-secondary/70" aria-hidden="true" />
+                    <span className="jj-aqua-dot h-1 w-1 rounded-full" aria-hidden="true" />
                     {tag}
                   </li>
                 ))}

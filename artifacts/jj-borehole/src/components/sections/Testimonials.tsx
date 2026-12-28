@@ -51,7 +51,7 @@ export function Testimonials() {
           <figure className="flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <QuoteIcon className="h-6 w-6 text-secondary/50" aria-hidden="true" />
-              <div className="font-display text-[2rem] leading-none text-primary" aria-label="Rated 12 out of 10">
+              <div className="font-display text-[2rem] leading-none jj-aqua-text" aria-label="Rated 12 out of 10">
                 12<span className="text-[1.05rem] text-muted-foreground">/10</span>
               </div>
             </div>
