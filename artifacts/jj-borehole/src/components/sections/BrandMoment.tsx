@@ -77,10 +77,10 @@ export function BrandMoment() {
             fill="none"
             className={`h-full w-full ${reduce ? "" : "animate-[spin_140s_linear_infinite]"}`}
           >
-            {Array.from({ length: 150 }, (_, i) => {
+            {Array.from({ length: 110 }, (_, i) => {
               const h1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
               const h2 = Math.abs(Math.sin(i * 78.233) * 12543.123) % 1;
-              const theta = (i / 150) * Math.PI * 2 + (h1 - 0.5) * 0.07;
+              const theta = (i / 110) * Math.PI * 2 + (h1 - 0.5) * 0.07;
               const rTip = 58 + 37 * h2;
               const x = Math.cos(theta) * rTip;
               const y = Math.sin(theta) * rTip;
@@ -92,7 +92,7 @@ export function BrandMoment() {
                     x2={x}
                     y2={y}
                     stroke="hsl(187 60% 86%)"
-                    strokeOpacity={0.16 + 0.2 * h1}
+                    strokeOpacity={0.1 + 0.13 * h1}
                     strokeWidth={0.22}
                   />
                   <circle
@@ -100,7 +100,7 @@ export function BrandMoment() {
                     cy={y}
                     r={0.7 + 1.1 * h1}
                     fill="hsl(187 60% 86%)"
-                    fillOpacity={0.3 + 0.45 * h2}
+                    fillOpacity={0.22 + 0.3 * h2}
                   />
                 </g>
               );
@@ -114,7 +114,7 @@ export function BrandMoment() {
           {...enter(0)}
           data-tilt
           id="brand-plate"
-          className="relative rounded-[26px] px-[min(7vw,64px)] py-[min(6vw,52px)]"
+          className="relative rounded-2xl px-[min(7vw,64px)] py-[min(6vw,52px)]"
           style={{
             y: reduce ? 0 : y,
             scale: reduce ? 1 : scale,
@@ -129,7 +129,7 @@ export function BrandMoment() {
           {/* aqua edge-light hugging the plate */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[26px]"
+            className="pointer-events-none absolute inset-0 rounded-2xl"
             style={{
               background:
                 "linear-gradient(140deg, hsl(187 85% 62% / 0.35) 0%, transparent 30%, transparent 70%, hsl(240 92% 78% / 0.3) 100%)",
@@ -153,7 +153,7 @@ export function BrandMoment() {
             }}
           />
           {/* mono stamp strip — Planes' card-label language, our facts */}
-          <span className="mt-[min(4vw,30px)] block border-t border-[hsl(240_30%_20%_/_0.14)] pt-3 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-[hsl(240_25%_35%)] bg-white">
+          <span className="mt-[min(4vw,30px)] block border-t border-white/15 pt-3 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted-foreground">
             Member since 1984 · Alberton HQ
           </span>
         </motion.div>

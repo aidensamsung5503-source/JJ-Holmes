@@ -115,17 +115,17 @@ export function Navbar() {
               alt=""
               width={710}
               height={314}
-              className="h-14 w-auto sm:h-16"
+              className="h-12 w-auto sm:h-14"
             />
           </button>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
             {navLinks.map((link) =>
               link.page ? (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="relative text-sm font-medium text-foreground/70 transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all hover:text-foreground hover:after:w-full"
+                  className="relative whitespace-nowrap text-sm font-medium text-foreground/70 transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all hover:text-foreground hover:after:w-full"
                 >
                   {link.name}
                 </Link>
@@ -134,7 +134,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => go(link.href)}
-                  className="relative text-sm font-medium text-foreground/70 transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all hover:text-foreground hover:after:w-full"
+                  className="relative whitespace-nowrap text-sm font-medium text-foreground/70 transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all hover:text-foreground hover:after:w-full"
                 >
                   {link.name}
                 </a>
@@ -189,7 +189,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => go("#quote")}
-              className="btn-plate h-10 gap-2.5 px-4 text-sm font-semibold"
+              className="btn-plate inline-flex h-10 items-center justify-center gap-2.5 whitespace-nowrap px-4 text-sm font-semibold"
             >
               Get a quote
               <span className="btn-chip h-6 w-6" aria-hidden="true">
@@ -305,7 +305,7 @@ export function Navbar() {
 
       <div className="h-px w-full bg-transparent" aria-hidden="true">
         <div
-          className="h-px bg-secondary transition-[width] duration-150"
+          className="jj-aqua-bg h-px transition-[width] duration-150"
           style={{ width: `${progress * 100}%` }}
         />
       </div>

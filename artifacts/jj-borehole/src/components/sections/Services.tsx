@@ -37,12 +37,14 @@ const base = import.meta.env.BASE_URL;
 const MAP_LABEL_TWEAK: Record<string, { dx?: number; dy?: number; hide?: boolean }> = {
   Pretoria: { dx: 10, dy: -22 },
   Johannesburg: { dx: -66, dy: 20 },
-  "Alberton HQ": { dx: 18, dy: 44 },
+  "Alberton HQ": { dx: -70, dy: 36 },
   Sandton: { hide: true },
   Midrand: { hide: true },
   Ekurhuleni: { hide: true },
-  Mpumalanga: { dx: -54, dy: -14 },
+  "North West": { dx: -6, dy: 22 },
+  Mpumalanga: { dx: -8, dy: 28 },
   Limpopo: { dy: 16 },
+  "Free State": { dy: -16 },
 };
 
 const services: Service[] = [
@@ -189,17 +191,19 @@ export function Services() {
               key={service.title}
               data-card
               data-tilt
-              className={`sheen-card group flex overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)] ${
+              className={`sheen-card group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)] ${
                 bento && spans[i] ? spans[i] : ""
               } ${service.wide && bento ? "sm:col-span-2 lg:flex-row" : ""}`}
             >
-              {/* media: only where a real commissioned-job photo exists */}
+              {/* media: only where a real commissioned-job photo exists.
+                  Non-wide cards: full-width band on top (landscape crop).
+                  The wide bento card: left column at lg. */}
               {service.image ? (
                 <div
                   className={`relative overflow-hidden border-b border-border/60 ${
-                    service.wide
-                      ? "h-48 w-full sm:h-auto sm:w-[46%] sm:shrink-0 sm:border-b-0 sm:border-l"
-                      : "h-44 sm:h-48"
+                    service.wide && bento
+                      ? "h-48 w-full sm:h-52 lg:h-auto lg:w-[42%] lg:shrink-0 lg:border-b-0 lg:border-l"
+                      : "h-44 w-full sm:h-48"
                   }`}
                 >
                   <img
@@ -220,7 +224,7 @@ export function Services() {
                 </div>
               ) : null}
 
-              <div className={`flex flex-1 flex-col p-6 ${service.wide ? "sm:justify-center sm:p-8" : ""}`}>
+              <div className={`flex flex-1 flex-col p-6 ${service.wide && bento ? "lg:justify-center lg:p-8" : ""}`}>
                 <div className="jj-aqua-tile flex h-11 w-11 items-center justify-center rounded-xl">
                   <service.icon className="h-5 w-5" aria-hidden="true" />
                 </div>

@@ -200,7 +200,7 @@ export function ConfiguratorSection() {
             title={<span id="configurator-heading">Borehole configurator.</span>}
             description="Pick three things — get an indicative Franklin-based system profile in seconds."
           />
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-amber-400">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground">
             <TriangleAlert className="h-3 w-3" aria-hidden="true" />
             Estimate only — not a quote
           </span>
@@ -292,12 +292,12 @@ export function ConfiguratorSection() {
           </div>
         </div>
 
-        <p className="mt-2 text-right text-[0.72rem] text-muted-foreground/60">
+        <p className="mt-2 text-right text-[0.72rem] text-muted-foreground/70">
           Water strike photo: P.J. Kradolfer · CC BY-SA 4.0 · Wikimedia Commons
         </p>
 
         <p className="mt-3 flex items-start gap-2 text-[0.8125rem] leading-relaxed text-muted-foreground">
-          <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
+          <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
           <span>
             <strong className="text-foreground">Estimate only:</strong> no prices, no binding quote and no
             final Franklin specification — final motor, pump, cable and controls are confirmed after a

@@ -39,7 +39,7 @@ export function Stats() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      const cells = band.current?.querySelectorAll("[data-stat-cell]");
+      const cells = root.current?.querySelectorAll("[data-stat-cell]");
       if (!cells?.length) return;
 
       gsap.set(cells, { opacity: 0, y: 22 });
@@ -73,7 +73,7 @@ export function Stats() {
           ref={band}
           className={
             bento
-              ? "grid grid-cols-2 gap-3 py-4 lg:grid-cols-6"
+              ? "grid grid-cols-2 gap-3 pt-4 lg:grid-cols-6"
               : "grid grid-cols-2 lg:grid-cols-3"
           }
         >
@@ -84,7 +84,7 @@ export function Stats() {
               data-tilt
               className={
                 bento
-                  ? "halftone relative col-span-2 overflow-hidden rounded-xl border border-border bg-background/40 p-5 sm:p-6 lg:col-span-2 lg:py-8"
+                  ? "halftone relative col-span-2 overflow-hidden rounded-xl border border-white/15 bg-background/50 p-5 sm:p-6 lg:col-span-2 lg:py-8"
                   : `relative px-2 py-7 sm:px-6 lg:py-8 ${
                       index !== 0 ? "lg:border-l lg:border-border" : ""
                     } ${index % 2 === 1 ? "border-l border-border lg:border-l" : ""} ${
@@ -95,7 +95,7 @@ export function Stats() {
               {bento ? (
                 <span
                   aria-hidden="true"
-                  className="absolute right-4 top-3.5 font-mono text-[0.56rem] uppercase tracking-[0.2em] text-muted-foreground/60"
+                  className="absolute right-4 top-3.5 font-mono text-[0.56rem] uppercase tracking-[0.2em] text-muted-foreground/70"
                 >
                   {index === 0 ? "Since 1984" : index === 1 ? "Gauteng HQ" : "SA coverage"}
                 </span>
@@ -121,17 +121,22 @@ export function Stats() {
             </div>
           ))}
 
-          {bento ? (
+        </dl>
+
+        {bento ? (
+          /* definition lists may only group dt/dd — the CTA lives outside,
+             matching the band's grid rhythm */
+          <div className="mt-3 pb-4">
             <a
               href="#quote"
               data-stat-cell
-              className="col-span-2 flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/[0.07] p-5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-primary transition-colors hover:border-primary/60 hover:bg-primary/[0.12] sm:p-6 lg:col-span-6"
+              className="flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/[0.07] p-5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-primary transition-colors hover:border-primary/60 hover:bg-primary/[0.12] sm:p-6"
             >
               Start with an assessment
               <ArrowRight className="h-4 w-4 text-primary" aria-hidden="true" />
             </a>
-          ) : null}
-        </dl>
+          </div>
+        ) : null}
       </div>
     </section>
   );

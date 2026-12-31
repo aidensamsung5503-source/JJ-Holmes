@@ -58,7 +58,7 @@ export function Footer() {
         height={682}
         loading="lazy"
         decoding="async"
-        className="pointer-events-none absolute -right-[10%] top-[4%] w-[min(68vw,720px)] opacity-[0.11] mix-blend-luminosity"
+        className="pointer-events-none absolute -right-[10%] top-[4%] w-[min(68vw,720px)] opacity-[0.07] mix-blend-luminosity"
       />
       <div className="section-container relative py-16 lg:py-20">
         <div className="mb-14 flex flex-col gap-6 border-b border-white/15 pb-10 lg:flex-row lg:items-end lg:justify-between">
@@ -95,9 +95,9 @@ export function Footer() {
               href="https://g.page/r/CUYkPSiBmxNoEBQ/review"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 bg-white/[0.06] px-5 text-sm font-semibold text-foreground transition-colors hover:border-[hsl(38_90%_65%)] hover:bg-white/[0.12]"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 bg-white/[0.06] px-5 text-sm font-semibold text-foreground transition-colors hover:border-white/60 hover:bg-white/[0.12]"
             >
-              <Star className="h-4 w-4 text-[hsl(38_90%_65%)]" aria-hidden="true" />
+              <Star className="h-4 w-4 text-foreground/90" aria-hidden="true" />
               Review us on Google
             </a>
           </div>
@@ -172,12 +172,22 @@ export function Footer() {
                   <a
                     href={item.href}
                     {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                    className="flex items-center gap-3 break-all font-medium text-foreground transition-colors hover:text-[hsl(168_60%_72%)]"
+                    className="flex items-center gap-3 font-medium text-foreground transition-colors hover:text-[hsl(168_60%_72%)]"
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/[0.09] text-[hsl(168_55%_64%)]">
                       <item.icon className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    {item.label}
+                    {/* the address is long: a deliberate two-line lockup
+                        beats an accidental break-all mid-word split */}
+                    {item.label.includes("@") ? (
+                      <span className="min-w-0 break-all text-[0.8125rem] leading-snug">
+                        william@
+                        <br />
+                        jjholmesboreholepumps.co.za
+                      </span>
+                    ) : (
+                      item.label
+                    )}
                   </a>
                 </li>
               ))}

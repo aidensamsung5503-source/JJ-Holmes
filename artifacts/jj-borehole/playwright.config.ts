@@ -7,7 +7,9 @@ import { defineConfig, devices } from "@playwright/test";
  * Three viewports: 1440 desktop / 834 tablet / 390 mobile.
  */
 const PORT = 5180;
-const baseURL = `http://localhost:${PORT}/JJ-Holmes/`;
+// Dev servers intentionally serve at base "/" (vite.config.ts: production
+// only moves to /JJ-Holmes/). Never add the production prefix here.
+const baseURL = `http://localhost:${PORT}/`;
 
 export default defineConfig({
   testDir: "./tests",

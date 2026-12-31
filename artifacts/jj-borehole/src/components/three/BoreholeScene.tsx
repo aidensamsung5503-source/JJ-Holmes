@@ -29,6 +29,38 @@ import {
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Edges, Html, Line, OrbitControls, Sparkles, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
+import {
+  BoltQuad,
+  BoltRing,
+  CAM_FOV,
+  CAM_INTRO,
+  CAM_POS,
+  CHANNEL_HW,
+  GAP,
+  makeGroundTexture,
+  makeRockFaceTexture,
+  PARTICLE_TOP,
+  RULER_END,
+  RULER_MAX_M,
+  RULER_START,
+  SCENE_SCALE,
+  SHAFT_BOTTOM,
+  SHAFT_CENTER_Y,
+  SHAFT_H,
+  SHAFT_R,
+  SHAFT_X,
+  SLAB_COUNT,
+  SLAB_D,
+  SLAB_H,
+  SLAB_W,
+  SpanClips,
+  SurfaceKit,
+  TANK_X,
+  waterYFor,
+  yToMetres,
+  useHardwareMats,
+  type SceneColors,
+} from "./scene-details";
 
 /* ------------------------------------------------------------------ */
 /* Palette & layout constants                                          */
@@ -36,15 +68,9 @@ import * as THREE from "three";
 
 /* Scene colours are theme-driven: the component reads --scene-* CSS
    vars set by the active theme (see index.css) and re-reads them when
-   the owner theme explorer dispatches jj-theme-change. */
-
-type SceneColors = {
-  water: string;
-  waterBright: string;
-  gold: string;
-  goldBright: string;
-  rocks: string[];
-};
+   the owner theme explorer dispatches jj-theme-change. The SceneColors
+   type and all layout constants live in ./scene-details (single source
+   of truth shared with the equipment-detail library). */
 
 /* Rock colours: regraded to real geology hues (topsoil brown → ochre clay →
    grey quartzite → dolomite → deep slate). The live tokens in
@@ -98,97 +124,17 @@ function useSceneColors(): SceneColors {
   return c;
 }
 
-const SLAB_W = 11.5;
-const SLAB_D = 5.5;
-const SLAB_H = 0.5;
-const GAP = 0.02;
-const SLAB_COUNT = 5;
-
-const SHAFT_X = 3.0;
-const SHAFT_R = 0.35;
-const CHANNEL_HW = 0.5; // cutaway channel half-width
-const SHAFT_BOTTOM = -(SLAB_COUNT * (SLAB_H + GAP)); // ≈ -2.6
-const SHAFT_CENTER_Y = SHAFT_BOTTOM / 2;
-const SHAFT_H = -SHAFT_BOTTOM + 0.1;
-
-const WATER_HIGH = -0.55; // depth 0 → water near the surface
-const WATER_LOW = -2.35; // depth 1 → water deep in the shaft
-const PARTICLE_TOP = 0.3;
-
-/* ruler: borehole metres mapped onto the shaft */
-const RULER_MAX_M = 120;
-const RULER_START = -0.05; // just below the collar
-const RULER_END = SHAFT_BOTTOM + 0.15;
-const yToMetres = (y: number) =>
-  Math.max(0, Math.round(((RULER_START - y) / (RULER_START - RULER_END)) * RULER_MAX_M));
-
-const waterYFor = (d: number) =>
-  THREE.MathUtils.lerp(WATER_HIGH, WATER_LOW, THREE.MathUtils.clamp(d, 0, 1));
-
-/* camera framing — low enough that the strata side faces read */
-/* Hero working angle: nearly head-on down the cutaway slot (slot centre is
-   SHAFT_X - 0.6 in world x) so the pump, casing and water read clearly. */
-const CAM_POS: [number, number, number] = [2.75, 0.85, 10.3];
-const CAM_INTRO: [number, number, number] = [8.5, 7.5, 13.5];
-const CAM_FOV = 36;
-const SCENE_SCALE = 0.82;
-
 type AnimProps = { depth: number; reduced: boolean };
 
 /* ------------------------------------------------------------------ */
 /* Strata — split slabs around the shaft channel, blueprint edges      */
 /* ------------------------------------------------------------------ */
 
-/* Procedural sediment texture — greyscale noise + horizontal streaks so the
-   strata read as rock, not flat boxes. Tinted per-slab by material colour. */
-function makeRockTexture(): THREE.CanvasTexture | null {
-  if (typeof document === "undefined") return null;
-  const size = 256;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-  ctx.fillStyle = "#b4b4b4";
-  ctx.fillRect(0, 0, size, size);
-  /* sediment speckle */
-  for (let i = 0; i < 5200; i++) {
-    const v = 130 + Math.floor(Math.random() * 105);
-    ctx.fillStyle = `rgba(${v},${v},${v},${0.24 + Math.random() * 0.3})`;
-    const r = 0.4 + Math.random() * 1.7;
-    ctx.beginPath();
-    ctx.arc(Math.random() * size, Math.random() * size, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  /* horizontal deposition streaks */
-  for (let i = 0; i < 34; i++) {
-    const y = Math.random() * size;
-    const h = 1 + Math.random() * 4;
-    ctx.fillStyle = `rgba(${Math.random() > 0.5 ? 190 : 40},${Math.random() > 0.5 ? 190 : 40},${Math.random() > 0.5 ? 195 : 45},${0.08 + Math.random() * 0.14})`;
-    ctx.fillRect(0, y, size, h);
-  }
-  /* faint vertical fractures */
-  for (let i = 0; i < 10; i++) {
-    const x = Math.random() * size;
-    ctx.strokeStyle = `rgba(30,32,38,${0.12 + Math.random() * 0.16})`;
-    ctx.lineWidth = 0.7 + Math.random() * 1.1;
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.bezierCurveTo(
-      x + (Math.random() - 0.5) * 26, size * 0.33,
-      x + (Math.random() - 0.5) * 26, size * 0.66,
-      x + (Math.random() - 0.5) * 16, size,
-    );
-    ctx.stroke();
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(2.4, 1);
-  tex.anisotropy = 4;
-  return tex;
-}
-
+/* Strata — split slabs around the shaft channel, blueprint edges.
+   Per-band sediment: every band bakes its own seeded CanvasTexture
+   (grain seed, streak density, bedding planes) plus a joint-shading
+   gradient at its top/bottom, so the seams carry a contact-shadow
+   read and no two bands repeat the same surface. */
 function Strata({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
   const slabs = useMemo(
     () =>
@@ -198,32 +144,55 @@ function Strata({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
       })),
     [c.rocks]
   );
-  /* material sets: front face (pz, index 4) and top (py, index 2) carry the
-     sediment texture tinted by the rock colour; sides stay plain + darker */
-  const texture = useMemo(() => makeRockTexture(), []);
+  /* one seeded face texture per band index — never one shared texture */
+  const faceTexs = useMemo(
+    () => c.rocks.map((_, i) => makeRockFaceTexture(i)),
+    [c.rocks]
+  );
+  const groundTex = useMemo(() => makeGroundTexture(), []);
   const rockMats = useMemo(() => {
-    return c.rocks.map((color) => {
+    return c.rocks.map((color, i) => {
       const tint = new THREE.Color(color);
+      /* deterministic per-band hue/value drift — adjacent bands never
+         sit at the exact same value */
+      const jitter = ((i * 53) % 9) / 9 - 0.44;
+      const faceTint = tint
+        .clone()
+        .offsetHSL(jitter * 0.02, jitter * 0.015, jitter * 0.012);
       const side = new THREE.MeshStandardMaterial({
-        color: tint.clone().multiplyScalar(0.78),
-        roughness: 0.96,
+        color: tint.clone().multiplyScalar(0.76 + i * 0.012),
+        roughness: 0.96 - i * 0.012,
         metalness: 0.02,
       });
       const top = new THREE.MeshStandardMaterial({
-        color: tint.clone().multiplyScalar(1.12),
-        roughness: 0.9,
+        color: faceTint.clone().multiplyScalar(1.12),
+        roughness: 0.9 - i * 0.01,
         metalness: 0.02,
-        map: texture ?? undefined,
+        map: faceTexs[i] ?? undefined,
       });
       const front = new THREE.MeshStandardMaterial({
-        color: tint,
-        roughness: 0.86,
+        color: faceTint,
+        roughness: 0.86 - i * 0.015,
         metalness: 0.03,
-        map: texture ?? undefined,
+        map: faceTexs[i] ?? undefined,
       });
       return [side, side, top, side, front, side] as THREE.MeshStandardMaterial[];
     });
-  }, [c.rocks, texture]);
+  }, [c.rocks, faceTexs]);
+  const plateMats = useMemo(() => {
+    const mk = (tint: string) =>
+      new THREE.MeshStandardMaterial({
+        color: tint,
+        roughness: 0.88,
+        metalness: 0.06,
+        map: groundTex ?? undefined,
+      });
+    return [mk("#2e3c52"), mk("#2b384d")];
+  }, [groundTex]);
+  const kerbMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#5d6b7c", roughness: 0.4, metalness: 0.7 }),
+    []
+  );
   const seams = useMemo(
     () =>
       Array.from(
@@ -283,197 +252,37 @@ function Strata({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
           </mesh>
         </group>
       ))}
-      {/* ground plate on the surface — split around the channel */}
+      {/* ground plate on the surface — split around the channel,
+          gravel-textured, receives the raking key's contact shadows */}
       <group>
-        <mesh position={[leftCx, 0.02, 0]}>
+        <mesh position={[leftCx, 0.02, 0]} material={plateMats[0]}>
           <boxGeometry args={[leftW, 0.04, SLAB_D]} />
-          <meshStandardMaterial color="#26344a" roughness={0.55} metalness={0.3} />
           <Edges {...edgeProps} />
         </mesh>
-        <mesh position={[rightCx, 0.02, 0]}>
+        <mesh position={[rightCx, 0.02, 0]} material={plateMats[1]}>
           <boxGeometry args={[rightW, 0.04, SLAB_D]} />
-          <meshStandardMaterial color="#26344a" roughness={0.55} metalness={0.3} />
           <Edges {...edgeProps} />
         </mesh>
+        {/* brushed steel edge trim along the cutaway channel mouth */}
+        <mesh position={[SHAFT_X - CHANNEL_HW + 0.013, 0.048, 0]} material={kerbMat}>
+          <boxGeometry args={[0.03, 0.055, SLAB_D - 0.02]} />
+        </mesh>
+        <mesh position={[SHAFT_X + CHANNEL_HW - 0.013, 0.048, 0]} material={kerbMat}>
+          <boxGeometry args={[0.03, 0.055, SLAB_D - 0.02]} />
+        </mesh>
       </group>
     </group>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Surface kit — wellhead, pressure gauge, solar array, storage tank   */
+/* Surface kit — fully rebuilt with real installation anatomy.        */
+/* Lives in ./scene-details (wellhead sanitary seal + bolted flanges,  */
+/* live gauge dial, main line + isolating valve, tank gooseneck inlet, */
+/* ribbed JoJo-style tank + outlet manifold, twin filter loop on a     */
+/* skid, controller vents + glands, junction box, conduit + cable      */
+/* runs, two-tier concrete plinth).                                    */
 /* ------------------------------------------------------------------ */
-
-function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
-  const steel = "#7d8b9c";
-  return (
-    <group>
-      {/* wellhead at the collar */}
-      <group position={[SHAFT_X, 0.05, 0]}>
-        <mesh position={[0, 0.1, 0]}>
-          <cylinderGeometry args={[0.1, 0.1, 0.2, 16]} />
-          <meshStandardMaterial color={steel} metalness={0.7} roughness={0.3} />
-        </mesh>
-        {/* elbow */}
-        <mesh position={[0.14, 0.24, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.05, 0.05, 0.3, 12]} />
-          <meshStandardMaterial color={steel} metalness={0.7} roughness={0.3} />
-        </mesh>
-        {/* pressure gauge */}
-        <mesh position={[-0.16, 0.26, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.07, 0.07, 0.03, 20]} />
-          <meshStandardMaterial color="#aeb9c6" metalness={0.5} roughness={0.35} />
-        </mesh>
-        <mesh position={[-0.16, 0.28, 0]}>
-          <cylinderGeometry args={[0.05, 0.05, 0.01, 20]} />
-          <meshStandardMaterial color="#e8eef4" emissive={c.water} emissiveIntensity={0.35} />
-        </mesh>
-      </group>
-
-      {/* solar array on the left segment — kept near the collar so the
-          hero framing catches it */}
-      <group position={[-0.7, 0.05, 0.4]}>
-        {[-0.5, 0.5].map((x, i) => (
-          <group key={i} position={[x, 0, 0]}>
-            {/* posts */}
-            <mesh position={[0, 0.18, 0]}>
-              <boxGeometry args={[0.04, 0.36, 0.04]} />
-              <meshStandardMaterial color="#39465a" metalness={0.4} roughness={0.6} />
-            </mesh>
-            {/* tilted panel */}
-            <mesh position={[0, 0.42, 0]} rotation={[-0.42, 0, 0]}>
-              <boxGeometry args={[0.72, 0.02, 0.5]} />
-              <meshStandardMaterial color="#1d2c4e" metalness={0.6} roughness={0.25} />
-            </mesh>
-            <mesh position={[0, 0.435, -0.02]} rotation={[-0.42, 0, 0]}>
-              <boxGeometry args={[0.66, 0.005, 0.44]} />
-              <meshStandardMaterial
-                color="#3d5a8c"
-                metalness={0.8}
-                roughness={0.15}
-                emissive="#2b4d8f"
-                emissiveIntensity={0.4}
-              />
-            </mesh>
-            {/* gold mount bolt — hardware accent */}
-            {gold ? (
-              <mesh position={[0, 0.36, 0.07]}>
-                <sphereGeometry args={[0.016, 8, 8]} />
-                <meshStandardMaterial color={c.goldBright} metalness={0.85} roughness={0.3} />
-              </mesh>
-            ) : null}
-          </group>
-        ))}
-      </group>
-
-      {/* storage tank on the right segment */}
-      <group position={[4.35, 0.05, 0.3]}>
-        <mesh position={[0, 0.42, 0]}>
-          <cylinderGeometry args={[0.42, 0.42, 0.84, 28]} />
-          <meshStandardMaterial color="#9aa7b4" metalness={0.35} roughness={0.5} />
-        </mesh>
-        <mesh position={[0, 0.85, 0]}>
-          <cylinderGeometry args={[0.44, 0.44, 0.04, 28]} />
-          <meshStandardMaterial color="#b9c3cd" metalness={0.4} roughness={0.4} />
-        </mesh>
-        {/* level strip */}
-        <mesh position={[0.43, 0.42, 0]}>
-          <boxGeometry args={[0.005, 0.5, 0.02]} />
-          <meshStandardMaterial color={c.water} emissive={c.water} emissiveIntensity={0.8} />
-        </mesh>
-        {/* tank tap */}
-        <mesh position={[0.44, 0.12, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.02, 0.02, 0.1, 10]} />
-          <meshStandardMaterial color="#7d8b9c" metalness={0.7} roughness={0.35} />
-        </mesh>
-      </group>
-
-      {/* pump controller / inverter on a stand — conduit drops to the slab
-          and runs to the wellhead (the electrical story, in miniature) */}
-      <group position={[-0.25, 0, 0.5]}>
-        <mesh position={[0, 0.16, 0]}>
-          <boxGeometry args={[0.05, 0.32, 0.05]} />
-          <meshStandardMaterial color="#39465a" metalness={0.4} roughness={0.6} />
-        </mesh>
-        <mesh position={[0, 0.44, 0]}>
-          <boxGeometry args={[0.3, 0.38, 0.16]} />
-          <meshStandardMaterial color="#68758a" metalness={0.45} roughness={0.5} />
-        </mesh>
-        <mesh position={[0, 0.44, 0.082]}>
-          <boxGeometry args={[0.24, 0.26, 0.005]} />
-          <meshStandardMaterial color="#46536a" metalness={0.3} roughness={0.4} />
-        </mesh>
-        {/* status LED */}
-        <mesh position={[0.08, 0.56, 0.085]}>
-          <sphereGeometry args={[0.012, 8, 8]} />
-          <meshBasicMaterial color="#5fe6f8" />
-        </mesh>
-        {/* conduit: box -> slab -> wellhead */}
-        <mesh position={[0, 0.06, 0]}>
-          <cylinderGeometry args={[0.014, 0.014, 0.28, 8]} />
-          <meshStandardMaterial color="#39465a" metalness={0.4} roughness={0.6} />
-        </mesh>
-      </group>
-
-      {/* filtration train — two pressure vessels with valve heads, fed by
-          the ground pipe run between wellhead and tank */}
-      <group position={[1.78, 0, 0.38]}>
-        {[0, 0.42].map((dx, i) => (
-          <group key={i} position={[dx, 0, 0]}>
-            <mesh position={[0, 0.3, 0]}>
-              <cylinderGeometry args={[0.13, 0.13, 0.6, 18]} />
-              <meshStandardMaterial color="#2e6fae" metalness={0.35} roughness={0.45} />
-            </mesh>
-            <mesh position={[0, 0.64, 0]}>
-              <cylinderGeometry args={[0.05, 0.05, 0.1, 12]} />
-              <meshStandardMaterial color="#8b96a3" metalness={0.7} roughness={0.3} />
-            </mesh>
-            <mesh position={[0, 0.6, 0]}>
-              <cylinderGeometry args={[0.135, 0.135, 0.03, 18]} />
-              <meshStandardMaterial color="#5d6b7c" metalness={0.5} roughness={0.4} />
-            </mesh>
-          </group>
-        ))}
-      </group>
-
-      {/* ground pipe run: wellhead -> filtration -> tank, with riser elbows */}
-      <group position={[0, 0.07, 0.38]}>
-        <mesh position={[2.4, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.032, 0.032, 1.5, 10]} />
-          <meshStandardMaterial color="#3f7fb5" metalness={0.3} roughness={0.45} />
-        </mesh>
-        <mesh position={[4.35, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.032, 0.032, 2.35, 10]} />
-          <meshStandardMaterial color="#3f7fb5" metalness={0.3} roughness={0.45} />
-        </mesh>
-        {/* riser elbows up to the tank inlet */}
-        <mesh position={[4.35, 0.16, 0]}>
-          <cylinderGeometry args={[0.032, 0.032, 0.34, 10]} />
-          <meshStandardMaterial color="#3f7fb5" metalness={0.3} roughness={0.45} />
-        </mesh>
-      </group>
-
-      {/* concrete plinth + anchor bolts under the wellhead */}
-      <group position={[SHAFT_X, 0, 0]}>
-        <mesh position={[0, 0.025, 0.1]}>
-          <boxGeometry args={[0.72, 0.05, 0.52]} />
-          <meshStandardMaterial color="#8d97a5" metalness={0.1} roughness={0.85} />
-        </mesh>
-        {[
-          [-0.28, -0.12],
-          [0.28, -0.12],
-          [-0.28, 0.3],
-          [0.28, 0.3],
-        ].map(([bx, bz], i) => (
-          <mesh key={i} position={[bx, 0.06, bz]}>
-            <cylinderGeometry args={[0.014, 0.014, 0.03, 8]} />
-            <meshStandardMaterial color={c.goldBright} metalness={0.8} roughness={0.35} />
-          </mesh>
-        ))}
-      </group>
-    </group>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Borehole shaft — liner, collar, cable, pump (with life)             */
@@ -491,6 +300,11 @@ function BoreholeShaft({
   pumpUrl?: string;
 }) {
   const pumpRef = useRef<THREE.Group>(null);
+  /* clip/strap material — dark iron (shared by all 4 strap instances) */
+  const ironMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#2b333e", roughness: 0.8, metalness: 0.5 }),
+    []
+  );
 
   useFrame(({ clock }) => {
     if (reduced) return;
@@ -542,8 +356,8 @@ function BoreholeShaft({
         <cylinderGeometry args={[0.27, 0.27, SHAFT_H * 0.55, 24, 1, true]} />
         <meshStandardMaterial
           color="#5d6b7c"
-          metalness={0.65}
-          roughness={0.42}
+          metalness={0.78}
+          roughness={0.38}
           side={THREE.DoubleSide}
         />
       </mesh>
@@ -551,19 +365,34 @@ function BoreholeShaft({
       {[-0.45, -1.35, -2.25].map((y, i) => (
         <mesh key={i} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[0.245, 0.014, 8, 26]} />
-          <meshStandardMaterial color="#7d8b9c" metalness={0.7} roughness={0.4} />
+          <meshStandardMaterial color="#7d8b9c" metalness={0.8} roughness={0.34} />
         </mesh>
       ))}
       {/* rising main: water travels up the blue PVC column beside the cable */}
       <mesh position={[0.06, -0.875, 0]}>
         <cylinderGeometry args={[0.034, 0.034, 2.25, 12]} />
-        <meshStandardMaterial color="#3f7fb5" metalness={0.3} roughness={0.45} />
+        <meshStandardMaterial color="#3f7fb5" metalness={0.08} roughness={0.42} />
       </mesh>
+      {/* rising-main couplings — real sections join with socket couplings */}
+      {[-0.55, -1.45].map((y, i) => (
+        <mesh key={i} position={[0.06, y, 0]}>
+          <cylinderGeometry args={[0.046, 0.046, 0.05, 12]} />
+          <meshStandardMaterial color="#2f608e" metalness={0.1} roughness={0.4} />
+        </mesh>
+      ))}
       {/* pump power cable, strapped alongside */}
       <mesh position={[-0.07, -0.875, 0]}>
         <cylinderGeometry args={[0.012, 0.012, 2.25, 8]} />
-        <meshStandardMaterial color="#11161f" roughness={0.9} />
+        <meshStandardMaterial color="#151a21" roughness={0.92} metalness={0} />
       </mesh>
+      {/* cable clips — strap the power cable to the rising main */}
+      <SpanClips
+        from={[-0.005, -0.35, 0]}
+        to={[-0.005, -1.72, 0]}
+        count={4}
+        size={[0.145, 0.011, 0.02]}
+        material={ironMat}
+      />
       {/* submersible pump (procedural by default; small GLB slot available) */}
       <group ref={pumpRef} position={[0, -2.0, 0]}>
         <PumpMesh url={pumpUrl} gold={gold} c={c} />
@@ -575,6 +404,8 @@ function BoreholeShaft({
 /* Procedural pump — zero external bytes, blueprint-grade detail */
 function ProceduralPump({ gold, c }: { gold: boolean; c: SceneColors }) {
   const statusRef = useRef<THREE.Mesh>(null);
+  const hw = useHardwareMats(c);
+  const boltMat = gold ? hw.gold : hw.steelDark;
   useFrame(({ clock }) => {
     if (statusRef.current) {
       const m = statusRef.current.material as THREE.MeshBasicMaterial;
@@ -587,8 +418,8 @@ function ProceduralPump({ gold, c }: { gold: boolean; c: SceneColors }) {
         <cylinderGeometry args={[0.15, 0.15, 0.46, 20]} />
         <meshStandardMaterial
           color="#46587a"
-          metalness={0.6}
-          roughness={0.35}
+          metalness={0.68}
+          roughness={0.36}
           emissive="#1d3a56"
           emissiveIntensity={0.5}
         />
@@ -597,12 +428,20 @@ function ProceduralPump({ gold, c }: { gold: boolean; c: SceneColors }) {
         <boxGeometry args={[0.22, 0.13, 0.22]} />
         <meshStandardMaterial
           color="#52627a"
-          metalness={0.5}
-          roughness={0.45}
+          metalness={0.55}
+          roughness={0.42}
           emissive="#22344e"
           emissiveIntensity={0.4}
         />
       </mesh>
+      {/* discharge head — flanged riser joint with gasket + bolt ring */}
+      <mesh position={[0, 0.238, 0]} material={hw.gasket}>
+        <cylinderGeometry args={[0.132, 0.132, 0.008, 20]} />
+      </mesh>
+      <mesh position={[0, 0.249, 0]} material={hw.steel}>
+        <cylinderGeometry args={[0.17, 0.17, 0.022, 20]} />
+      </mesh>
+      <BoltRing at={[0, 0.249, 0]} radius={0.138} count={6} boltR={0.0095} boltH={0.02} material={boltMat} />
       {/* screened intake bands — where the water enters */}
       {[-0.24, -0.34].map((y, i) => (
         <mesh key={i} position={[0, y, 0]}>
@@ -614,6 +453,13 @@ function ProceduralPump({ gold, c }: { gold: boolean; c: SceneColors }) {
       <mesh position={[0, -0.34, 0]}>
         <cylinderGeometry args={[0.145, 0.145, 0.22, 20]} />
         <meshStandardMaterial color="#2f3a4a" metalness={0.65} roughness={0.4} />
+      </mesh>
+      {/* wet-end / motor coupling band with gasket shadow line */}
+      <mesh position={[0, -0.222, 0]} material={hw.steelDark}>
+        <cylinderGeometry args={[0.152, 0.152, 0.042, 20]} />
+      </mesh>
+      <mesh position={[0, -0.245, 0]} material={hw.gasket}>
+        <cylinderGeometry args={[0.148, 0.148, 0.006, 20]} />
       </mesh>
       <mesh position={[0, -0.47, 0]}>
         <coneGeometry args={[0.09, 0.09, 16]} />
@@ -897,8 +743,6 @@ function RisingMotes({ reduced, c }: { reduced: boolean; c: SceneColors }) {
 /* Flow line — pump → surface kit, animated dashes                     */
 /* ------------------------------------------------------------------ */
 
-const TANK_X = 4.35;
-
 function FlowLine({ reduced, c }: { reduced: boolean; c: SceneColors }) {
   const lineRef = useRef<ComponentRef<typeof Line>>(null);
 
@@ -1051,27 +895,27 @@ function useAnnotations(depth: number): Annotation[] {
         id: "collar",
         text: "COLLAR · 0 m",
         anchor: [SHAFT_X, 0.05, 0.35],
-        labelOffset: [1.15, 0.55, 0],
+        labelOffset: [0.85, 0.72, 0],
         align: "left",
       },
       {
         id: "wellhead",
         text: "WELLHEAD + GAUGE",
-        anchor: [SHAFT_X - 0.16, 0.31, 0],
-        labelOffset: [-0.55, 0.95, 0],
+        anchor: [SHAFT_X, 0.23, 0.22],
+        labelOffset: [-0.55, 0.9, 0],
         align: "left",
       },
       {
         id: "solar",
         text: "SOLAR ARRAY · MPPT",
-        anchor: [-2.6, 0.5, 0.4],
-        labelOffset: [-0.15, 0.8, 0],
+        anchor: [-1.2, 0.52, 0.4],
+        labelOffset: [-0.3, 0.75, 0],
         align: "left",
       },
       {
         id: "tank",
         text: "STORAGE · LEVEL MONITORED",
-        anchor: [TANK_X, 0.87, 0.3],
+        anchor: [TANK_X, 0.95, 0.3],
         labelOffset: [1.0, 0.5, 0],
         align: "left",
       },
@@ -1086,7 +930,9 @@ function useAnnotations(depth: number): Annotation[] {
       {
         id: "aquifer",
         text: "AQUIFER · 4.2 kℓ/h",
-        anchor: [SHAFT_X - 1.2, SHAFT_BOTTOM + 0.25, 1.2],
+        /* pinned to the front face of the bottom slab — the old z sat
+           inside the slab where the dot was occluded by the rock */
+        anchor: [SHAFT_X - 1.2, SHAFT_BOTTOM + 0.25, 2.78],
         labelOffset: [-1.4, -0.35, 0],
         align: "right",
       },
@@ -1259,7 +1105,7 @@ function Controls({
       : THREE.MathUtils.damp(smooth.current, depth, 3, delta);
     const controls = controlsRef.current;
     if (controls) {
-      controls.target.y = THREE.MathUtils.lerp(-0.95, -1.65, smooth.current);
+      controls.target.y = THREE.MathUtils.lerp(-0.7, -1.45, smooth.current);
     }
   });
 
@@ -1267,7 +1113,7 @@ function Controls({
     <OrbitControls
       ref={controlsRef}
       enabled={introDone}
-      target={[2.4, -1.05, 0]}
+      target={[2.4, -0.75, 0]}
       autoRotate={false}
       enableZoom={false}
       enablePan={false}

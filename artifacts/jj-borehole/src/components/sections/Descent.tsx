@@ -223,6 +223,7 @@ export function Descent() {
 
   return (
     <section
+      id="chapters"
       ref={wrap}
       aria-label="Borehole chapters: locate the site, reach the aquifer, deliver water to the surface"
       className={`relative ${heightClass}`}

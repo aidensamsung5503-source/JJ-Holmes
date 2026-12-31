@@ -67,9 +67,6 @@ export function Testimonials() {
             <figcaption className="mt-6 border-t border-border pt-5">
               <div className="text-sm font-semibold text-foreground">Direct client</div>
               <div className="mt-0.5 text-xs text-muted-foreground">Borehole services · Afrikaans</div>
-              <div className="mt-3 inline-flex rounded-md bg-primary/[0.07] px-2.5 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-primary">
-                Rated 12 out of 10
-              </div>
             </figcaption>
           </figure>
 

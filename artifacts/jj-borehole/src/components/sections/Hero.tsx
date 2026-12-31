@@ -2,7 +2,7 @@
 
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useMotionValue, useSpring, type Variants } from "framer-motion";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { scrollToId } from "@/lib/smooth-scroll";
 
 /* The 3D cutaway ships as its own lazy chunk — the main bundle stays lean
@@ -117,9 +117,10 @@ function HeroScenePanel({ entered }: { entered: boolean }) {
   }, []);
 
   if (!ok3D) {
-    /* static fallback — the real system diagram, framed like the 3D panel */
+    /* static fallback — the real system diagram, framed like the 3D panel.
+        The labelled diagram must never be cropped: contain, centred. */
     return (
-      <figure className="group relative overflow-hidden rounded-[20px] bg-gradient-to-br from-white/12 via-white/5 to-cyan-300/10 p-px shadow-[0_36px_80px_-36px_rgba(0,10,30,0.7)]">
+      <figure className="group relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-white/12 via-white/5 to-cyan-300/10 p-px shadow-[0_36px_80px_-36px_rgba(0,10,30,0.7)]">
         <img
           src={`${base}images/full-borehole-setup.jpg`}
           alt="Borehole cross-section: solar array, controller, wellhead, filtration and tank above ground; casing, submersible pump and aquifer below"
@@ -127,7 +128,7 @@ function HeroScenePanel({ entered }: { entered: boolean }) {
           height={654}
           loading="lazy"
           decoding="async"
-          className="block h-full w-full object-cover"
+          className="max-h-full w-full object-contain"
         />
         <CornerTicks />
       </figure>
@@ -137,9 +138,9 @@ function HeroScenePanel({ entered }: { entered: boolean }) {
   return (
     <div
       ref={ref}
-      className="relative h-full w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-white/12 via-white/5 to-cyan-300/10 p-px shadow-[0_36px_80px_-36px_rgba(0,10,30,0.7)]"
+      className="relative h-full w-full overflow-hidden rounded-2xl bg-gradient-to-br from-white/12 via-white/5 to-cyan-300/10 p-px shadow-[0_36px_80px_-36px_rgba(0,10,30,0.7)]"
     >
-      <div className="relative h-full w-full overflow-hidden rounded-[19px] bg-[hsl(240_34%_6%)]">
+      <div className="relative h-full w-full overflow-hidden rounded-[15px] bg-[hsl(240_34%_6%)]">
         <Suspense fallback={null}>
           <BoreholeScene mode="inspector" gold active={entered && visible} />
         </Suspense>
@@ -314,12 +315,16 @@ export function Hero() {
       <motion.div {...fade(2.2)} className="mx-auto mt-12 w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
         <dl className="grid grid-cols-1 gap-3 border-t border-border pt-5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground sm:grid-cols-3">
           {[
-            ["1984", "Established"],
-            ["9,700+", "Boreholes completed"],
-            ["Alberton", "Gauteng & surrounding areas"],
-          ].map(([value, label]) => (
+            { value: "1984", label: "Established", data: true },
+            { value: "9,700+", label: "Boreholes completed", data: true },
+            { value: "Alberton", label: "Gauteng & surrounding areas", data: false },
+          ].map(({ value, label, data }) => (
             <div key={label} className="flex items-baseline gap-3">
-              <dt className="jj-aqua-text font-display text-lg font-bold tracking-tight text-foreground">
+              <dt
+                className={`font-display text-lg font-bold tracking-tight text-foreground ${
+                  data ? "jj-aqua-text" : ""
+                }`}
+              >
                 {value}
               </dt>
               <dd>— {label}</dd>
@@ -327,17 +332,6 @@ export function Hero() {
           ))}
         </dl>
       </motion.div>
-
-      {/* scroll cue */}
-      <motion.button
-        type="button"
-        onClick={() => go("services")}
-        {...fade(2.4)}
-        className="group absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 rounded-full p-2 text-muted-foreground transition-colors hover:text-primary lg:block"
-        aria-label="Scroll to services"
-      >
-        <ChevronDown className="h-5 w-5 animate-bounce motion-reduce:animate-none" />
-      </motion.button>
     </section>
   );
 }

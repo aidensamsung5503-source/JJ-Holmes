@@ -3,7 +3,7 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { initSmoothScroll } from "@/lib/smooth-scroll";
+import { initSmoothScroll, scrollToHashOnLoad } from "@/lib/smooth-scroll";
 import { initExplorer } from "@/lib/theme-explorer";
 import Preloader from "@/components/Preloader";
 import NotFound from "@/pages/not-found";
@@ -104,6 +104,7 @@ function App() {
 
   useEffect(() => {
     initSmoothScroll();
+    scrollToHashOnLoad();
   }, []);
 
   // Theme: pre-paint init already ran in main.tsx (Royal + bento defaults).

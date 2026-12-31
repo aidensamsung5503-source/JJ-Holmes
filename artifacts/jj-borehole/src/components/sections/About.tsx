@@ -55,7 +55,7 @@ export function About() {
                   Equipment — with ACDC systems — for the jobs that need specialist kit.
                 </p>
               </div>
-              <figure className="group relative overflow-hidden rounded-[20px] bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-px shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]">
+              <figure className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-px shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]">
                 <img
                   src={heroBakkie.src}
                   alt={heroBakkie.alt}

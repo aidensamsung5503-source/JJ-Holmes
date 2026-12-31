@@ -62,7 +62,7 @@ function SiteVisual() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative mx-auto w-full max-w-5xl overflow-hidden rounded-[20px] bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-xs shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]"
+      className="group relative mx-auto w-full max-w-5xl overflow-hidden rounded-2xl bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-xs shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]"
     >
       {/* window chrome — the diagram framed as a field instrument */}
       <div className="flex items-center justify-between border-b border-border/80 bg-[hsl(var(--card))]/80 px-4 py-2.5 backdrop-blur-md">

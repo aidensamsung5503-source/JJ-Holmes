@@ -30,13 +30,20 @@ export function HudLabels() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
-    /* fade the chips out over the footer and the hero info strip */
+    /* fade the chips out over the footer, the hero info strip and the
+       descent chapters (the stage's own copy occupies the bottom-left,
+       where these chips live) */
     let observer: IntersectionObserver | null = null;
-    const targets = ["contact", "home"].map((id) => document.getElementById(id)).filter(Boolean);
+    const targets = ["contact", "home", "chapters"].map((id) => document.getElementById(id)).filter(Boolean);
+    /* coverage must be remembered per target: entries only carry targets
+       whose state changed, so a [home:false] batch mid-chapter must not
+       un-hide the chips while chapters is still on screen. */
+    const coveredById = new Map<Element, boolean>();
     if (targets.length && "IntersectionObserver" in window) {
       observer = new IntersectionObserver(
         (entries) => {
-          const covered = entries.some((e) => e.isIntersecting);
+          for (const e of entries) coveredById.set(e.target, e.isIntersecting);
+          const covered = [...coveredById.values()].some(Boolean);
           stackRef.current?.classList.toggle("opacity-0", covered);
         },
         { threshold: 0.12 },

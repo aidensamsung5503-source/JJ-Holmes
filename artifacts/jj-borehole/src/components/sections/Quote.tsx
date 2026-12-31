@@ -41,7 +41,7 @@ const assurances = [
 ];
 
 const inputClass =
-  "h-11 w-full rounded-lg border border-border bg-card px-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-destructive/60";
+  "h-11 w-full rounded-lg border border-border bg-card px-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary/50 focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-destructive/60";
 const labelClass =
   "mb-1.5 block font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground";
 
@@ -364,7 +364,7 @@ export function Quote() {
                     value={form.message}
                     onChange={(event) => update("message", event.target.value)}
                     placeholder="New borehole, pump replacement, solar upgrade — tell us what you know about the site."
-                    className="w-full resize-none rounded-lg border border-border bg-card px-3.5 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                    className="w-full resize-none rounded-lg border border-border bg-card px-3.5 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
                   />
                 </div>
 

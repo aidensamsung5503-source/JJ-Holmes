@@ -139,7 +139,7 @@ main#main > :not(.wf-canvas):not(header):not(.fixed) {
        Section backgrounds here are intentionally saturated — the water-field
        shows through the translucent band via backdrop blur --- */
 #stats {
-  background: hsl(240 55% 26% / 0.92) !important;
+  background: hsl(240 40% 18% / 0.94) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-color: hsl(240 50% 45% / 0.35);

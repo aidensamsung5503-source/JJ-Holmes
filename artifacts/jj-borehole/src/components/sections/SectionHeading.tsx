@@ -67,7 +67,10 @@ export function SectionHeading({
       gsap.set(el.querySelectorAll("[data-sh-rule]"), { scaleX: 0, transformOrigin: centered ? "50% 50%" : "0% 50%" });
       gsap.set(el.querySelectorAll("[data-sh-eyebrow]"), { opacity: 0, y: 10 });
       gsap.set(el.querySelectorAll("[data-sh-title]"), { yPercent: 108 });
-      gsap.set(el.querySelectorAll("[data-sh-desc]"), { opacity: 0, y: 16 });
+      /* desc only exists when the heading has one — an empty NodeList makes
+         GSAP log "target not found" on every mount */
+      const descEls = el.querySelectorAll("[data-sh-desc]");
+      if (descEls.length) gsap.set(descEls, { opacity: 0, y: 16 });
 
       /* per-word focus: split now, blur/dim each word, then sharpen in sequence */
       const words = wrapWords(el.querySelector("[data-sh-title]") as HTMLElement);
@@ -104,12 +107,14 @@ export function SectionHeading({
             clearProps: "filter",
           },
           "-=0.55",
-        )
-        .to(
-          el.querySelectorAll("[data-sh-desc]"),
-          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
-          "-=0.55",
         );
+        if (descEls.length) {
+          tl.to(
+            descEls,
+            { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+            "-=0.55",
+          );
+        }
     },
     { scope: root },
   );

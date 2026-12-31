@@ -60,4 +60,43 @@ export function scrollToId(id: string) {
   }
 }
 
+/**
+ * On load, if the URL carries a #hash (deep link like /#services), jump to
+ * that section once — instant, navbar-offset aware. Lenis only intercepts
+ * clicks, so load-time hashes were previously ignored (the SPA renders after
+ * the browser's native attempt). Layout keeps settling after the jump
+ * (fonts, lazy images), so the position is re-affirmed briefly.
+ */
+export function scrollToHashOnLoad() {
+  if (typeof window === "undefined") return;
+  const hash = window.location.hash?.slice(1);
+  if (!hash) return;
+
+  const jump = (el: Element) => {
+    if (lenis) lenis.scrollTo(el, { offset: -76, immediate: true });
+    else el.scrollIntoView();
+  };
+
+  let tries = 0;
+  const finder = window.setInterval(() => {
+    const el = document.getElementById(hash);
+    if (!el && ++tries < 10) return;
+    window.clearInterval(finder);
+    if (!el) return;
+    jump(el);
+
+    /* re-affirm while the layout settles, then stop */
+    let checks = 0;
+    const settler = window.setInterval(() => {
+      checks += 1;
+      const cur = document.getElementById(hash);
+      if (cur) {
+        const drift = cur.getBoundingClientRect().top - 76;
+        if (Math.abs(drift) > 12) jump(cur);
+      }
+      if (checks >= 8) window.clearInterval(settler);
+    }, 400);
+  }, 250);
+}
+
 export { gsap, ScrollTrigger };
