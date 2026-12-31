@@ -30,17 +30,18 @@ export function HudLabels() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
-    /* fade the chips out over the footer */
+    /* fade the chips out over the footer and the hero info strip */
     let observer: IntersectionObserver | null = null;
-    const footer = document.getElementById("contact");
-    if (footer && "IntersectionObserver" in window) {
+    const targets = ["contact", "home"].map((id) => document.getElementById(id)).filter(Boolean);
+    if (targets.length && "IntersectionObserver" in window) {
       observer = new IntersectionObserver(
-        ([entry]) => {
-          stackRef.current?.classList.toggle("opacity-0", entry.isIntersecting);
+        (entries) => {
+          const covered = entries.some((e) => e.isIntersecting);
+          stackRef.current?.classList.toggle("opacity-0", covered);
         },
-        { threshold: 0.15 },
+        { threshold: 0.12 },
       );
-      observer.observe(footer);
+      targets.forEach((t) => observer!.observe(t!));
     }
     return () => {
       window.removeEventListener("scroll", onScroll);

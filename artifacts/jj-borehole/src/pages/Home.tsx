@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { Descent } from "@/components/sections/Descent";
 import { BrandMoment } from "@/components/sections/BrandMoment";
 import { HudLabels } from "@/components/chrome/Hud";
 import { Stats } from "@/components/sections/Stats";
@@ -24,6 +25,7 @@ export default function Home() {
       <HudLabels />
       <Navbar />
       <Hero />
+      <Descent />
       <BrandMoment />
       <Stats />
       <Services />

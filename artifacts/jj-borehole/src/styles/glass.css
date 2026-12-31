@@ -102,3 +102,10 @@ main#main > :not(.wf-canvas):not(header):not(.fixed) {
   background-image: radial-gradient(hsl(var(--accent-aqua) / 0.055) 1px, transparent 1.3px);
   background-size: 12px 12px;
 }
+
+/* --- keyboard focus: visible everywhere, on-brand --- */
+:focus-visible {
+  outline: 2px solid hsl(var(--accent-aqua));
+  outline-offset: 2px;
+  border-radius: 2px;
+}

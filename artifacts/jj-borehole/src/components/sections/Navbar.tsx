@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowRight, Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronDown, Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { scrollToId } from "@/lib/smooth-scroll";
 
 const navLinks = [
   { name: "Services", href: "#services", page: false },
-  { name: "Approach", href: "#about", page: false },
-  { name: "Projects", href: "#projects", page: false },
-  { name: "Gallery", href: "#gallery", page: false },
+  { name: "How we work", href: "#about", page: false },
+  { name: "Our work", href: "#projects", page: false },
   { name: "System", href: "#system", page: false },
-  { name: "FAQ", href: "#faq", page: false },
   { name: "Insurance work", href: "/insurance", page: true },
+];
+
+const resourceLinks = [
+  { name: "Pump configurator", href: "/configurator", page: true },
+  { name: "Technical journal", href: "/journal/borehole-yield-testing", page: true },
 ];
 
 function scrollTo(id: string) {
@@ -22,6 +25,8 @@ function scrollTo(id: string) {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
+  const resourcesRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [clock, setClock] = useState("SAST · --:--:--");
   const logoSrc = `${import.meta.env.BASE_URL}logo-compact-light.png`;
@@ -67,8 +72,25 @@ export function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!resourcesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setResourcesOpen(false);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!resourcesRef.current?.contains(e.target as Node)) setResourcesOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("click", onClick);
+    };
+  }, [resourcesOpen]);
+
   const go = (href: string) => {
     setOpen(false);
+    setResourcesOpen(false);
     scrollTo(href.replace(/^#/, ""));
   };
 
@@ -98,12 +120,12 @@ export function Navbar() {
           </button>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
-            {navLinks.map((link) => (
+            {navLinks.map((link) =>
               link.page ? (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
+                  className="relative text-sm font-medium text-foreground/70 transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all hover:text-foreground hover:after:w-full"
                 >
                   {link.name}
                 </Link>
@@ -112,12 +134,44 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => go(link.href)}
-                  className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
+                  className="relative text-sm font-medium text-foreground/70 transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all hover:text-foreground hover:after:w-full"
                 >
                   {link.name}
                 </a>
-              )
-            ))}
+              ),
+            )}
+
+            {/* Resources dropdown — click-toggled, Escape/outside closes */}
+            <div ref={resourcesRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setResourcesOpen((v) => !v)}
+                aria-expanded={resourcesOpen}
+                aria-haspopup="true"
+                className="flex items-center gap-1 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
+              >
+                Resources
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${resourcesOpen ? "rotate-180" : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {resourcesOpen ? (
+                <div className="absolute right-0 top-full z-50 mt-3 w-60 overflow-hidden rounded-xl border border-border bg-background/95 shadow-[0_24px_48px_-24px_rgba(0,10,30,0.8)] backdrop-blur-xl">
+                  {resourceLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setResourcesOpen(false)}
+                      className="flex items-center justify-between border-b border-border/60 px-4 py-3 text-sm text-foreground/85 transition-colors hover:bg-white/[0.05] hover:text-foreground"
+                    >
+                      {link.name}
+                      <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
@@ -170,7 +224,7 @@ export function Navbar() {
               className="relative z-50 border-t border-border bg-background shadow-xl lg:hidden"
             >
               <div className="section-container flex flex-col py-4">
-                {navLinks.map((link) => (
+                {navLinks.map((link) =>
                   link.page ? (
                     <Link
                       key={link.href}
@@ -192,7 +246,25 @@ export function Navbar() {
                     >
                       {link.name}
                     </a>
-                  )
+                  ),
+                )}
+
+                <p className="pt-4 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground">
+                  Resources
+                </p>
+                {resourceLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => {
+                      setOpen(false);
+                      navigate(link.href);
+                    }}
+                    className="flex items-center justify-between border-b border-border/60 py-3 text-left text-base font-medium text-foreground"
+                  >
+                    {link.name}
+                    <ArrowRight className="h-4 w-4 text-primary" aria-hidden="true" />
+                  </Link>
                 ))}
 
                 <div className="mt-4 grid gap-2">

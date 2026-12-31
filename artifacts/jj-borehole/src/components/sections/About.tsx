@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { PartnerMarquee } from "./PartnerMarquee";
 import { useSiteLayout } from "@/lib/theme-explorer";
+import { heroBakkie } from "@/lib/work-photos";
 
 const principles = [
   {
@@ -36,22 +37,40 @@ export function About() {
           <div className="grid gap-4 lg:grid-cols-6">
             {/* intro — full width, horizontal rhythm */}
             <div className="lg:col-span-6">
-              <p className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.17em] text-[hsl(var(--band-fg))]/85">
-                <span className="h-px w-8 bg-[hsl(28_55%_74%_/_0.5)]" aria-hidden="true" />
-                Our approach
-              </p>
-              <h2 className="mt-4 max-w-3xl font-display text-[1.9rem] font-bold leading-[1.1] tracking-tight sm:text-[2.3rem] lg:text-[2.7rem]">
-                Forty years of getting water right the first time.
-              </h2>
-              <p className="mt-5 max-w-3xl text-[1.02rem] leading-relaxed text-[hsl(var(--band-fg))]/90">
-                JJ Holmes has drilled and equipped more than 9,700 boreholes since 1984. Four
-                decades in the same
-                terrain taught us that reliable water is not about the biggest pump — it is about
-                reading the ground, specifying honest materials and matching every component to the
-                aquifer. We also work alongside Stewards and Ljoyds and Alberton Pumps and
-                Equipment — with ACDC systems — for the jobs that need specialist kit.
-              </p>
+            <div className="grid items-start gap-8 lg:grid-cols-[1.35fr_1fr]">
+              <div>
+                <p className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.17em] text-[hsl(var(--band-fg))]/85">
+                  <span className="h-px w-8 bg-[hsl(28_55%_74%_/_0.5)]" aria-hidden="true" />
+                  Our approach
+                </p>
+                <h2 className="mt-4 max-w-3xl font-display text-[1.9rem] font-bold leading-[1.1] tracking-tight sm:text-[2.3rem] lg:text-[2.7rem]">
+                  Forty years of getting water right the first time.
+                </h2>
+                <p className="mt-5 max-w-3xl text-[1.02rem] leading-relaxed text-[hsl(var(--band-fg))]/90">
+                  JJ Holmes has drilled and equipped more than 9,700 boreholes since 1984. Four
+                  decades in the same
+                  terrain taught us that reliable water is not about the biggest pump — it is about
+                  reading the ground, specifying honest materials and matching every component to the
+                  aquifer. We also work alongside Stewards and Ljoyds and Alberton Pumps and
+                  Equipment — with ACDC systems — for the jobs that need specialist kit.
+                </p>
+              </div>
+              <figure className="group relative overflow-hidden rounded-[20px] bg-gradient-to-br from-white/15 via-white/5 to-cyan-300/15 p-px shadow-[0_32px_64px_-32px_rgba(0,16,32,0.55)]">
+                <img
+                  src={heroBakkie.src}
+                  alt={heroBakkie.alt}
+                  width={heroBakkie.w}
+                  height={heroBakkie.h}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-full max-h-[320px] w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+                <figcaption className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-black/45 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-white/85 backdrop-blur">
+                  Service bakkie · insurance-approved provider
+                </figcaption>
+              </figure>
             </div>
+          </div>
 
             {/* principles — three equal cards */}
             {principles.map((principle) => (
