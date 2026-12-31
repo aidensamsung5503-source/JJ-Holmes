@@ -211,7 +211,7 @@ export function SystemDesign() {
         />
         <div className="max-w-3xl">
           <SectionHeading
-            numeral="03"
+            numeral="02"
             eyebrow="System design"
             title={
               <span id="system-heading">

@@ -37,6 +37,18 @@ export function BrandMoment() {
       className="relative overflow-hidden py-16 lg:py-24"
       aria-label="JJ Holmes Borehole Pumps — credentials"
     >
+      {/* top melt — the Descent stage above hands off in the page background;
+          this tall bridge eases the water-field in under the constellation
+          instead of starting it at a hard cut. Sits UNDER all content. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-56 lg:h-72"
+        style={{
+          background:
+            "linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--background) / 0.85) 26%, hsl(var(--background) / 0.45) 58%, hsl(var(--background) / 0) 100%)",
+        }}
+      />
+
       {/* aqua glow pool behind the lockup — blends it into the field */}
       <motion.div
         aria-hidden="true"
@@ -171,6 +183,19 @@ export function BrandMoment() {
           className="mt-6 block h-px w-24 bg-gradient-to-r from-transparent via-[hsl(var(--accent-aqua))] to-transparent"
         />
       </div>
+
+      {/* constellation ease — a short veil ABOVE the spokes (last child, so
+          the radiating tips dissolve at the section's top edge instead of
+          popping under the stage boundary). Ends exactly at the plate's
+          top edge (py-16 / lg:py-24) so the letterhead stays crisp. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-16 lg:h-24"
+        style={{
+          background:
+            "linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--background) / 0.45) 55%, hsl(var(--background) / 0) 100%)",
+        }}
+      />
     </section>
   );
 }

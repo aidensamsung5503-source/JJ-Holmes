@@ -414,12 +414,16 @@ export function Descent() {
           </div>
         ) : null}
 
-        {/* handoff gradient into the next band */}
+        {/* exit melt — the stage's bottom dissolves fully into the page
+            background before the section boundary (the old h-28 veil topped
+            out at 0.85, which still read as a hard cut on the canvas), so
+            the handoff into BrandMoment is the same continuous melt as the
+            ticker seam. The depth rail + captions sit above it (z-20). */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 lg:h-64"
           style={{
             background:
-              "linear-gradient(180deg, transparent, hsl(var(--background) / 0.85))",
+              "linear-gradient(180deg, hsl(var(--background) / 0) 0%, hsl(var(--background) / 0.5) 40%, hsl(var(--background) / 0.9) 74%, hsl(var(--background)) 100%)",
           }}
           aria-hidden="true"
         />

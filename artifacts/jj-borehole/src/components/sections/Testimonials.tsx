@@ -15,7 +15,7 @@ export function Testimonials() {
       <div className="section-container">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            numeral="06"
+            numeral="04"
             eyebrow="Client words"
             title={<span id="testimonials-heading">The work speaks for itself.</span>}
           />

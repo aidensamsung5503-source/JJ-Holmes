@@ -122,6 +122,27 @@ test.describe("launch gate", () => {
   });
 });
 
+test.describe("lightbox interaction", () => {
+  test("proof-wall tile opens the lightbox; Esc closes; focus returns", async ({
+    page,
+  }) => {
+    await page.goto(`/${PREVIEW}`, { waitUntil: "networkidle", timeout: 60_000 });
+    await page.waitForTimeout(2_000);
+
+    const tile = page.locator("button[data-strip-tile]").first();
+    await tile.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800); // let Lenis settle before the click
+    await tile.click();
+
+    const dialog = page.locator("[role='dialog']");
+    await expect(dialog).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(tile).toBeFocused();
+  });
+});
+
 test.describe("3D scene renders", () => {
   /* The scene once black-screened while tests stayed green (a flat dark
      frame has no overflow and no console errors) — pixel variance on the
