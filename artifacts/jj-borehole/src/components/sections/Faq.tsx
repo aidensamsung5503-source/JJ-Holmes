@@ -57,6 +57,7 @@ export function Faq() {
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <SectionHeading
+              numeral="07"
               eyebrow="Technical FAQ"
               title={<span id="faq-heading">Straight answers, before you spend.</span>}
               description="The questions we are asked most often on site. If yours is not here, call and speak to an engineer — not a call centre."

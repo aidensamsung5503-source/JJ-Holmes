@@ -855,8 +855,8 @@ function useAnnotations(depth: number): Annotation[] {
         id: "solar",
         text: "SOLAR ARRAY · MPPT",
         anchor: [-2.6, 0.5, 0.4],
-        labelOffset: [-0.7, 0.75, 0],
-        align: "right",
+        labelOffset: [-0.15, 0.8, 0],
+        align: "left",
       },
       {
         id: "tank",

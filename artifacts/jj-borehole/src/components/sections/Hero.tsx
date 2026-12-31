@@ -235,14 +235,24 @@ export function Hero() {
             id="hero-heading"
             className="mt-7 font-display text-[3.1rem] font-bold leading-[0.98] tracking-tight text-foreground sm:text-[4.4rem] lg:text-[5.4rem]"
           >
-            <KineticLine words={["Water."]} lineIndex={0} />
-            <KineticLine words={["Engineered."]} lineIndex={1} />
-            <KineticLine
-              words={["To", "go", "deeper."]}
-              lineIndex={2}
-              gradient
-              className="mt-1"
-            />
+            <KineticLine words={["Water."]} lineIndex={0} className="text-[3.4rem] sm:text-[4.9rem] lg:text-[6.2rem]" />
+            <KineticLine words={["Engineered."]} lineIndex={1} className="text-[3.4rem] sm:text-[4.9rem] lg:text-[6.2rem]" />
+            <span className={`mt-2 block ${reduce ? "" : "overflow-hidden pb-[0.12em] [margin-bottom:-0.12em]"}`}>
+              <motion.span
+                {...(reduce
+                  ? { initial: { opacity: 1 }, animate: { opacity: 1 }, transition: { duration: 0 } }
+                  : {
+                      initial: { opacity: 0, y: "60%", rotateX: -60 },
+                      animate: { opacity: 1, y: "0%", rotateX: 0 },
+                      transition: { duration: 1.1, delay: 1.35, ease: EASE_OUT_EXPO },
+                    })}
+                className="font-serif-accent block bg-[linear-gradient(100deg,hsl(var(--grad-a))_0%,hsl(var(--grad-b))_35%,hsl(var(--grad-c))_55%,hsl(var(--grad-a))_100%)] bg-[length:200%_auto] bg-clip-text text-transparent will-change-transform [animation:text-shimmer_6s_ease-in-out_infinite] motion-reduce:animate-none"
+                style={{ fontSize: "clamp(3.6rem, 7.2vw, 7rem)", transformOrigin: "50% 100%" }}
+                aria-hidden="true"
+              >
+                to go deeper.
+              </motion.span>
+            </span>
           </h1>
           <span className="sr-only">Water. Engineered. To go deeper.</span>
 

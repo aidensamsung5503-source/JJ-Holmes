@@ -206,6 +206,7 @@ export function FeaturedProjects() {
       <div className="section-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
+            numeral="04"
             eyebrow="Field reports"
             title={<span id="projects-heading">Recent work, photographed on commissioning day.</span>}
             description="Real jobs from our own cameras — no stock photos, no renderings. What you see is what we handed over."

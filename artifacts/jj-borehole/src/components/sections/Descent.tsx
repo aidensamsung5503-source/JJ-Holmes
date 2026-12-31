@@ -234,7 +234,7 @@ export function Descent() {
         <span className="pointer-events-none absolute bottom-4 left-4 z-20 h-5 w-5 border-b border-l border-white/40" aria-hidden="true" />
         <span className="pointer-events-none absolute bottom-4 right-4 z-20 h-5 w-5 border-b border-r border-white/40" aria-hidden="true" />
         <span className="pointer-events-none absolute left-1/2 top-5 z-20 -translate-x-1/2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-white/70">
-          The descent · live section
+          Borehole chapters · locate · reach · deliver
         </span>
 
         {use3D ? (

@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Descent } from "@/components/sections/Descent";
 import { BrandMoment } from "@/components/sections/BrandMoment";
 import { HudLabels } from "@/components/chrome/Hud";
+import { TickerBand, PhotoBand } from "@/components/chrome/Bands";
 import { Stats } from "@/components/sections/Stats";
 import { Services } from "@/components/sections/Services";
 import { About } from "@/components/sections/About";
@@ -25,6 +26,7 @@ export default function Home() {
       <HudLabels />
       <Navbar />
       <Hero />
+      <TickerBand />
       <Descent />
       <BrandMoment />
       <Stats />
@@ -34,6 +36,7 @@ export default function Home() {
       <FeaturedProjects />
       <WorkGallery />
       <Testimonials />
+      <PhotoBand />
       <Faq />
       <Quote />
       <Footer />

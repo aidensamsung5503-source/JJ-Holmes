@@ -203,7 +203,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        {/* footer-as-statement: the name, huge, sinking below the fold line */}
+        <div aria-hidden="true" className="pointer-events-none mt-16 overflow-hidden">
+          <p className="footer-wordmark translate-y-[16%] text-center">
+            JJ HOLMES
+          </p>
+        </div>
+
+        <div className="mt-2 flex flex-col gap-3 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-foreground/70">
             © {year} JJ Holmes Borehole Pumps
           </p>

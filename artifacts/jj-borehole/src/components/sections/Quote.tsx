@@ -140,6 +140,7 @@ export function Quote() {
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <SectionHeading
+              numeral="08"
               eyebrow="Start a project"
               title={<span id="quote-heading">Tell us about your site.</span>}
               description="A few details are enough for us to come back with a realistic scope and an indicative price. If it is urgent, message us — we will get back to you as soon as we possibly can."

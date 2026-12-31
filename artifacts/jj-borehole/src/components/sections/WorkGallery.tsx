@@ -61,6 +61,7 @@ export function WorkGallery() {
     >
       <div className="section-container">
         <SectionHeading
+          numeral="05"
           eyebrow="Proof wall"
           title={<span id="gallery-heading">Straight from the field.</span>}
           description="Real jobs, photographed on commissioning day. Click any photo for the full view."

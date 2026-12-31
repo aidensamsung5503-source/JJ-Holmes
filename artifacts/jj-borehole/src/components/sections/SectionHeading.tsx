@@ -8,6 +8,8 @@ interface SectionHeadingProps {
   description?: string;
   align?: "left" | "center";
   className?: string;
+  /** oversized outlined section number rendered behind the heading */
+  numeral?: string;
 }
 
 /* Wrap every text word in an inline-block span so each can focus
@@ -51,6 +53,7 @@ export function SectionHeading({
   description,
   align = "left",
   className = "",
+  numeral,
 }: SectionHeadingProps) {
   const centered = align === "center";
   const root = useRef<HTMLDivElement>(null);
@@ -114,8 +117,17 @@ export function SectionHeading({
   return (
     <div
       ref={root}
-      className={`${centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${className}`}
+      className={`relative ${centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${className}`}
     >
+      {numeral ? (
+        <span
+          aria-hidden="true"
+          className="ghost-numeral absolute -top-[3.2rem] left-0 text-[7rem] sm:-top-[4.5rem] sm:text-[10rem] lg:-top-[5.5rem] lg:text-[12rem]"
+        >
+          {numeral}
+        </span>
+      ) : null}
+      <div className="relative">
       <p
         data-sh-eyebrow
         className={`flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.17em] text-secondary ${
@@ -138,6 +150,7 @@ export function SectionHeading({
           {description}
         </p>
       ) : null}
+      </div>
     </div>
   );
 }
