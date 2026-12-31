@@ -83,11 +83,11 @@
    ========================================================================== */
 [data-theme="royal"] {
   /* strata: topsoil -> weathered slate -> quartzite -> dolomite -> deep */
-  --scene-rock-1: 240 20% 10%;
-  --scene-rock-2: 240 15% 16%;
-  --scene-rock-3: 220 14% 23%;
-  --scene-rock-4: 216 18% 17%;
-  --scene-rock-5: 200 22% 11%;
+  --scene-rock-1: 28 26% 24%;
+  --scene-rock-2: 32 30% 32%;
+  --scene-rock-3: 210 14% 38%;
+  --scene-rock-4: 215 12% 29%;
+  --scene-rock-5: 222 16% 20%;
 
   /* water aligned with the aqua accent system */
   --scene-water: 187 70% 50%;

@@ -27,7 +27,7 @@ import {
   type ReactNode,
 } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Edges, Html, Line, OrbitControls, useGLTF } from "@react-three/drei";
+import { Edges, Html, Line, OrbitControls, Sparkles, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 
 /* ------------------------------------------------------------------ */
@@ -46,17 +46,20 @@ type SceneColors = {
   rocks: string[];
 };
 
+/* Rock colours: regraded to real geology hues (topsoil brown → ochre clay →
+   grey quartzite → dolomite → deep slate). The live tokens in
+   styles/readability.css override these defaults. */
 const DEFAULT_COLORS: SceneColors = {
-  water: "hsl(168 50% 45%)",
-  waterBright: "hsl(168 66% 62%)",
+  water: "hsl(187 70% 50%)",
+  waterBright: "hsl(187 85% 62%)",
   gold: "hsl(38 60% 55%)",
   goldBright: "hsl(42 70% 64%)",
   rocks: [
-    "hsl(215 33% 35%)",
-    "hsl(215 33% 28%)",
-    "hsl(215 35% 23%)",
-    "hsl(217 38% 18%)",
-    "hsl(216 39% 14%)",
+    "hsl(28 26% 24%)",
+    "hsl(32 30% 32%)",
+    "hsl(210 14% 38%)",
+    "hsl(215 12% 29%)",
+    "hsl(222 16% 20%)",
   ],
 };
 
@@ -136,6 +139,56 @@ type AnimProps = { depth: number; reduced: boolean };
 /* Strata — split slabs around the shaft channel, blueprint edges      */
 /* ------------------------------------------------------------------ */
 
+/* Procedural sediment texture — greyscale noise + horizontal streaks so the
+   strata read as rock, not flat boxes. Tinted per-slab by material colour. */
+function makeRockTexture(): THREE.CanvasTexture | null {
+  if (typeof document === "undefined") return null;
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.fillStyle = "#b4b4b4";
+  ctx.fillRect(0, 0, size, size);
+  /* sediment speckle */
+  for (let i = 0; i < 5200; i++) {
+    const v = 130 + Math.floor(Math.random() * 105);
+    ctx.fillStyle = `rgba(${v},${v},${v},${0.24 + Math.random() * 0.3})`;
+    const r = 0.4 + Math.random() * 1.7;
+    ctx.beginPath();
+    ctx.arc(Math.random() * size, Math.random() * size, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  /* horizontal deposition streaks */
+  for (let i = 0; i < 34; i++) {
+    const y = Math.random() * size;
+    const h = 1 + Math.random() * 4;
+    ctx.fillStyle = `rgba(${Math.random() > 0.5 ? 190 : 40},${Math.random() > 0.5 ? 190 : 40},${Math.random() > 0.5 ? 195 : 45},${0.08 + Math.random() * 0.14})`;
+    ctx.fillRect(0, y, size, h);
+  }
+  /* faint vertical fractures */
+  for (let i = 0; i < 10; i++) {
+    const x = Math.random() * size;
+    ctx.strokeStyle = `rgba(30,32,38,${0.12 + Math.random() * 0.16})`;
+    ctx.lineWidth = 0.7 + Math.random() * 1.1;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.bezierCurveTo(
+      x + (Math.random() - 0.5) * 26, size * 0.33,
+      x + (Math.random() - 0.5) * 26, size * 0.66,
+      x + (Math.random() - 0.5) * 16, size,
+    );
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2.4, 1);
+  tex.anisotropy = 4;
+  return tex;
+}
+
 function Strata({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
   const slabs = useMemo(
     () =>
@@ -145,6 +198,32 @@ function Strata({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
       })),
     [c.rocks]
   );
+  /* material sets: front face (pz, index 4) and top (py, index 2) carry the
+     sediment texture tinted by the rock colour; sides stay plain + darker */
+  const texture = useMemo(() => makeRockTexture(), []);
+  const rockMats = useMemo(() => {
+    return c.rocks.map((color) => {
+      const tint = new THREE.Color(color);
+      const side = new THREE.MeshStandardMaterial({
+        color: tint.clone().multiplyScalar(0.78),
+        roughness: 0.96,
+        metalness: 0.02,
+      });
+      const top = new THREE.MeshStandardMaterial({
+        color: tint.clone().multiplyScalar(1.12),
+        roughness: 0.9,
+        metalness: 0.02,
+        map: texture ?? undefined,
+      });
+      const front = new THREE.MeshStandardMaterial({
+        color: tint,
+        roughness: 0.86,
+        metalness: 0.03,
+        map: texture ?? undefined,
+      });
+      return [side, side, top, side, front, side] as THREE.MeshStandardMaterial[];
+    });
+  }, [c.rocks, texture]);
   const seams = useMemo(
     () =>
       Array.from(
@@ -168,14 +247,12 @@ function Strata({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
     <group>
       {slabs.map((slab, i) => (
         <group key={`slab-${i}`}>
-          <mesh position={[leftCx, slab.y, 0]}>
+          <mesh position={[leftCx, slab.y, 0]} castShadow receiveShadow material={rockMats[i]}>
             <boxGeometry args={[leftW, SLAB_H, SLAB_D]} />
-            <meshStandardMaterial color={slab.color} roughness={0.9} metalness={0.05} />
             <Edges {...edgeProps} />
           </mesh>
-          <mesh position={[rightCx, slab.y, 0]}>
+          <mesh position={[rightCx, slab.y, 0]} castShadow receiveShadow material={rockMats[i]}>
             <boxGeometry args={[rightW, SLAB_H, SLAB_D]} />
-            <meshStandardMaterial color={slab.color} roughness={0.9} metalness={0.05} />
             <Edges {...edgeProps} />
           </mesh>
         </group>
@@ -999,7 +1076,10 @@ function Scene({
 
   useFrame(({ clock }) => {
     if (reduced || !groupRef.current) return;
+    /* breathing bob + a whisper of pendulum sway — the rig feels hung,
+       not pinned to the screen */
     groupRef.current.position.y = Math.sin(clock.elapsedTime * 0.6) * 0.06;
+    groupRef.current.rotation.z = Math.sin(clock.elapsedTime * 0.4) * 0.004;
   });
 
   return (
@@ -1012,6 +1092,17 @@ function Scene({
       <Bubbles depth={depth} reduced={reduced} c={c} depthRef={depthRef} />
       <WaterTable depth={depth} reduced={reduced} c={c} depthRef={depthRef} />
       <DepthRuler depth={depth} reduced={reduced} c={c} depthRef={depthRef} />
+      {/* water glints inside the cutaway slot */}
+      <Sparkles
+        count={46}
+        scale={[0.9, 4.4, 0.9]}
+        size={2.4}
+        speed={0.32}
+        position={[SHAFT_X, -1.25, 0.12]}
+        color="#aef0fc"
+        opacity={0.55}
+        noise={0.6}
+      />
       <Annotations depth={depth} reduced={reduced} c={c} gold={gold} />
     </group>
   );
@@ -1180,10 +1271,15 @@ export function BoreholeScene({
 
   return (
     <Canvas
-      flat
+      shadows
       dpr={cinematic ? [1, 1.5] : [1, 1.75]}
       gl={{ antialias: true, alpha: true }}
       frameloop={descent && active === false ? "never" : gold && active === false ? "never" : "always"}
+      onCreated={({ gl }) => {
+        /* cinematic rolloff — ACES keeps the aqua glow from clipping white */
+        gl.toneMapping = THREE.ACESFilmicToneMapping;
+        gl.toneMappingExposure = 1.22;
+      }}
       camera={{
         fov: CAM_FOV,
         position: descent ? [5.6, 1.35, 10.6] : reduced ? CAM_POS : CAM_INTRO,
@@ -1202,8 +1298,24 @@ export function BoreholeScene({
       {cinematic ? (
         <>
           {/* cinematic rig: warm raking key + cool aqua up-light, low ambient */}
+          <hemisphereLight args={["#39516b", "#2b2016", 0.55]} />
           <ambientLight intensity={0.35} color="#39465c" />
-          <directionalLight position={[7, 9, 5]} intensity={1.25} color="#ffd9a8" />
+          {/* frontal fill: the cutaway faces the camera — the raking key at
+              45° barely grazes it, so a soft cool fill opens the geology */}
+          <directionalLight position={[1.5, 1.6, 8.5]} intensity={0.85} color="#9db2c9" />
+          <directionalLight
+            position={[7, 9, 5]}
+            intensity={1.35}
+            color="#ffd9a8"
+            castShadow
+            shadow-mapSize-width={1024}
+            shadow-mapSize-height={1024}
+            shadow-camera-left={-9}
+            shadow-camera-right={9}
+            shadow-camera-top={6}
+            shadow-camera-bottom={-6}
+            shadow-bias={-0.0004}
+          />
           <directionalLight position={[-6, 2, -4]} intensity={0.4} color="#33465e" />
           {/* aqua under-glow inside the cutaway slot — a point light so the
               pump and water read from inside the shaft */}
