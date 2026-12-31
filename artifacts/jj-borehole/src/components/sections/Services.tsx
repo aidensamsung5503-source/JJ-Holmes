@@ -26,7 +26,10 @@ type Service = {
   image?: string;
   imageAlt?: string;
   focal?: string;
+  wide?: boolean;
 };
+
+const base = import.meta.env.BASE_URL;
 
 /* per-city label placement on the national map (px offsets from the
    hotspot dot). The Gauteng cluster is too tight for six labels — three
@@ -56,6 +59,10 @@ const services: Service[] = [
       "Grundfos, Lorentz and DAB systems sized to your duty point, with VSD control and a clean install.",
     icon: Wrench,
     tags: ["Submersible & surface", "Constant pressure", "Manufacturer warranties"],
+    image: `${base}images/work/pump-retrieval.jpg`,
+    imageAlt:
+      "A-frame and chain hoist rigged over a borehole wellhead during a pump installation",
+    focal: "50% 42%",
   },
   {
     title: "Solar Pump Systems",
@@ -77,6 +84,10 @@ const services: Service[] = [
       "Emergency response, motor rewinds, filtration upgrades and annual service contracts.",
     icon: Waves,
     tags: ["Emergency callouts", "All brands"],
+    image: `${base}images/work/iprotect-db.jpg`,
+    imageAlt:
+      "iPROTECT pump-protection controller and rebuilt distribution board on a wall",
+    focal: "50% 30%",
   },
   {
     title: "Water Tank Supply",
@@ -84,6 +95,11 @@ const services: Service[] = [
       "JoJo, SBS and custom steel tanks with booster pumps, filtration and level monitoring.",
     icon: Layers,
     tags: ["5,000–500,000 L", "Booster sets", "Level monitoring"],
+    image: `${base}images/work/tank-tower.jpg`,
+    imageAlt:
+      "Elevated steel tank stand carrying a green storage tank with fresh pipework",
+    focal: "50% 32%",
+    wide: true,
   },
 ];
 
@@ -92,9 +108,9 @@ export function Services() {
   const bento = useSiteLayout() === "bento";
   const reduce = useReducedMotion();
 
-  /* bento spans: wide feature cards first, then a mixed row, full-width closer */
+  /* bento spans: featured image cards get width, the rest standard */
   const spans = bento
-    ? ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-6"]
+    ? ["lg:col-span-2", "lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-6"]
     : ["", "", "", "", "", ""];
 
   // Cards flip up out of the grid in sequence as the section enters view.
@@ -173,26 +189,55 @@ export function Services() {
               key={service.title}
               data-card
               data-tilt
-              className={`group flex flex-col rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)] ${
+              className={`sheen-card group flex overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_36px_-24px_hsl(190_60%_22%_/_0.35)] ${
                 bento && spans[i] ? spans[i] : ""
-              }`}
+              } ${service.wide && bento ? "sm:col-span-2 lg:flex-row" : ""}`}
             >
-              <div className="jj-aqua-tile flex h-11 w-11 items-center justify-center rounded-xl">
-                <service.icon className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-foreground">
-                {service.title}
-              </h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{service.description}</p>
+              {/* media: only where a real commissioned-job photo exists */}
+              {service.image ? (
+                <div
+                  className={`relative overflow-hidden border-b border-border/60 ${
+                    service.wide
+                      ? "h-48 w-full sm:h-auto sm:w-[46%] sm:shrink-0 sm:border-b-0 sm:border-l"
+                      : "h-44 sm:h-48"
+                  }`}
+                >
+                  <img
+                    src={service.image}
+                    alt={service.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    style={{ objectPosition: service.focal ?? "50% 50%" }}
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[hsl(240_40%_8%_/_0.6)] via-transparent to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span className="absolute bottom-2.5 left-3 rounded bg-black/45 px-2 py-0.5 font-mono text-[0.54rem] uppercase tracking-[0.16em] text-white/85 backdrop-blur">
+                    From a commissioned job
+                  </span>
+                </div>
+              ) : null}
 
-              <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4">
-                {service.tags.map((tag) => (
-                  <li key={tag} className="flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-muted-foreground">
-                    <span className="jj-aqua-dot h-1 w-1 rounded-full" aria-hidden="true" />
-                    {tag}
-                  </li>
-                ))}
-              </ul>
+              <div className={`flex flex-1 flex-col p-6 ${service.wide ? "sm:justify-center sm:p-8" : ""}`}>
+                <div className="jj-aqua-tile flex h-11 w-11 items-center justify-center rounded-xl">
+                  <service.icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-foreground">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{service.description}</p>
+
+                <ul className={`mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4 ${service.image ? "mt-auto" : ""}`}>
+                  {service.tags.map((tag) => (
+                    <li key={tag} className="flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-muted-foreground">
+                      <span className="jj-aqua-dot h-1 w-1 rounded-full" aria-hidden="true" />
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </article>
           ))}
         </div>

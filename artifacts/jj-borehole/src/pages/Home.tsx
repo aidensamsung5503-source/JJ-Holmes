@@ -23,6 +23,7 @@ export default function Home() {
       {/* One WebGL water-field fixed behind the whole page — every section
           floats on it as glass. See WaterField for the performance budget. */}
       <WaterField />
+      <div className="grain-overlay" aria-hidden="true" />
       <HudLabels />
       <Navbar />
       <Hero />

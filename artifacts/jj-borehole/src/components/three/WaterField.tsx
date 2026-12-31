@@ -110,6 +110,17 @@ const fieldFragment = /* glsl */ `
     band = pow(band, 7.0);
     col += uAqua * band * (0.05 + 0.09 * uScroll);
 
+    /* volumetric light shafts — sun through the surface, strongest high up,
+       warped slowly so they breathe rather than strobe */
+    float shaftX = uv.x * 13.0 + fbm(vec2(uv.y * 2.6 + 7.3, t)) * 2.8;
+    float shaft = smoothstep(0.55, 1.0, noise(vec2(shaftX, uv.y * 1.1 - t * 0.5)));
+    shaft *= smoothstep(1.02, 0.12, uv.y);
+    col += (uPeri * 0.55 + uAqua * 0.45) * shaft * 0.045;
+
+    /* pointer light bloom — a soft pool of aqua light follows the cursor */
+    vec2 pPtr = vec2(uPointer.x * 0.5 * uAspect, uPointer.y * 0.5);
+    col += uAqua * 0.028 * exp(-dot(p - pPtr, p - pPtr) * 5.5);
+
     /* strata hairlines: gold seams that slide with depth. Kept rare —
        hardware colour stays under ~5% of the frame. */
     float seamY = uv.y * 3.0 - uScroll * 2.2 + fbm(q * 0.7) * 0.35;

@@ -1,7 +1,8 @@
 "use client";
 
 import { ArrowRight, Check } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import { SectionHeading } from "./SectionHeading";
 import { HairlineTrace } from "@/components/chrome/Hud";
 import { scrollToId } from "@/lib/smooth-scroll";
@@ -40,8 +41,21 @@ const systemParts = [
   },
 ];
 
+/* interactive hotspots over the setup diagram — each maps to a systemParts
+   entry (index order). Positions are percentages of the 1600x654 image. */
+const HOTSPOTS: Array<{ x: number; y: number; label: string }> = [
+  { x: 14, y: 24, label: "Solar array" },
+  { x: 49.5, y: 18, label: "Wellhead & pressure" },
+  { x: 50.5, y: 62, label: "Casing & screen" },
+  { x: 50.5, y: 79, label: "Submersible pump" },
+  { x: 47.5, y: 92, label: "Aquifer" },
+];
+
 function SiteVisual() {
   const reduceMotion = useReducedMotion();
+  const [selected, setSelected] = useState(0);
+  const part = systemParts[selected];
+
   return (
     <motion.figure
       initial={reduceMotion ? false : { opacity: 0, y: 28 }}
@@ -78,6 +92,37 @@ function SiteVisual() {
           decoding="async"
           className="block w-full transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
+        {/* interactive hotspots — click or keyboard to inspect a component */}
+        {HOTSPOTS.map((spot, i) => (
+          <button
+            key={spot.label}
+            type="button"
+            onClick={() => setSelected(i)}
+            onMouseEnter={() => setSelected(i)}
+            onFocus={() => setSelected(i)}
+            aria-pressed={selected === i}
+            aria-label={`Inspect: ${spot.label}`}
+            className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+            style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+          >
+            <span className="relative flex h-5 w-5 items-center justify-center" aria-hidden="true">
+              <span
+                className={`absolute inline-flex h-full w-full rounded-full ${
+                  selected === i
+                    ? "jj-aqua-bg/30 animate-ping motion-reduce:animate-none"
+                    : ""
+                }`}
+              />
+              <span
+                className={`relative inline-flex h-3 w-3 items-center justify-center rounded-full border transition-all duration-300 ${
+                  selected === i
+                    ? "jj-aqua-bg scale-125 border-white/70 shadow-[0_0_12px_hsl(187_85%_62%_/_0.8)]"
+                    : "border-[hsl(187_85%_62%_/_0.7)] bg-background/70"
+                }`}
+              />
+            </span>
+          </button>
+        ))}
         {/* Blueprint corner ticks — subtle technical identity */}
         <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-white/40" aria-hidden="true" />
         <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-white/40" aria-hidden="true" />
@@ -85,8 +130,6 @@ function SiteVisual() {
         <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-white/40" aria-hidden="true" />
         {/* Soft top sheen for depth, keeps focus on the image */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white/5 to-transparent" aria-hidden="true" />
-        {/* Bottom scrim ensures caption/grid remain readable over the image */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent" aria-hidden="true" />
         {/* Left edge: the source diagram's depth labels are clipped at the
             file edge — fade that sliver out so the crop never reads as broken */}
         <div
@@ -94,6 +137,32 @@ function SiteVisual() {
           style={{ background: "linear-gradient(90deg, hsl(215 30% 9%), transparent)" }}
           aria-hidden="true"
         />
+      </div>
+
+      {/* component readout — what the selected hotspot points at */}
+      <div
+        className="flex items-center justify-between gap-4 border-t border-border/80 bg-[hsl(var(--card))]/80 px-4 py-3 backdrop-blur-md"
+        aria-live="polite"
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={part.number}
+            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="flex min-w-0 items-center gap-3"
+          >
+            <span className="font-mono text-[0.66rem] tracking-[0.1em] text-secondary">{part.number}</span>
+            <span className="font-display text-sm font-bold text-foreground">{part.title}</span>
+            <span className="hidden truncate text-[0.8125rem] text-muted-foreground sm:block">
+              {part.detail}
+            </span>
+          </motion.div>
+        </AnimatePresence>
+        <span className="hidden shrink-0 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground md:block">
+          Component {selected + 1} / {HOTSPOTS.length}
+        </span>
       </div>
 
       {/* status bar */}
