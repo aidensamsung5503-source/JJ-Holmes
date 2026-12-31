@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "designtaste": {
+        "type": "remote",
+        "url": "https://designtaste.wtf/api/mcp/",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:DESIGNTASTE_TOKEN}"
+        }
+      }
+    }
+  }
+}

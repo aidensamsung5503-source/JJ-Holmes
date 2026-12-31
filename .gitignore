@@ -48,6 +48,15 @@ Thumbs.db
 .cache/
 .local/
 .aider*
+
+# Local secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Playwright artifacts
+artifacts/jj-borehole/test-results/
+artifacts/jj-borehole/playwright-report/
 audit-after.json
 audit-before.json
 verify-shots/
