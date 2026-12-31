@@ -25,20 +25,42 @@ const BoreholeScene = lazy(() =>
 const BEATS = [
   {
     kicker: "CHAPTER 01 · LOCATE",
+    word: "Locate",
     title: "The ground is read first.",
     line: "Geophysical survey fixes the collar — strata, depth and the water-bearing bands mapped before a metre is drilled.",
   },
   {
     kicker: "CHAPTER 02 · REACH",
+    word: "Reach",
     title: "The drill path reaches the aquifer.",
     line: "Casing set through the logged bands — quartzite, dolomite — to the submersible pump at its duty depth.",
   },
   {
     kicker: "CHAPTER 03 · DELIVER",
+    word: "Deliver",
     title: "Water rises to the surface.",
     line: "The pump lifts through the rising main to storage — yield tested and certified before anything is quoted.",
   },
 ];
+
+/* --- depth rail maths — mirrors the in-scene ruler (scene-details:
+   waterYFor / yToMetres) without pulling `three` into this bundle --- */
+const WATER_HIGH = -0.55;
+const WATER_LOW = -2.35;
+const RULER_TOP_Y = -0.05;
+const RULER_SPAN_Y = 2.4; // |RULER_START − RULER_END|
+const RULER_MAX_M = 120;
+
+const smooth01 = (t: number) => {
+  const c = Math.min(1, Math.max(0, t));
+  return c * c * (3 - 2 * c);
+};
+const metresForProgress = (p: number) => {
+  const d = 0.2 + smooth01(p) * 0.75; // same easing the scene's depthRef uses
+  const y = WATER_HIGH + (WATER_LOW - WATER_HIGH) * d;
+  return Math.max(0, Math.round(((RULER_TOP_Y - y) / RULER_SPAN_Y) * RULER_MAX_M));
+};
+const pad3 = (n: number) => String(Math.min(999, Math.max(0, n))).padStart(3, "0");
 
 function canDescent3D() {
   return (
@@ -52,12 +74,37 @@ export function Descent() {
   const wrap = useRef<HTMLDivElement>(null);
   const hudRefs = useRef<Array<HTMLDivElement | null>>([]);
   const barRef = useRef<HTMLSpanElement>(null);
+  const playheadRef = useRef<HTMLSpanElement>(null);
+  const beatIndexRef = useRef<HTMLSpanElement>(null);
+  const beatLabelRef = useRef<HTMLSpanElement>(null);
+  const depthValRef = useRef<HTMLSpanElement>(null);
   const twinRef = useRef<HTMLDivElement>(null);
   const twinMarkerRef = useRef<HTMLSpanElement>(null);
 
   /* scrub state lives in refs — the scene reads them in useFrame */
   const progressRef = useRef(0.02);
   const depthRef = useRef(0.2);
+  const hudBeat = useRef(0);
+
+  /* depth rail writes — pure DOM from the scroll handler, no re-renders */
+  const writeHud = (p: number) => {
+    const c = Math.min(1, Math.max(0, p));
+    if (barRef.current) {
+      barRef.current.style.transform = `scaleX(${Math.max(0.02, c).toFixed(4)})`;
+    }
+    if (playheadRef.current) {
+      playheadRef.current.style.left = `${(c * 100).toFixed(2)}%`;
+    }
+    if (depthValRef.current) {
+      depthValRef.current.textContent = pad3(metresForProgress(c));
+    }
+    const idx = c < 0.39 ? 0 : c < 0.75 ? 1 : 2;
+    if (idx !== hudBeat.current) {
+      hudBeat.current = idx;
+      if (beatIndexRef.current) beatIndexRef.current.textContent = `0${idx + 1}`;
+      if (beatLabelRef.current) beatLabelRef.current.textContent = BEATS[idx].word;
+    }
+  };
 
   const [near, setNear] = useState(false);
   const [active, setActive] = useState(false);
@@ -89,6 +136,7 @@ export function Descent() {
         /* depth eases shallow -> deep across the chapter */
         const e = p * p * (3 - 2 * p);
         depthRef.current = 0.2 + e * 0.75;
+        writeHud(p);
       },
       onToggle: (self) => setActive(self.isActive),
     });
@@ -101,9 +149,10 @@ export function Descent() {
         scrub: 0.55,
       },
     });
-    /* captions: in -> hold -> out across their beat windows */
+    /* captions: in -> hold -> out across their beat windows
+       (beat 1 lands as the hero glide completes at p ≈ 0.12) */
     const windows = [
-      [0.03, 0.1, 0.3, 0.37],
+      [0.05, 0.13, 0.3, 0.38],
       [0.41, 0.48, 0.66, 0.73],
       [0.77, 0.85, 1.0, 1.0],
     ];
@@ -120,14 +169,6 @@ export function Descent() {
         tl.to(el, { autoAlpha: 0, y: -18, duration: d - c, ease: "power2.in" }, c);
       }
     });
-    if (barRef.current) {
-      tl.fromTo(
-        barRef.current,
-        { scaleX: 0.02 },
-        { scaleX: 1, duration: 1, ease: "none" },
-        0,
-      );
-    }
 
     return () => {
       arm.kill();
@@ -149,6 +190,9 @@ export function Descent() {
       end: "bottom bottom",
       onUpdate: (self) => {
         const p = self.progress;
+        /* the twin shares the scene's shallow -> deep water story so the
+           depth rail reads the same metres on every device */
+        depthRef.current = 0.2 + p * p * (3 - 2 * p) * 0.75;
         if (twinRef.current) {
           /* ground cover shrinks away as you descend — inset bottom grows
              from 0% (fully covered) to 100% (diagram fully revealed) */
@@ -158,6 +202,7 @@ export function Descent() {
         if (twinMarkerRef.current) {
           twinMarkerRef.current.style.top = `${(12 + p * 74).toFixed(2)}%`;
         }
+        writeHud(p);
       },
     });
 
@@ -206,7 +251,7 @@ export function Descent() {
           ref={(el) => {
             hudRefs.current[i] = el;
           }}
-          className="pointer-events-none absolute bottom-14 left-6 max-w-sm sm:left-10 lg:left-16"
+          className="pointer-events-none absolute bottom-20 left-6 max-w-sm sm:left-10 lg:left-16"
           style={{ visibility: staticReduce ? "visible" : undefined, opacity: staticReduce && i < BEATS.length - 1 ? 0 : undefined }}
         >
           <p className="font-mono text-[0.72rem] uppercase tracking-[0.18em] jj-aqua-text">
@@ -322,14 +367,50 @@ export function Descent() {
         {/* beat HUD */}
         {beatEls}
 
-        {/* chapter progress hairline */}
+        {/* depth rail — a real instrument: live metres, beat label, ticks.
+            It says "you are descending through something" while the stage
+            is pinned. Decorative (aria-hidden): the sr-only beat copy
+            below carries the same information for screen readers. */}
         {!staticReduce ? (
-          <div className="absolute inset-x-6 bottom-6 z-20 h-px bg-white/10 sm:inset-x-10 lg:inset-x-16">
-            <span
-              ref={barRef}
-              className="jj-aqua-bg block h-px origin-left"
-              style={{ transform: "scaleX(0.02)" }}
-            />
+          <div
+            aria-hidden="true"
+            className="absolute bottom-5 left-10 right-10 z-20 lg:left-16 lg:right-16"
+          >
+            <div className="flex items-baseline justify-between gap-4 font-mono text-[0.64rem] uppercase tracking-[0.22em] text-white/70">
+              <span className="flex items-baseline gap-2.5">
+                <span ref={beatIndexRef} className="jj-aqua-text font-semibold">
+                  01
+                </span>
+                <span ref={beatLabelRef} className="text-foreground/90">
+                  {BEATS[0].word}
+                </span>
+              </span>
+              <span className="whitespace-nowrap tabular-nums">
+                <span ref={depthValRef} className="jj-aqua-text font-semibold">
+                  {pad3(metresForProgress(0.02))}
+                </span>
+                <span className="text-white/50"> m · depth</span>
+              </span>
+            </div>
+            <div className="relative mt-2 h-[3px] rounded-full bg-white/10">
+              <span
+                ref={barRef}
+                className="jj-aqua-bg absolute inset-y-0 left-0 block w-full origin-left rounded-full"
+                style={{ transform: "scaleX(0.02)" }}
+              />
+              {[0, 25, 50, 75, 100].map((t) => (
+                <span
+                  key={t}
+                  className="absolute top-1/2 h-2 w-px -translate-x-1/2 -translate-y-1/2 bg-white/30"
+                  style={{ left: `${t}%` }}
+                />
+              ))}
+              <span
+                ref={playheadRef}
+                className="absolute top-1/2 z-10 h-3.5 w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white"
+                style={{ left: "2%" }}
+              />
+            </div>
           </div>
         ) : null}
 

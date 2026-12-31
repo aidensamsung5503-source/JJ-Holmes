@@ -255,19 +255,19 @@ function Strata({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
       {/* ground plate on the surface — split around the channel,
           gravel-textured, receives the raking key's contact shadows */}
       <group>
-        <mesh position={[leftCx, 0.02, 0]} material={plateMats[0]}>
+        <mesh position={[leftCx, 0.02, 0]} material={plateMats[0]} receiveShadow>
           <boxGeometry args={[leftW, 0.04, SLAB_D]} />
           <Edges {...edgeProps} />
         </mesh>
-        <mesh position={[rightCx, 0.02, 0]} material={plateMats[1]}>
+        <mesh position={[rightCx, 0.02, 0]} material={plateMats[1]} receiveShadow>
           <boxGeometry args={[rightW, 0.04, SLAB_D]} />
           <Edges {...edgeProps} />
         </mesh>
         {/* brushed steel edge trim along the cutaway channel mouth */}
-        <mesh position={[SHAFT_X - CHANNEL_HW + 0.013, 0.048, 0]} material={kerbMat}>
+        <mesh position={[SHAFT_X - CHANNEL_HW + 0.013, 0.048, 0]} material={kerbMat} receiveShadow>
           <boxGeometry args={[0.03, 0.055, SLAB_D - 0.02]} />
         </mesh>
-        <mesh position={[SHAFT_X + CHANNEL_HW - 0.013, 0.048, 0]} material={kerbMat}>
+        <mesh position={[SHAFT_X + CHANNEL_HW - 0.013, 0.048, 0]} material={kerbMat} receiveShadow>
           <boxGeometry args={[0.03, 0.055, SLAB_D - 0.02]} />
         </mesh>
       </group>
@@ -328,7 +328,7 @@ function BoreholeShaft({
         />
       </mesh>
       {/* casing collar ring — brushed gold in the Descent chapter */}
-      <mesh position={[0, 0.05, 0]} rotation={[Math.PI / 2, 0, 0]}>
+      <mesh position={[0, 0.05, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
         <torusGeometry args={[0.38, 0.055, 16, 40]} />
         <meshStandardMaterial
           color={gold ? c.goldBright : "#8b96a3"}
@@ -352,7 +352,7 @@ function BoreholeShaft({
         <meshStandardMaterial color="#11161f" roughness={0.9} />
       </mesh>
       {/* steel casing — visible inside the slot, above the water line */}
-      <mesh position={[0, SHAFT_CENTER_Y + 0.15, 0]}>
+      <mesh position={[0, SHAFT_CENTER_Y + 0.15, 0]} castShadow>
         <cylinderGeometry args={[0.27, 0.27, SHAFT_H * 0.55, 24, 1, true]} />
         <meshStandardMaterial
           color="#5d6b7c"
@@ -363,19 +363,19 @@ function BoreholeShaft({
       </mesh>
       {/* centraliser rings — real borehole anatomy */}
       {[-0.45, -1.35, -2.25].map((y, i) => (
-        <mesh key={i} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <mesh key={i} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
           <torusGeometry args={[0.245, 0.014, 8, 26]} />
           <meshStandardMaterial color="#7d8b9c" metalness={0.8} roughness={0.34} />
         </mesh>
       ))}
       {/* rising main: water travels up the blue PVC column beside the cable */}
-      <mesh position={[0.06, -0.875, 0]}>
+      <mesh position={[0.06, -0.875, 0]} castShadow>
         <cylinderGeometry args={[0.034, 0.034, 2.25, 12]} />
         <meshStandardMaterial color="#3f7fb5" metalness={0.08} roughness={0.42} />
       </mesh>
       {/* rising-main couplings — real sections join with socket couplings */}
       {[-0.55, -1.45].map((y, i) => (
-        <mesh key={i} position={[0.06, y, 0]}>
+        <mesh key={i} position={[0.06, y, 0]} castShadow>
           <cylinderGeometry args={[0.046, 0.046, 0.05, 12]} />
           <meshStandardMaterial color="#2f608e" metalness={0.1} roughness={0.4} />
         </mesh>
@@ -414,7 +414,7 @@ function ProceduralPump({ gold, c }: { gold: boolean; c: SceneColors }) {
   });
   return (
     <group>
-      <mesh>
+      <mesh castShadow>
         <cylinderGeometry args={[0.15, 0.15, 0.46, 20]} />
         <meshStandardMaterial
           color="#46587a"
@@ -424,7 +424,7 @@ function ProceduralPump({ gold, c }: { gold: boolean; c: SceneColors }) {
           emissiveIntensity={0.5}
         />
       </mesh>
-      <mesh position={[0, 0.3, 0]}>
+      <mesh position={[0, 0.3, 0]} castShadow>
         <boxGeometry args={[0.22, 0.13, 0.22]} />
         <meshStandardMaterial
           color="#52627a"
@@ -435,44 +435,44 @@ function ProceduralPump({ gold, c }: { gold: boolean; c: SceneColors }) {
         />
       </mesh>
       {/* discharge head — flanged riser joint with gasket + bolt ring */}
-      <mesh position={[0, 0.238, 0]} material={hw.gasket}>
+      <mesh position={[0, 0.238, 0]} material={hw.gasket} castShadow>
         <cylinderGeometry args={[0.132, 0.132, 0.008, 20]} />
       </mesh>
-      <mesh position={[0, 0.249, 0]} material={hw.steel}>
+      <mesh position={[0, 0.249, 0]} material={hw.steel} castShadow>
         <cylinderGeometry args={[0.17, 0.17, 0.022, 20]} />
       </mesh>
       <BoltRing at={[0, 0.249, 0]} radius={0.138} count={6} boltR={0.0095} boltH={0.02} material={boltMat} />
       {/* screened intake bands — where the water enters */}
       {[-0.24, -0.34].map((y, i) => (
-        <mesh key={i} position={[0, y, 0]}>
+        <mesh key={i} position={[0, y, 0]} castShadow>
           <cylinderGeometry args={[0.152, 0.152, 0.035, 20]} />
           <meshStandardMaterial color="#22303f" metalness={0.5} roughness={0.5} emissive="#0f2f42" emissiveIntensity={0.7} />
         </mesh>
       ))}
       {/* motor section below the wet end */}
-      <mesh position={[0, -0.34, 0]}>
+      <mesh position={[0, -0.34, 0]} castShadow>
         <cylinderGeometry args={[0.145, 0.145, 0.22, 20]} />
         <meshStandardMaterial color="#2f3a4a" metalness={0.65} roughness={0.4} />
       </mesh>
       {/* wet-end / motor coupling band with gasket shadow line */}
-      <mesh position={[0, -0.222, 0]} material={hw.steelDark}>
+      <mesh position={[0, -0.222, 0]} material={hw.steelDark} castShadow>
         <cylinderGeometry args={[0.152, 0.152, 0.042, 20]} />
       </mesh>
       <mesh position={[0, -0.245, 0]} material={hw.gasket}>
         <cylinderGeometry args={[0.148, 0.148, 0.006, 20]} />
       </mesh>
-      <mesh position={[0, -0.47, 0]}>
+      <mesh position={[0, -0.47, 0]} castShadow>
         <coneGeometry args={[0.09, 0.09, 16]} />
         <meshStandardMaterial color="#26303c" metalness={0.6} roughness={0.45} />
       </mesh>
       {/* gold motor bands — hardware accent */}
       {gold ? (
         <>
-          <mesh position={[0, -0.16, 0]}>
+          <mesh position={[0, -0.16, 0]} castShadow>
             <cylinderGeometry args={[0.153, 0.153, 0.028, 20]} />
             <meshStandardMaterial color={c.gold} metalness={0.85} roughness={0.35} />
           </mesh>
-          <mesh position={[0, 0.235, 0]}>
+          <mesh position={[0, 0.235, 0]} castShadow>
             <cylinderGeometry args={[0.161, 0.161, 0.02, 20]} />
             <meshStandardMaterial color={c.goldBright} metalness={0.85} roughness={0.3} />
           </mesh>
@@ -504,6 +504,12 @@ function GltfPump({ url, c }: { url: string; c: SceneColors }) {
   const { scene } = useGLTF(url) as unknown as { scene: THREE.Group };
   const inner = useMemo(() => {
     const clone = scene.clone(true);
+    clone.traverse((obj) => {
+      if ((obj as THREE.Mesh).isMesh) {
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      }
+    });
     const box = new THREE.Box3().setFromObject(clone);
     const size = new THREE.Vector3();
     box.getSize(size);
@@ -1156,6 +1162,173 @@ function CameraIntro({ reduced, onDone }: { reduced: boolean; onDone: () => void
 
 const smoothstep = (t: number) => t * t * (3 - 2 * t);
 
+/* ------------------------------------------------------------------ */
+/* Descent light rig — per-beat cinematic story, zero re-renders       */
+/*   beat 1 LOCATE  : warm raking sun dominates, real contact shadows  */
+/*   beat 2 REACH   : the sun cools and the aqua up-light rides the    */
+/*                    strata, washing the cut from below               */
+/*   beat 3 DELIVER : a deep shaft spot keys the pump + aquifer glow   */
+/* All lerps read the progress scrub inside useFrame (refs only).      */
+/* ------------------------------------------------------------------ */
+
+const beatWeight = (p: number, a: number, b: number) =>
+  smoothstep(THREE.MathUtils.clamp((p - a) / (b - a), 0, 1));
+
+/* the pump's true world position: the Scene group translates x by −0.6
+   and scales 0.82 — the spot must light it where it actually sits */
+const PUMP_WORLD: [number, number, number] = [
+  SHAFT_X * SCENE_SCALE - 0.6,
+  -2.0 * SCENE_SCALE,
+  0,
+];
+
+function DescentLightRig({
+  progress,
+  progressRef,
+  reduced,
+}: {
+  progress: number;
+  progressRef?: { current: number };
+  reduced: boolean;
+}) {
+  const hemiRef = useRef<THREE.HemisphereLight>(null);
+  const ambRef = useRef<THREE.AmbientLight>(null);
+  const fillRef = useRef<THREE.DirectionalLight>(null);
+  const keyRef = useRef<THREE.DirectionalLight>(null);
+  const rimRef = useRef<THREE.DirectionalLight>(null);
+  const aquaRef = useRef<THREE.PointLight>(null);
+  const spotRef = useRef<THREE.SpotLight>(null);
+
+  const smooth = useRef(progressRef ? progressRef.current : progress);
+
+  /* reusable colour temps — no per-frame allocation */
+  const cols = useMemo(
+    () => ({
+      sunWarm: new THREE.Color("#ffd9a8"),
+      sunCool: new THREE.Color("#a9c7de"),
+      skyDay: new THREE.Color("#39516b"),
+      skyAqua: new THREE.Color("#2f6f80"),
+      groundDay: new THREE.Color("#2b2016"),
+      groundDeep: new THREE.Color("#141e28"),
+    }),
+    []
+  );
+
+  useFrame((_, delta) => {
+    /* scrub channel wins when present (written by the chapter on scroll) */
+    const target = progressRef ? progressRef.current : progress;
+    smooth.current = reduced
+      ? target
+      : THREE.MathUtils.damp(smooth.current, target, 3.2, delta);
+    const p = smoothstep(THREE.MathUtils.clamp(smooth.current, 0, 1));
+
+    /* beat weights — the transitions live in the caption gaps */
+    const wWarm = 1 - beatWeight(p, 0.3, 0.44);
+    const wCool = beatWeight(p, 0.34, 0.48) - 0.45 * beatWeight(p, 0.72, 0.86);
+    const wDeep = beatWeight(p, 0.7, 0.84);
+
+    if (keyRef.current) {
+      keyRef.current.intensity = 0.7 + 1.25 * wWarm;
+      keyRef.current.color.lerpColors(cols.sunWarm, cols.sunCool, (1 - wWarm) * 0.72);
+    }
+    if (fillRef.current) {
+      fillRef.current.intensity = 0.85 + 0.35 * wCool - 0.25 * wDeep;
+    }
+    if (hemiRef.current) {
+      hemiRef.current.intensity = 0.55 + 0.2 * wCool - 0.1 * wDeep;
+      hemiRef.current.color.lerpColors(cols.skyDay, cols.skyAqua, wCool * 0.85);
+      hemiRef.current.groundColor.lerpColors(cols.groundDay, cols.groundDeep, wDeep);
+    }
+    if (ambRef.current) ambRef.current.intensity = 0.35 - 0.08 * wDeep;
+    if (rimRef.current) rimRef.current.intensity = 0.4 + 0.28 * wDeep;
+    if (aquaRef.current) {
+      aquaRef.current.intensity = 2.1 + 1.3 * wCool + 1.2 * wDeep;
+      aquaRef.current.distance = 3.4 + 0.9 * wDeep;
+      /* beat 2: the up-light rides mid-slot to wash the strata walls from
+         below; beat 3: it settles back onto the aquifer */
+      aquaRef.current.position.y = -2.75 + 1.2 * wCool * (1 - wDeep);
+    }
+    if (spotRef.current) {
+      const spot = spotRef.current;
+      spot.intensity = 30 * wDeep;
+      spot.target.position.set(PUMP_WORLD[0], PUMP_WORLD[1] - 0.05, PUMP_WORLD[2]);
+      spot.target.updateMatrixWorld();
+    }
+  });
+
+  return (
+    <>
+      <hemisphereLight ref={hemiRef} args={["#39516b", "#2b2016", 0.55]} />
+      <ambientLight ref={ambRef} intensity={0.35} color="#39465c" />
+      {/* frontal fill: the cutaway faces the camera — the raking key barely
+          grazes it, so a soft cool fill opens the geology */}
+      <directionalLight ref={fillRef} position={[1.5, 1.6, 8.5]} intensity={0.85} color="#9db2c9" />
+      <directionalLight
+        ref={keyRef}
+        position={[7, 9, 5]}
+        intensity={1.35}
+        color="#ffd9a8"
+        castShadow
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+        shadow-camera-left={-9}
+        shadow-camera-right={9}
+        shadow-camera-top={6}
+        shadow-camera-bottom={-6}
+        /* Tight near/far matters: with the default 0.5–500 frustum the whole
+           scene compresses into a sliver of NDC depth, where even a small
+           bias swallows every directional contribution (everything reads
+           self-shadowed). 4–30 brackets the scene along the light axis. */
+        shadow-camera-near={4}
+        shadow-camera-far={30}
+        shadow-bias={0.002}
+        shadow-normalBias={0.02}
+        shadow-blur={4}
+        shadow-blurSamples={16}
+      />
+      <directionalLight ref={rimRef} position={[-6, 2, -4]} intensity={0.4} color="#33465e" />
+      {/* aqua under-glow inside the cutaway slot */}
+      <pointLight
+        ref={aquaRef}
+        position={[SHAFT_X, -2.75, 0.8]}
+        intensity={2.4}
+        distance={3.4}
+        decay={1.4}
+        color="#57d8ea"
+      />
+      {/* deep shaft spot — beat 3 key so the pump clearly reads in the slot */}
+      <spotLight
+        ref={spotRef}
+        position={[2.6, -0.55, 1.55]}
+        angle={0.5}
+        penumbra={0.7}
+        distance={6.5}
+        decay={1.6}
+        intensity={0}
+        color="#cdeeff"
+      />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Descent camera — one continuous pull-back-and-descend               */
+/*   0 → 0.12 : glide from the hero's end framing into the beat-1      */
+/*              surface view, so the hero scene "continues" on scroll  */
+/*   0.12 → 1 : descend through the strata to the pump & aquifer       */
+/* Mouse parallax stays subtle. Refs + damp — zero re-renders.         */
+/* ------------------------------------------------------------------ */
+
+const HERO_END_CAM = new THREE.Vector3(...CAM_POS);
+/* the hero inspector target (locked framing — see Controls) */
+const HERO_END_TGT = new THREE.Vector3(2.4, -0.75, 0);
+const BEAT1_CAM = new THREE.Vector3(5.6, 1.0, 10.2);
+const BEAT1_TGT = new THREE.Vector3(SHAFT_X * 0.55, 0.35, 0);
+const BEAT3_CAM = new THREE.Vector3(SHAFT_X - 0.6, -0.9, 4.6);
+const BEAT3_TGT = new THREE.Vector3(SHAFT_X - 0.6, -1.95, 0);
+/* the hero → beat-1 glide lands before the first caption is fully in */
+const GLIDE_END = 0.12;
+
 function DescentCamera({
   progress,
   progressRef,
@@ -1167,6 +1340,8 @@ function DescentCamera({
 }) {
   const smooth = useRef(progress);
   const mouse = useRef({ x: 0, y: 0 });
+  const camPos = useMemo(() => new THREE.Vector3(), []);
+  const tgt = useMemo(() => new THREE.Vector3(), []);
 
   useEffect(() => {
     if (reduced) return;
@@ -1185,21 +1360,21 @@ function DescentCamera({
       ? target
       : THREE.MathUtils.damp(smooth.current, target, 3.2, delta);
     const p = smooth.current;
-    const e = smoothstep(p);
-    /* descend + close in — beat 3 aligns the camera straight down the
-       cutaway slot (the Scene group offsets x by -0.6, so the slot centre
-       is SHAFT_X - 0.6) so the pump inside is framed head-on */
-    const camY = THREE.MathUtils.lerp(1.0, -0.9, e);
-    const camZ = THREE.MathUtils.lerp(10.2, 4.6, e);
-    const camX = THREE.MathUtils.lerp(5.6, SHAFT_X - 0.6, e);
-    const targetX = THREE.MathUtils.lerp(SHAFT_X * 0.55, SHAFT_X - 0.6, e);
-    const targetY = THREE.MathUtils.lerp(0.35, -1.95, e);
+    if (p <= GLIDE_END) {
+      const g = smoothstep(p / GLIDE_END);
+      camPos.lerpVectors(HERO_END_CAM, BEAT1_CAM, g);
+      tgt.lerpVectors(HERO_END_TGT, BEAT1_TGT, g);
+    } else {
+      const e = smoothstep((p - GLIDE_END) / (1 - GLIDE_END));
+      camPos.lerpVectors(BEAT1_CAM, BEAT3_CAM, e);
+      tgt.lerpVectors(BEAT1_TGT, BEAT3_TGT, e);
+    }
     camera.position.set(
-      camX + mouse.current.x * 0.55,
-      camY + mouse.current.y * 0.4,
-      camZ
+      camPos.x + mouse.current.x * 0.55,
+      camPos.y + mouse.current.y * 0.4,
+      camPos.z
     );
-    camera.lookAt(targetX, targetY, 0);
+    camera.lookAt(tgt);
   });
 
   return null;
@@ -1250,10 +1425,17 @@ export function BoreholeScene({
 
   return (
     <Canvas
-      shadows
+      /* three r165+ removed PCFSoftShadowMap — R3F's bare `shadows` sets that
+         dead constant, leaving gl.shadowMap.type undefined and breaking the
+         whole shadow pass. Pin an EXPLICIT supported type: VSM for the soft,
+         premium contact shadows this design needs. */
+      shadows={{ type: THREE.VSMShadowMap }}
       dpr={cinematic ? [1, 1.5] : [1, 1.75]}
       gl={{ antialias: true, alpha: true }}
-      frameloop={descent && active === false ? "never" : gold && active === false ? "never" : "always"}
+      /* demand (not never) while gated: the stage must show one clean frozen
+         frame as it slides up under the ticker — "never" renders nothing,
+         which made the hero→chapters entry read as a black void */
+      frameloop={descent && active === false ? "demand" : gold && active === false ? "demand" : "always"}
       onCreated={({ gl }) => {
         /* cinematic rolloff — ACES keeps the aqua glow from clipping white */
         gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1261,7 +1443,9 @@ export function BoreholeScene({
       }}
       camera={{
         fov: CAM_FOV,
-        position: descent ? [5.6, 1.35, 10.6] : reduced ? CAM_POS : CAM_INTRO,
+        /* descent mounts on the hero's end framing so the two scenes read
+           as one continuous camera; the glide then pulls back + descends */
+        position: descent ? CAM_POS : reduced ? CAM_POS : CAM_INTRO,
         near: 0.1,
         far: 60,
       }}
@@ -1274,7 +1458,11 @@ export function BoreholeScene({
             : ["#0e1621", 18, 38]
         }
       />
-      {cinematic ? (
+      {descent ? (
+        /* the chapter stage carries its own animated rig — per-beat
+           intensity/colour lerps driven off the progress scrub (refs only) */
+        <DescentLightRig progress={progress} progressRef={progressRef} reduced={reduced} />
+      ) : cinematic ? (
         <>
           {/* cinematic rig: warm raking key + cool aqua up-light, low ambient */}
           <hemisphereLight args={["#39516b", "#2b2016", 0.55]} />
@@ -1293,7 +1481,13 @@ export function BoreholeScene({
             shadow-camera-right={9}
             shadow-camera-top={6}
             shadow-camera-bottom={-6}
-            shadow-bias={-0.0004}
+            /* same tight frustum + VSM bias discipline as the descent rig */
+            shadow-camera-near={4}
+            shadow-camera-far={30}
+            shadow-bias={0.002}
+            shadow-normalBias={0.02}
+            shadow-blur={4}
+            shadow-blurSamples={16}
           />
           <directionalLight position={[-6, 2, -4]} intensity={0.4} color="#33465e" />
           {/* aqua under-glow inside the cutaway slot — a point light so the

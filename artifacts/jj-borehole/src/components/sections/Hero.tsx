@@ -332,6 +332,52 @@ export function Hero() {
           ))}
         </dl>
       </motion.div>
+
+      {/* ---------------- scroll invitation ---------------- */}
+      {/* A right-edge depth rail that lives in the outer gutter — clear of
+          the info strip and the scene panel. It is a real control (jumps to
+          the chapters), not dead decoration, and freezes under reduced
+          motion as a static filled rail. */}
+      <button
+        type="button"
+        onClick={() => go("chapters")}
+        aria-label="Scroll to descend into the borehole chapters"
+        className="group absolute right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-3 rounded-full py-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary/60 lg:flex"
+      >
+        <span className="font-mono text-[0.6rem] uppercase tracking-[0.34em] text-muted-foreground/70 transition-colors duration-300 group-hover:text-foreground [writing-mode:vertical-rl]">
+          Scroll to descend
+        </span>
+        <span aria-hidden="true" className="relative block h-24 w-px bg-white/15">
+          <span
+            className="jj-aqua-bg absolute inset-0 origin-top"
+            style={reduce ? undefined : { animation: "jj-cue-fill 2.4s cubic-bezier(0.16,1,0.3,1) infinite" }}
+          />
+          <svg
+            viewBox="0 0 10 6"
+            className="jj-aqua-text absolute left-1/2 top-0 h-[6px] w-[10px]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            style={reduce ? { transform: "translate(-50%, 44px)" } : { animation: "jj-cue-drop 2.4s cubic-bezier(0.16,1,0.3,1) infinite" }}
+          >
+            <path d="M1 1l4 4 4-4" />
+          </svg>
+        </span>
+      </button>
+      <style>{`
+        @keyframes jj-cue-fill {
+          0% { transform: scaleY(0); opacity: 0; }
+          16% { opacity: 1; }
+          68% { transform: scaleY(1); opacity: 1; }
+          100% { transform: scaleY(1); opacity: 0; }
+        }
+        @keyframes jj-cue-drop {
+          0% { transform: translate(-50%, -8px); opacity: 0; }
+          20% { opacity: 1; }
+          66% { transform: translate(-50%, 90px); opacity: 1; }
+          100% { transform: translate(-50%, 96px); opacity: 0; }
+        }
+      `}</style>
     </section>
   );
 }

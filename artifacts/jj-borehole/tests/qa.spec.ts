@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import sharp from "sharp";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -118,6 +119,32 @@ test.describe("launch gate", () => {
   }) => {
     await page.goto("/", { waitUntil: "networkidle", timeout: 60_000 });
     await expect(page).toHaveTitle(/Coming Soon/i);
+  });
+});
+
+test.describe("3D scene renders", () => {
+  /* The scene once black-screened while tests stayed green (a flat dark
+     frame has no overflow and no console errors) — pixel variance on the
+     hero's scene half is the guard. Desktop only. */
+  test("hero scene canvas carries real content (not a black frame)", async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "desktop framing only");
+    await page.goto(`/${PREVIEW}`, { waitUntil: "networkidle", timeout: 60_000 });
+    await page.waitForTimeout(9_000); // intro camera + first frames
+
+    const shot = await page.screenshot({ type: "png" });
+    /* the scene panel occupies the right half of the 1440×900 hero */
+    const stats = await sharp(shot)
+      .extract({ left: 720, top: 80, width: 700, height: 760 })
+      .stats();
+    const stdev = stats.channels
+      .map((c) => c.stdev)
+      .reduce((a, b) => a + b, 0) / stats.channels.length;
+    expect(
+      stdev,
+      `hero scene half looks flat (stdev ${stdev.toFixed(2)}) — WebGL frame may be black`,
+    ).toBeGreaterThan(8);
   });
 });
 

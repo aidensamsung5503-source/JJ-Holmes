@@ -25,7 +25,10 @@
 /*   dark cable       rough ~0.92   metal 0.00                         */
 /*                                                                     */
 /* Draw-call budget: SurfaceKit adds ~60 main-pass draws (7 of them    */
-/* instanced); 4 large meshes gained castShadow for contact shadows.   */
+/* instanced); the wellhead stack, tank, twin vessels + skid, control-  */
+/* ler, junction box, conduit runs, solar array and plinth cast; ground */
+/* plates, plinth tiers, tank wall/lid and vessel shells receive. The   */
+/* shadow pass runs VSM (see BoreholeScene's Canvas shadows prop).       */
 /* ------------------------------------------------------------------ */
 
 import { useLayoutEffect, useMemo, useRef } from "react";
@@ -599,6 +602,7 @@ export function TankRibs({
       ref={ref}
       args={[RIB_GEO, material, Math.max(1, ys.length)]}
       frustumCulled={false}
+      castShadow
     />
   );
 }
@@ -614,7 +618,7 @@ export function PipeJoint({
   material: THREE.Material;
 }) {
   return (
-    <mesh position={position} scale={[r, r, r]} geometry={JOINT_GEO} material={material} />
+    <mesh position={position} scale={[r, r, r]} geometry={JOINT_GEO} material={material} castShadow />
   );
 }
 
@@ -630,10 +634,10 @@ function LeverValve({
 }) {
   return (
     <group position={position}>
-      <mesh rotation={[0, 0, Math.PI / 2]} material={mats.paintedBlue}>
+      <mesh rotation={[0, 0, Math.PI / 2]} material={mats.paintedBlue} castShadow>
         <cylinderGeometry args={[r, r, 0.07, 14]} />
       </mesh>
-      <mesh position={[0, r * 0.9, 0.055]} rotation={[0.55, 0, 0]} material={mats.paintedDark}>
+      <mesh position={[0, r * 0.9, 0.055]} rotation={[0.55, 0, 0]} material={mats.paintedDark} castShadow>
         <boxGeometry args={[0.02, 0.012, 0.1]} />
       </mesh>
     </group>
@@ -710,19 +714,19 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
       {/* ---------------------------------------------------------- */}
       <group position={[SHAFT_X, 0.05, 0]}>
         {/* casing stub rising out of the collar */}
-        <mesh position={[0, 0.1, 0]} material={hw.steel}>
+        <mesh position={[0, 0.1, 0]} material={hw.steel} castShadow>
           <cylinderGeometry args={[0.1, 0.1, 0.2, 16]} />
         </mesh>
         {/* gasket + sanitary seal flange with bolt ring */}
-        <mesh position={[0, 0.206, 0]} material={hw.gasket}>
+        <mesh position={[0, 0.206, 0]} material={hw.gasket} castShadow>
           <cylinderGeometry args={[0.11, 0.11, 0.01, 20]} />
         </mesh>
-        <mesh position={[0, 0.222, 0]} material={hw.steel}>
+        <mesh position={[0, 0.222, 0]} material={hw.steel} castShadow>
           <cylinderGeometry args={[0.16, 0.16, 0.03, 20]} />
         </mesh>
         <BoltRing at={[0, 0, 0]} y={0.222} radius={0.132} count={6} boltR={0.011} boltH={0.028} material={boltMat} />
         {/* seal cap (domed) with vent + submersible cable exit */}
-        <mesh position={[0, 0.257, 0]} material={hw.steelBright}>
+        <mesh position={[0, 0.257, 0]} material={hw.steelBright} castShadow>
           <cylinderGeometry args={[0.115, 0.115, 0.04, 20]} />
         </mesh>
         <mesh position={[0, 0.286, 0]} material={hw.steelDark}>
@@ -746,15 +750,15 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
         </mesh>
         {/* discharge elbow: seal → +x → +z → down to the main line */}
         <PipeJoint position={[0.115, 0.26, 0]} r={0.058} material={hw.steel} />
-        <mesh position={[0.27, 0.26, 0]} rotation={[0, 0, Math.PI / 2]} material={hw.steel}>
+        <mesh position={[0.27, 0.26, 0]} rotation={[0, 0, Math.PI / 2]} material={hw.steel} castShadow>
           <cylinderGeometry args={[0.048, 0.048, 0.31, 12]} />
         </mesh>
         <PipeJoint position={[0.425, 0.26, 0]} r={0.055} material={hw.steel} />
-        <mesh position={[0.425, 0.26, 0.19]} rotation={[Math.PI / 2, 0, 0]} material={hw.steel}>
+        <mesh position={[0.425, 0.26, 0.19]} rotation={[Math.PI / 2, 0, 0]} material={hw.steel} castShadow>
           <cylinderGeometry args={[0.048, 0.048, 0.42, 12]} />
         </mesh>
         <PipeJoint position={[0.425, 0.26, 0.38]} r={0.055} material={hw.steel} />
-        <mesh position={[0.425, 0.14, 0.38]} material={hw.steel}>
+        <mesh position={[0.425, 0.14, 0.38]} material={hw.steel} castShadow>
           <cylinderGeometry args={[0.048, 0.048, 0.24, 12]} />
         </mesh>
       </group>
@@ -763,20 +767,20 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
       {/* MAIN LINE — wellhead drop → isolating valve → tank gooseneck */}
       {/* ---------------------------------------------------------- */}
       <group>
-        <mesh position={[3.625, 0.07, 0.38]} rotation={[0, 0, Math.PI / 2]} material={hw.pvc}>
+        <mesh position={[3.625, 0.07, 0.38]} rotation={[0, 0, Math.PI / 2]} material={hw.pvc} castShadow>
           <cylinderGeometry args={[0.034, 0.034, 0.55, 12]} />
         </mesh>
         <LeverValve position={[3.64, 0.07, 0.38]} mats={hw} />
         {/* gooseneck: rises past the tank wall and drops into the lid */}
-        <mesh position={[3.86, 0.5, 0.38]} material={hw.pvc}>
+        <mesh position={[3.86, 0.5, 0.38]} material={hw.pvc} castShadow>
           <cylinderGeometry args={[0.034, 0.034, 0.86, 12]} />
         </mesh>
         <PipeJoint position={[3.9, 0.94, 0.38]} r={0.05} material={hw.pvc} />
-        <mesh position={[3.99, 0.94, 0.38]} rotation={[0, 0, Math.PI / 2]} material={hw.pvc}>
+        <mesh position={[3.99, 0.94, 0.38]} rotation={[0, 0, Math.PI / 2]} material={hw.pvc} castShadow>
           <cylinderGeometry args={[0.034, 0.034, 0.18, 12]} />
         </mesh>
         <PipeJoint position={[4.08, 0.94, 0.38]} r={0.05} material={hw.pvc} />
-        <mesh position={[4.08, 0.915, 0.38]} material={hw.pvc}>
+        <mesh position={[4.08, 0.915, 0.38]} material={hw.pvc} castShadow>
           <cylinderGeometry args={[0.034, 0.034, 0.05, 12]} />
         </mesh>
       </group>
@@ -786,16 +790,16 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
       {/* access lid, outlet manifold with isolating valve             */}
       {/* ---------------------------------------------------------- */}
       <group position={[TANK_X, 0.05, 0.3]}>
-        <mesh position={[0, 0.42, 0]} material={hw.poly}>
+        <mesh position={[0, 0.42, 0]} material={hw.poly} castShadow receiveShadow>
           <cylinderGeometry args={[0.42, 0.42, 0.84, 28]} />
         </mesh>
-        <mesh position={[0, 0.85, 0]} material={hw.polyDark}>
+        <mesh position={[0, 0.85, 0]} material={hw.polyDark} castShadow receiveShadow>
           <cylinderGeometry args={[0.44, 0.44, 0.04, 28]} />
         </mesh>
         {/* ribbed wall — reads as roto-moulded storage, not steel */}
         <TankRibs at={[0, 0, 0]} ys={[0.18, 0.34, 0.5, 0.66]} radius={0.424} material={hw.polyDark} />
         {/* access lid */}
-        <mesh position={[0, 0.865, 0]} material={hw.polyDark}>
+        <mesh position={[0, 0.865, 0]} material={hw.polyDark} castShadow receiveShadow>
           <cylinderGeometry args={[0.3, 0.3, 0.05, 24]} />
         </mesh>
         {/* level strip */}
@@ -804,7 +808,7 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
           <meshStandardMaterial color={c.water} emissive={c.water} emissiveIntensity={0.8} />
         </mesh>
         {/* outlet manifold: stub → isolating valve → treatment loop */}
-        <mesh position={[-0.46, 0.06, 0.32]} rotation={[0, 0, Math.PI / 2]} material={hw.pvc}>
+        <mesh position={[-0.46, 0.06, 0.32]} rotation={[0, 0, Math.PI / 2]} material={hw.pvc} castShadow>
           <cylinderGeometry args={[0.03, 0.03, 0.08, 12]} />
         </mesh>
       </group>
@@ -816,25 +820,25 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
       {/* ---------------------------------------------------------- */}
       <group>
         {/* west run at z = 0.62 (bridges the cutaway channel) */}
-        <mesh position={[2.79, 0.11, 0.62]} rotation={[0, 0, Math.PI / 2]} material={hw.pvcDark}>
+        <mesh position={[2.79, 0.11, 0.62]} rotation={[0, 0, Math.PI / 2]} material={hw.pvcDark} castShadow>
           <cylinderGeometry args={[0.03, 0.03, 2.04, 12]} />
         </mesh>
         {/* support bracket at the left plate edge */}
-        <mesh position={[2.45, 0.05, 0.62]} material={hw.iron}>
+        <mesh position={[2.45, 0.05, 0.62]} material={hw.iron} castShadow>
           <boxGeometry args={[0.03, 0.1, 0.05]} />
         </mesh>
         {/* riser into the east vessel */}
         <PipeJoint position={[2.2, 0.11, 0.62]} r={0.04} material={hw.pvcDark} />
-        <mesh position={[2.2, 0.375, 0.62]} material={hw.pvcDark}>
+        <mesh position={[2.2, 0.375, 0.62]} material={hw.pvcDark} castShadow>
           <cylinderGeometry args={[0.03, 0.03, 0.53, 12]} />
         </mesh>
         <PipeJoint position={[2.2, 0.64, 0.62]} r={0.04} material={hw.pvcDark} />
         {/* head bridge manifold between the twin vessels */}
-        <mesh position={[1.99, 0.64, 0.62]} rotation={[0, 0, Math.PI / 2]} material={hw.pvcDark}>
+        <mesh position={[1.99, 0.64, 0.62]} rotation={[0, 0, Math.PI / 2]} material={hw.pvcDark} castShadow>
           <cylinderGeometry args={[0.03, 0.03, 0.42, 12]} />
         </mesh>
         {/* riser out of the west vessel */}
-        <mesh position={[1.78, 0.375, 0.62]} material={hw.pvcDark}>
+        <mesh position={[1.78, 0.375, 0.62]} material={hw.pvcDark} castShadow>
           <cylinderGeometry args={[0.03, 0.03, 0.53, 12]} />
         </mesh>
         <PipeJoint position={[1.78, 0.64, 0.62]} r={0.04} material={hw.pvcDark} />
@@ -842,22 +846,22 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
 
       {/* twin filter vessels — painted steel, clamp bands, skid base */}
       <group position={[1.78, 0, 0.62]}>
-        <mesh position={[0.21, 0.025, 0]} material={hw.iron}>
+        <mesh position={[0.21, 0.025, 0]} material={hw.iron} castShadow receiveShadow>
           <boxGeometry args={[0.66, 0.05, 0.26]} />
         </mesh>
         {[0, 0.42].map((dx, i) => (
           <group key={i} position={[dx, 0, 0]}>
-            <mesh position={[0, 0.3, 0]} material={hw.paintedBlue}>
+            <mesh position={[0, 0.3, 0]} material={hw.paintedBlue} castShadow receiveShadow>
               <cylinderGeometry args={[0.13, 0.13, 0.6, 18]} />
             </mesh>
             {/* clamp band */}
-            <mesh position={[0, 0.3, 0]} rotation={[Math.PI / 2, 0, 0]} material={hw.steelDark}>
+            <mesh position={[0, 0.3, 0]} rotation={[Math.PI / 2, 0, 0]} material={hw.steelDark} castShadow>
               <torusGeometry args={[0.145, 0.013, 10, 26]} />
             </mesh>
-            <mesh position={[0, 0.64, 0]} material={hw.steel}>
+            <mesh position={[0, 0.64, 0]} material={hw.steel} castShadow>
               <cylinderGeometry args={[0.05, 0.05, 0.1, 12]} />
             </mesh>
-            <mesh position={[0, 0.6, 0]} material={hw.steelDark}>
+            <mesh position={[0, 0.6, 0]} material={hw.steelDark} castShadow receiveShadow>
               <cylinderGeometry args={[0.135, 0.135, 0.03, 18]} />
             </mesh>
           </group>
@@ -868,10 +872,10 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
       {/* CONTROL BOX — vents, cable gland; conduit runs west to it    */}
       {/* ---------------------------------------------------------- */}
       <group position={[-0.25, 0, 0.5]}>
-        <mesh position={[0, 0.16, 0]} material={hw.iron}>
+        <mesh position={[0, 0.16, 0]} material={hw.iron} castShadow>
           <boxGeometry args={[0.05, 0.32, 0.05]} />
         </mesh>
-        <mesh position={[0, 0.44, 0]} material={hw.paintedSteel}>
+        <mesh position={[0, 0.44, 0]} material={hw.paintedSteel} castShadow receiveShadow>
           <boxGeometry args={[0.3, 0.38, 0.16]} />
         </mesh>
         <mesh position={[0, 0.44, 0.082]} material={hw.paintedDark}>
@@ -889,24 +893,24 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
           <cylinderGeometry args={[0.014, 0.014, 0.03, 10]} />
         </mesh>
         {/* conduit drop into the slab duct */}
-        <mesh position={[0, 0.155, 0]} material={hw.steelDark}>
+        <mesh position={[0, 0.155, 0]} material={hw.steelDark} castShadow>
           <cylinderGeometry args={[0.014, 0.014, 0.19, 8]} />
         </mesh>
       </group>
 
       {/* junction box on a stake: pump cable in, conduit out west */}
       <group>
-        <mesh position={[1.5, 0.17, 0.53]} material={hw.iron}>
+        <mesh position={[1.5, 0.17, 0.53]} material={hw.iron} castShadow>
           <boxGeometry args={[0.035, 0.34, 0.035]} />
         </mesh>
-        <mesh position={[1.5, 0.28, 0.5]} material={hw.paintedSteel}>
+        <mesh position={[1.5, 0.28, 0.5]} material={hw.paintedSteel} castShadow receiveShadow>
           <boxGeometry args={[0.14, 0.11, 0.08]} />
         </mesh>
         <mesh position={[1.585, 0.28, 0.5]} rotation={[0, 0, Math.PI / 2]} material={hw.iron}>
           <cylinderGeometry args={[0.014, 0.014, 0.03, 10]} />
         </mesh>
         {/* conduit: junction → controller, saddled to the plate */}
-        <mesh position={[0.66, 0.2, 0.5]} rotation={[0, 0, Math.PI / 2]} material={hw.steelDark}>
+        <mesh position={[0.66, 0.2, 0.5]} rotation={[0, 0, Math.PI / 2]} material={hw.steelDark} castShadow>
           <cylinderGeometry args={[0.016, 0.016, 1.53, 8]} />
         </mesh>
         <SpanClips from={[1.2, 0.2, 0.5]} to={[0.2, 0.2, 0.5]} count={3} size={[0.024, 0.032, 0.048]} material={hw.iron} />
@@ -923,14 +927,14 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
       <group position={[-0.7, 0.05, 0.4]}>
         {[-0.5, 0.5].map((x, i) => (
           <group key={i} position={[x, 0, 0]}>
-            <mesh position={[0, 0.18, 0]} material={hw.iron}>
+            <mesh position={[0, 0.18, 0]} material={hw.iron} castShadow>
               <boxGeometry args={[0.04, 0.36, 0.04]} />
             </mesh>
             {/* mounting rail under the module */}
-            <mesh position={[0, 0.402, 0.004]} rotation={[-0.42, 0, 0]} material={hw.steelDark}>
+            <mesh position={[0, 0.402, 0.004]} rotation={[-0.42, 0, 0]} material={hw.steelDark} castShadow>
               <boxGeometry args={[0.74, 0.018, 0.05]} />
             </mesh>
-            <mesh position={[0, 0.42, 0]} rotation={[-0.42, 0, 0]} material={hw.paintedDark}>
+            <mesh position={[0, 0.42, 0]} rotation={[-0.42, 0, 0]} material={hw.paintedDark} castShadow>
               <boxGeometry args={[0.72, 0.02, 0.5]} />
             </mesh>
             <mesh position={[0, 0.435, -0.02]} rotation={[-0.42, 0, 0]} material={solarFaceMat}>
@@ -951,14 +955,14 @@ export function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean
       {/* PLINTH — two-tier concrete with apron + anchor bolts         */}
       {/* ---------------------------------------------------------- */}
       <group position={[SHAFT_X, 0, 0]}>
-        <mesh position={[0, 0.025, 0.1]} material={hw.concrete}>
+        <mesh position={[0, 0.025, 0.1]} material={hw.concrete} castShadow receiveShadow>
           <boxGeometry args={[0.72, 0.05, 0.52]} />
         </mesh>
-        <mesh position={[0, 0.075, 0.08]} material={hw.concreteDark}>
+        <mesh position={[0, 0.075, 0.08]} material={hw.concreteDark} castShadow receiveShadow>
           <boxGeometry args={[0.52, 0.05, 0.36]} />
         </mesh>
         {/* sanitary apron around the casing */}
-        <mesh position={[0, 0.105, 0.08]} material={hw.concreteDark}>
+        <mesh position={[0, 0.105, 0.08]} material={hw.concreteDark} castShadow receiveShadow>
           <cylinderGeometry args={[0.19, 0.19, 0.012, 24]} />
         </mesh>
         <BoltQuad

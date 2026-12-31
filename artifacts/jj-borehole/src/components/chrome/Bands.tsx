@@ -15,8 +15,15 @@ const ITEMS = [
 ];
 
 /**
- * Cantor8-style mono credentials ticker — hairline band, duplicated track,
- * CSS marquee, reduced-motion static.
+ * Cantor8-style mono credentials ticker — duplicated track, CSS marquee,
+ * reduced-motion static.
+ *
+ * Seam treatment: this band sits between the hero (transparent royal dark,
+ * WaterField visible) and the Descent chapter stage (opaque background).
+ * Instead of a hard bordered rectangle it BRIDGES the two — a vertical
+ * gradient that melts from fully transparent into the stage's exact
+ * background colour, with hairlines and item edges that fade out, so
+ * scrolling hero → chapters reads as one continuous surface.
  */
 export function TickerBand() {
   const track = [...ITEMS, ...ITEMS];
@@ -25,11 +32,20 @@ export function TickerBand() {
   return (
     <div
       aria-label="Credentials and equipment partners"
-      className="relative overflow-hidden border-y border-border/70 bg-background/40 py-3 backdrop-blur-sm"
+      className="relative overflow-hidden py-3"
       role="marquee"
     >
+      {/* hero → chapters bridge gradient */}
       <div
-        className={`flex w-max items-center gap-10 pr-10 ${reduce ? "" : "animate-[ticker_46s_linear_infinite]"}`}
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, hsl(var(--background) / 0) 0%, hsl(var(--background) / 0.42) 30%, hsl(var(--background) / 0.88) 62%, hsl(var(--background)) 100%)",
+        }}
+      />
+      <div
+        className={`relative flex w-max items-center gap-10 pr-10 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)] ${reduce ? "" : "animate-[ticker_46s_linear_infinite]"}`}
       >
         {track.map((item, i) => (
           <span
@@ -41,16 +57,22 @@ export function TickerBand() {
           </span>
         ))}
       </div>
-      {/* edge fades */}
+      {/* hairlines that fade at both ends instead of solid borders */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-24"
-        style={{ background: "linear-gradient(90deg, hsl(var(--background)), transparent)" }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-px"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, hsl(var(--border) / 0.5) 16%, hsl(var(--border) / 0.5) 84%, transparent)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-24"
-        style={{ background: "linear-gradient(270deg, hsl(var(--background)), transparent)" }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, hsl(var(--border) / 0.4) 16%, hsl(var(--border) / 0.4) 84%, transparent)",
+        }}
       />
     </div>
   );
