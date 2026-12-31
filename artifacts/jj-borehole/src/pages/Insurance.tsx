@@ -143,12 +143,12 @@ export default function Insurance() {
                     <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
                     {client.status}
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground/60">
+                  <span className="text-xs font-mono text-muted-foreground/70">
                     {client.relationship}
                   </span>
                 </div>
 
-                <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground/60">
+                <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground/70">
                   {client.work}
                 </p>
 
@@ -156,7 +156,7 @@ export default function Insurance() {
                   href={client.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-primary hover:underline"
+                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
                 >
                   Visit {client.name}
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />

@@ -26,7 +26,7 @@ const ROUTES = [
   { path: "/terms", name: "terms", gated: true },
 ];
 
-const SHOT_DIR = resolve(process.cwd(), "test-results", "qa-shots");
+const SHOT_DIR = resolve(process.cwd(), "qa-artifacts");
 mkdirSync(SHOT_DIR, { recursive: true });
 
 /** Collect console errors + uncaught exceptions on a page. */

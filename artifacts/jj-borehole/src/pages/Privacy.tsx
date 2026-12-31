@@ -60,7 +60,7 @@ export default function Privacy() {
             Under POPIA you may request access to, correction of, or deletion of your personal information,
             and object to processing. To exercise these rights, or if you have a complaint, contact our
             information officer at{" "}
-            <a href="mailto:william@jjholmesboreholepumps.co.za" className="text-primary hover:underline">william@jjholmesboreholepumps.co.za</a>. You may
+            <a href="mailto:william@jjholmesboreholepumps.co.za" className="text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">william@jjholmesboreholepumps.co.za</a>. You may
             also lodge a complaint with the Information Regulator (South Africa).
           </p>
 

@@ -57,6 +57,7 @@ Thumbs.db
 # Playwright artifacts
 artifacts/jj-borehole/test-results/
 artifacts/jj-borehole/playwright-report/
+artifacts/jj-borehole/qa-artifacts/
 audit-after.json
 audit-before.json
 verify-shots/
