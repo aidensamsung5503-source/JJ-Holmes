@@ -128,7 +128,7 @@ const waterYFor = (d: number) =>
 /* camera framing — low enough that the strata side faces read */
 /* Hero working angle: nearly head-on down the cutaway slot (slot centre is
    SHAFT_X - 0.6 in world x) so the pump, casing and water read clearly. */
-const CAM_POS: [number, number, number] = [2.75, 0.85, 9.2];
+const CAM_POS: [number, number, number] = [2.75, 0.85, 10.3];
 const CAM_INTRO: [number, number, number] = [8.5, 7.5, 13.5];
 const CAM_FOV = 36;
 const SCENE_SCALE = 0.82;
@@ -330,8 +330,9 @@ function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
         </mesh>
       </group>
 
-      {/* solar array on the left segment */}
-      <group position={[-2.6, 0.05, 0.4]}>
+      {/* solar array on the left segment — kept near the collar so the
+          hero framing catches it */}
+      <group position={[-0.7, 0.05, 0.4]}>
         {[-0.5, 0.5].map((x, i) => (
           <group key={i} position={[x, 0, 0]}>
             {/* posts */}
@@ -380,6 +381,95 @@ function SurfaceKit({ c, gold = false }: { c: SceneColors; gold?: boolean }) {
           <boxGeometry args={[0.005, 0.5, 0.02]} />
           <meshStandardMaterial color={c.water} emissive={c.water} emissiveIntensity={0.8} />
         </mesh>
+        {/* tank tap */}
+        <mesh position={[0.44, 0.12, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.02, 0.02, 0.1, 10]} />
+          <meshStandardMaterial color="#7d8b9c" metalness={0.7} roughness={0.35} />
+        </mesh>
+      </group>
+
+      {/* pump controller / inverter on a stand — conduit drops to the slab
+          and runs to the wellhead (the electrical story, in miniature) */}
+      <group position={[-0.25, 0, 0.5]}>
+        <mesh position={[0, 0.16, 0]}>
+          <boxGeometry args={[0.05, 0.32, 0.05]} />
+          <meshStandardMaterial color="#39465a" metalness={0.4} roughness={0.6} />
+        </mesh>
+        <mesh position={[0, 0.44, 0]}>
+          <boxGeometry args={[0.3, 0.38, 0.16]} />
+          <meshStandardMaterial color="#68758a" metalness={0.45} roughness={0.5} />
+        </mesh>
+        <mesh position={[0, 0.44, 0.082]}>
+          <boxGeometry args={[0.24, 0.26, 0.005]} />
+          <meshStandardMaterial color="#46536a" metalness={0.3} roughness={0.4} />
+        </mesh>
+        {/* status LED */}
+        <mesh position={[0.08, 0.56, 0.085]}>
+          <sphereGeometry args={[0.012, 8, 8]} />
+          <meshBasicMaterial color="#5fe6f8" />
+        </mesh>
+        {/* conduit: box -> slab -> wellhead */}
+        <mesh position={[0, 0.06, 0]}>
+          <cylinderGeometry args={[0.014, 0.014, 0.28, 8]} />
+          <meshStandardMaterial color="#39465a" metalness={0.4} roughness={0.6} />
+        </mesh>
+      </group>
+
+      {/* filtration train — two pressure vessels with valve heads, fed by
+          the ground pipe run between wellhead and tank */}
+      <group position={[1.78, 0, 0.38]}>
+        {[0, 0.42].map((dx, i) => (
+          <group key={i} position={[dx, 0, 0]}>
+            <mesh position={[0, 0.3, 0]}>
+              <cylinderGeometry args={[0.13, 0.13, 0.6, 18]} />
+              <meshStandardMaterial color="#2e6fae" metalness={0.35} roughness={0.45} />
+            </mesh>
+            <mesh position={[0, 0.64, 0]}>
+              <cylinderGeometry args={[0.05, 0.05, 0.1, 12]} />
+              <meshStandardMaterial color="#8b96a3" metalness={0.7} roughness={0.3} />
+            </mesh>
+            <mesh position={[0, 0.6, 0]}>
+              <cylinderGeometry args={[0.135, 0.135, 0.03, 18]} />
+              <meshStandardMaterial color="#5d6b7c" metalness={0.5} roughness={0.4} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+
+      {/* ground pipe run: wellhead -> filtration -> tank, with riser elbows */}
+      <group position={[0, 0.07, 0.38]}>
+        <mesh position={[2.4, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.032, 0.032, 1.5, 10]} />
+          <meshStandardMaterial color="#3f7fb5" metalness={0.3} roughness={0.45} />
+        </mesh>
+        <mesh position={[4.35, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.032, 0.032, 2.35, 10]} />
+          <meshStandardMaterial color="#3f7fb5" metalness={0.3} roughness={0.45} />
+        </mesh>
+        {/* riser elbows up to the tank inlet */}
+        <mesh position={[4.35, 0.16, 0]}>
+          <cylinderGeometry args={[0.032, 0.032, 0.34, 10]} />
+          <meshStandardMaterial color="#3f7fb5" metalness={0.3} roughness={0.45} />
+        </mesh>
+      </group>
+
+      {/* concrete plinth + anchor bolts under the wellhead */}
+      <group position={[SHAFT_X, 0, 0]}>
+        <mesh position={[0, 0.025, 0.1]}>
+          <boxGeometry args={[0.72, 0.05, 0.52]} />
+          <meshStandardMaterial color="#8d97a5" metalness={0.1} roughness={0.85} />
+        </mesh>
+        {[
+          [-0.28, -0.12],
+          [0.28, -0.12],
+          [-0.28, 0.3],
+          [0.28, 0.3],
+        ].map(([bx, bz], i) => (
+          <mesh key={i} position={[bx, 0.06, bz]}>
+            <cylinderGeometry args={[0.014, 0.014, 0.03, 8]} />
+            <meshStandardMaterial color={c.goldBright} metalness={0.8} roughness={0.35} />
+          </mesh>
+        ))}
       </group>
     </group>
   );
@@ -447,6 +537,33 @@ function BoreholeShaft({
         <cylinderGeometry args={[0.01, 0.01, 1.6, 6]} />
         <meshStandardMaterial color="#11161f" roughness={0.9} />
       </mesh>
+      {/* steel casing — visible inside the slot, above the water line */}
+      <mesh position={[0, SHAFT_CENTER_Y + 0.15, 0]}>
+        <cylinderGeometry args={[0.27, 0.27, SHAFT_H * 0.55, 24, 1, true]} />
+        <meshStandardMaterial
+          color="#5d6b7c"
+          metalness={0.65}
+          roughness={0.42}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+      {/* centraliser rings — real borehole anatomy */}
+      {[-0.45, -1.35, -2.25].map((y, i) => (
+        <mesh key={i} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.245, 0.014, 8, 26]} />
+          <meshStandardMaterial color="#7d8b9c" metalness={0.7} roughness={0.4} />
+        </mesh>
+      ))}
+      {/* rising main: water travels up the blue PVC column beside the cable */}
+      <mesh position={[0.06, -0.875, 0]}>
+        <cylinderGeometry args={[0.034, 0.034, 2.25, 12]} />
+        <meshStandardMaterial color="#3f7fb5" metalness={0.3} roughness={0.45} />
+      </mesh>
+      {/* pump power cable, strapped alongside */}
+      <mesh position={[-0.07, -0.875, 0]}>
+        <cylinderGeometry args={[0.012, 0.012, 2.25, 8]} />
+        <meshStandardMaterial color="#11161f" roughness={0.9} />
+      </mesh>
       {/* submersible pump (procedural by default; small GLB slot available) */}
       <group ref={pumpRef} position={[0, -2.0, 0]}>
         <PumpMesh url={pumpUrl} gold={gold} c={c} />
@@ -485,6 +602,22 @@ function ProceduralPump({ gold, c }: { gold: boolean; c: SceneColors }) {
           emissive="#22344e"
           emissiveIntensity={0.4}
         />
+      </mesh>
+      {/* screened intake bands — where the water enters */}
+      {[-0.24, -0.34].map((y, i) => (
+        <mesh key={i} position={[0, y, 0]}>
+          <cylinderGeometry args={[0.152, 0.152, 0.035, 20]} />
+          <meshStandardMaterial color="#22303f" metalness={0.5} roughness={0.5} emissive="#0f2f42" emissiveIntensity={0.7} />
+        </mesh>
+      ))}
+      {/* motor section below the wet end */}
+      <mesh position={[0, -0.34, 0]}>
+        <cylinderGeometry args={[0.145, 0.145, 0.22, 20]} />
+        <meshStandardMaterial color="#2f3a4a" metalness={0.65} roughness={0.4} />
+      </mesh>
+      <mesh position={[0, -0.47, 0]}>
+        <coneGeometry args={[0.09, 0.09, 16]} />
+        <meshStandardMaterial color="#26303c" metalness={0.6} roughness={0.45} />
       </mesh>
       {/* gold motor bands — hardware accent */}
       {gold ? (
