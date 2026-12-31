@@ -172,6 +172,36 @@ export default function Insurance() {
           to identify our working relationships with them.
         </p>
 
+        {/* claims workflow — the process behind every claim we handle */}
+        <div className="mt-16">
+          <p className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.17em] text-secondary">
+            <span className="h-px w-8 bg-secondary/50" aria-hidden="true" />
+            How a claim runs
+          </p>
+          <h2 className="mt-4 font-display text-[1.7rem] font-bold tracking-tight text-foreground sm:text-[2.1rem]">
+            Six steps, fully documented.
+          </h2>
+          <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["01", "Notification", "Claim details received from the insurer, loss adjuster or property owner — scope confirmed on the first call."],
+              ["02", "Site assessment", "Borehole and pump inspected on site; access, safety and water-loss severity recorded."],
+              ["03", "Inspection & testing", "Yield testing and pump diagnostics — the measured evidence a settlement needs."],
+              ["04", "Technical quotation", "Written scope with the test data attached: borehole log, pump curve, yield certificate."],
+              ["05", "Repairs or reinstatement", "Pump supply, reinstatement or drilling executed with SABS-certified materials."],
+              ["06", "Completion documentation", "Handover pack closes the claim: as-built log, test certificates, warranty."],
+            ].map(([num, title, body]) => (
+              <li key={num} className="bg-card p-5 sm:p-6">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[0.7rem] tracking-[0.1em] text-secondary">{num}</span>
+                  <span className="jj-aqua-dot h-1 w-1 rounded-full" aria-hidden="true" />
+                </div>
+                <h3 className="mt-3 font-display text-base font-bold text-foreground">{title}</h3>
+                <p className="mt-2 text-[0.875rem] leading-relaxed text-muted-foreground">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
         <div className="mt-14 border-t border-border pt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground font-mono leading-relaxed max-w-md">
             Insurance claim work includes borehole reinstatement after collapse,

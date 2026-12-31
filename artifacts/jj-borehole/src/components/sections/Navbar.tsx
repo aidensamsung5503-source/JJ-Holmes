@@ -15,7 +15,7 @@ const navLinks = [
 
 const resourceLinks = [
   { name: "Pump configurator", href: "/configurator", page: true },
-  { name: "Technical journal", href: "/journal/borehole-yield-testing", page: true },
+  { name: "Technical journal", href: "/journal", page: true },
 ];
 
 function scrollTo(id: string) {
