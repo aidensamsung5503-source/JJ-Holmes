@@ -150,11 +150,13 @@ export function Descent() {
       },
     });
     /* captions: in -> hold -> out across their beat windows
-       (beat 1 lands as the hero glide completes at p ≈ 0.12) */
+       (beat 1 lands as the hero glide completes at p ≈ 0.12; beat 3 sits
+       earlier so it is fully readable before the release, then exits
+       gently as the melt into BrandMoment begins) */
     const windows = [
       [0.05, 0.13, 0.3, 0.38],
       [0.41, 0.48, 0.66, 0.73],
-      [0.77, 0.85, 1.0, 1.0],
+      [0.7, 0.78, 0.94, 1.0],
     ];
     hudRefs.current.forEach((el, i) => {
       if (!el) return;
