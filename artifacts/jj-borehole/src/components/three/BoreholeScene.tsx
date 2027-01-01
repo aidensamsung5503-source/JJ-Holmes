@@ -1002,12 +1002,11 @@ function Annotations({ depth, reduced, c, gold = false }: AnimProps & { c: Scene
                 style={{
                   transform: n.align === "right" ? "translateX(-115%)" : "translateX(15%)",
                   whiteSpace: "nowrap",
-                  padding: "3px 8px",
-                  borderRadius: 5,
-                  border: "1px solid rgba(47,191,159,0.35)",
-                  background: "rgba(10,16,24,0.78)",
-                  backdropFilter: "blur(3px)",
-                  animationDelay: `${i * 0.12}s`,
+                  /* floating HUD label — no card box: pure mono text with a
+                     soft dark halo for legibility over rock + a whisper of
+                     aqua bloom so it reads as part of the scene, not a chip */
+                  textShadow:
+                    "0 1px 10px rgba(4,8,14,0.92), 0 0 16px rgba(87,216,234,0.22)",
                 }}
               >
                 <span
@@ -1056,7 +1055,8 @@ function Scene({
   gold = false,
   pumpUrl,
   depthRef,
-}: AnimProps & { c: SceneColors; gold?: boolean; pumpUrl?: string; depthRef?: { current: number } }) {
+  hero = false,
+}: AnimProps & { c: SceneColors; gold?: boolean; pumpUrl?: string; depthRef?: { current: number }; hero?: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
 
   useFrame(({ clock }) => {
@@ -1068,7 +1068,14 @@ function Scene({
   });
 
   return (
-    <group ref={groupRef} position={[-0.6, 0, 0]} scale={SCENE_SCALE}>
+    <group
+      ref={groupRef}
+      position={[-0.6, 0, 0]}
+      /* hero inspector: a whisper of extra scale so the outer slab faces
+         reach into the edge-melt bands (vignette + mask) and dissolve —
+         descent/other consumers keep the raw SCENE_SCALE */
+      scale={hero ? SCENE_SCALE * 1.05 : SCENE_SCALE}
+    >
       <Strata c={c} gold={gold} />
       <SurfaceKit c={c} gold={gold} />
       <BoreholeShaft reduced={reduced} c={c} gold={gold} pumpUrl={pumpUrl} />
@@ -1454,7 +1461,10 @@ export function BoreholeScene({
         attach="fog"
         args={
           cinematic
-            ? ["#080811", 13, 32] /* melt into the Royal page background */
+            ? /* melt into the Royal page background (#080811): fog starts
+                 close enough to wash the outer slab faces the CSS mask
+                 dissolves, so no silhouette reads as "cut off" */
+              ["#080811", 6, 22]
             : ["#0e1621", 18, 38]
         }
       />
@@ -1508,7 +1518,7 @@ export function BoreholeScene({
           <directionalLight position={[-2, 1.2, 10]} intensity={0.9} color="#7e93ac" />
         </>
       )}
-      <Scene depth={effDepth} reduced={reduced} c={c} gold={gold} pumpUrl={pumpUrl} depthRef={depthRef} />
+      <Scene depth={effDepth} reduced={reduced} c={c} gold={gold} pumpUrl={pumpUrl} depthRef={depthRef} hero={cinematic && !descent} />
       {descent ? (
         <DescentCamera progress={progress} progressRef={progressRef} reduced={reduced} />
       ) : (

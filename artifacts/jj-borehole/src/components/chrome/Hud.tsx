@@ -31,13 +31,13 @@ export function HudLabels() {
     window.addEventListener("resize", onScroll);
 
     /* fade the chips out over the footer, the hero info strip and the
-       descent chapters (the stage's own copy occupies the bottom-left,
+       field film (the film's own caption strip occupies the bottom-left,
        where these chips live) */
     let observer: IntersectionObserver | null = null;
-    const targets = ["contact", "home", "chapters"].map((id) => document.getElementById(id)).filter(Boolean);
+    const targets = ["contact", "home", "film"].map((id) => document.getElementById(id)).filter(Boolean);
     /* coverage must be remembered per target: entries only carry targets
-       whose state changed, so a [home:false] batch mid-chapter must not
-       un-hide the chips while chapters is still on screen. */
+       whose state changed, so a [home:false] batch mid-film must not
+       un-hide the chips while film is still on screen. */
     const coveredById = new Map<Element, boolean>();
     if (targets.length && "IntersectionObserver" in window) {
       observer = new IntersectionObserver(

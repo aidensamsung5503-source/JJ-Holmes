@@ -117,56 +117,41 @@ function HeroScenePanel({ entered }: { entered: boolean }) {
   }, []);
 
   if (!ok3D) {
-    /* static fallback — the real system diagram, framed like the 3D panel.
-        The labelled diagram must never be cropped: contain, centred. */
+    /* static fallback — the real system diagram, floating on the page like
+        the 3D panel (same edge-dissolve mask, no plate). The labelled
+        diagram must never be cropped: contain, centred. */
     return (
-      <figure className="group relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-white/12 via-white/5 to-cyan-300/10 p-px shadow-[0_36px_80px_-36px_rgba(0,10,30,0.7)]">
-        <img
-          src={`${base}images/full-borehole-setup.jpg`}
-          alt="Borehole cross-section: solar array, controller, wellhead, filtration and tank above ground; casing, submersible pump and aquifer below"
-          width={1600}
-          height={654}
-          loading="lazy"
-          decoding="async"
-          className="max-h-full w-full object-contain"
-        />
-        <CornerTicks />
+      /* Static fallback blends the same way: no plate, no border — the
+         diagram's edges dissolve into the page via the shared mask on the
+         panel plus an image-scoped melt (.jj-hero-fallback) since the
+         contained image floats mid-panel, inside the mask's opaque zone.
+         The labelled diagram must never be cropped: contain, centred. */
+      <figure className="jj-hero-blend group relative flex h-full w-full items-center justify-center overflow-hidden">
+        <div className="jj-hero-fallback relative">
+          <img
+            src={`${base}images/full-borehole-setup.jpg`}
+            alt="Borehole cross-section: solar array, controller, wellhead, filtration and tank above ground; casing, submersible pump and aquifer below"
+            width={1600}
+            height={654}
+            loading="lazy"
+            decoding="async"
+            className="block max-h-full w-full object-contain"
+          />
+        </div>
       </figure>
     );
   }
 
+  /* Frameless mount: the alpha WebGL canvas composites straight onto the
+     page — no plate, no border, no card shadow, no corner ticks. The scene
+     dissolves at its edges via the .jj-hero-blend mask (hero-blend.css)
+     plus the cinematic fog in BoreholeScene (#080811 = page background). */
   return (
-    <div
-      ref={ref}
-      className="relative h-full w-full overflow-hidden rounded-2xl bg-gradient-to-br from-white/12 via-white/5 to-cyan-300/10 p-px shadow-[0_36px_80px_-36px_rgba(0,10,30,0.7)]"
-    >
-      <div className="relative h-full w-full overflow-hidden rounded-[15px] bg-[hsl(240_34%_6%)]">
-        <Suspense fallback={null}>
-          <BoreholeScene mode="inspector" gold active={entered && visible} />
-        </Suspense>
-        {/* soft inner vignette so the canvas melts into the frame */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(120% 90% at 50% 40%, transparent 55%, hsl(240 34% 5% / 0.55) 100%)",
-          }}
-        />
-        <CornerTicks />
-      </div>
+    <div ref={ref} className="jj-hero-blend relative h-full w-full overflow-hidden">
+      <Suspense fallback={null}>
+        <BoreholeScene mode="inspector" gold active={entered && visible} />
+      </Suspense>
     </div>
-  );
-}
-
-function CornerTicks() {
-  return (
-    <>
-      <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 z-10 h-5 w-5 border-l border-t border-white/35" />
-      <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 z-10 h-5 w-5 border-r border-t border-white/35" />
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-b border-l border-white/35" />
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 z-10 h-5 w-5 border-b border-r border-white/35" />
-    </>
   );
 }
 
@@ -336,16 +321,16 @@ export function Hero() {
       {/* ---------------- scroll invitation ---------------- */}
       {/* A right-edge depth rail that lives in the outer gutter — clear of
           the info strip and the scene panel. It is a real control (jumps to
-          the chapters), not dead decoration, and freezes under reduced
+          the film section), not dead decoration, and freezes under reduced
           motion as a static filled rail. */}
       <button
         type="button"
-        onClick={() => go("chapters")}
-        aria-label="Scroll to descend into the borehole chapters"
+        onClick={() => go("film")}
+        aria-label="Scroll to explore"
         className="group absolute right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-3 rounded-full py-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary/60 lg:flex"
       >
         <span className="font-mono text-[0.6rem] uppercase tracking-[0.34em] text-muted-foreground/70 transition-colors duration-300 group-hover:text-foreground [writing-mode:vertical-rl]">
-          Scroll to descend
+          Scroll
         </span>
         <span aria-hidden="true" className="relative block h-24 w-px bg-white/15">
           <span

@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { Descent } from "@/components/sections/Descent";
+import { FilmBreak } from "@/components/sections/FilmBreak";
 import { BrandMoment } from "@/components/sections/BrandMoment";
 import { HudLabels } from "@/components/chrome/Hud";
 import { TickerBand, PhotoBand } from "@/components/chrome/Bands";
@@ -27,7 +27,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <TickerBand />
-      <Descent />
+      <FilmBreak />
       <BrandMoment />
       <Stats />
       <Services />

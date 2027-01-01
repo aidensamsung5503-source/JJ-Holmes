@@ -1,0 +1,64 @@
+/* hero-blend.css — the hero's right-hand scene floats on the page.
+   The plate/border/corner-tick framing was removed in Hero.tsx; what
+   remains is an alpha-matte edge dissolve: two linear-gradient mask
+   layers (horizontal + vertical) intersected, so all four edges of the
+   scene fade to transparent over ~9% of the panel size. Combined with
+   the cinematic fog (#080811 = the page background) in BoreholeScene,
+   the WebGL scene melts into the page — no hard canvas edge, no
+   rectangle ghost, no clipped glow. The static reduced-motion/no-WebGL
+   fallback carries the same class, so it blends identically.
+
+   Chromium supports the standard mask longhands (mask-image /
+   mask-composite: intersect) since M120; the -webkit- pair is kept as a
+   fallback for older Blink. Imported from main.tsx AFTER glass.css —
+   this file owns the hero blend; glass.css is never touched. */
+
+.jj-hero-blend {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-composite: intersect;
+  /* stacking context so the ::after melt layers cleanly above the canvas */
+  position: relative;
+}
+
+/* Edge melt — a page-colour wash that ramps in from each edge (deeper at
+   the bottom, where the block silhouette sits closest to the boundary).
+   This pulls the scene's own geometry (lit slab faces, the shelf edge)
+   toward the page tone *inside* the opaque mask zone — fog handles depth,
+   this handles the frame. It paints above the WebGL canvas (z-index: 1)
+   but below the drei Html HUD labels (inline z-index 20-40), and it is
+   itself dissolved by the mask at the outermost band, so neither the
+   wash nor the canvas can ever draw a rectangle. */
+.jj-hero-blend::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, hsl(240 34% 5%) 0%, transparent 20%, transparent 80%, hsl(240 34% 5%) 100%),
+    linear-gradient(to bottom, hsl(240 34% 5%) 0%, transparent 16%, transparent 67%, hsl(240 34% 5%) 100%);
+}
+
+/* Static-fallback melt — the contained diagram floats mid-panel (inside
+   the panel mask's opaque zone), so its own edges get the same treatment
+   scoped to the image box: a gentle page-colour seat-in plus edge ramps.
+   Labels sit ≥16% inside the diagram, so the wash never touches type. */
+.jj-hero-fallback::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(hsl(240 34% 5% / 0.3), hsl(240 34% 5% / 0.3)),
+    linear-gradient(to bottom, hsl(240 34% 5%) 0%, transparent 16%, transparent 78%, hsl(240 34% 5%) 100%),
+    linear-gradient(to right, hsl(240 34% 5%) 0%, transparent 12%, transparent 88%, hsl(240 34% 5%) 100%);
+}
+
+
