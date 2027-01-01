@@ -1,6 +1,7 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, prefersReducedMotion } from "@/lib/smooth-scroll";
+import "@/styles/stamps.css";
 
 interface SectionHeadingProps {
   eyebrow: string;
@@ -10,7 +11,14 @@ interface SectionHeadingProps {
   className?: string;
   /** oversized outlined section number rendered behind the heading */
   numeral?: string;
+  /** decorative dossier stamp — must REPEAT a claim already stated in
+      this section's own copy (never the sole carrier); aria-hidden */
+  stamp?: string;
 }
+
+/* per-stamp resting tilt, keyed off the label so the same stamp always
+   lands at the same angle (dossier consistency); family −4°…−7° */
+const STAMP_TILTS = ["-5.5deg", "-4.5deg", "-6.5deg"] as const;
 
 /* Wrap every text word in an inline-block span so each can focus
    (blur -> sharp) individually — the Planes headline move, applied
@@ -54,9 +62,39 @@ export function SectionHeading({
   align = "left",
   className = "",
   numeral,
+  stamp,
 }: SectionHeadingProps) {
   const centered = align === "center";
   const root = useRef<HTMLDivElement>(null);
+  const stampRef = useRef<HTMLSpanElement>(null);
+  const stampTilt = stamp ? STAMP_TILTS[stamp.length % STAMP_TILTS.length] : "-5deg";
+
+  /* Dossier stamp: thumps in ONCE when the heading reaches the same
+     "top 85%" entrance line the GSAP timeline uses. IntersectionObserver
+     (not ScrollTrigger) so the stamp is independent of the heading
+     animation; unobserved after the first hit — no re-trigger.
+     Reduced motion is handled entirely in stamps.css (static, visible). */
+  useEffect(() => {
+    if (!stamp) return;
+    const stampEl = stampRef.current;
+    const triggerEl = root.current;
+    if (!stampEl || !triggerEl) return;
+    if (!("IntersectionObserver" in window)) {
+      stampEl.classList.add("is-stamped");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          stampEl.classList.add("is-stamped");
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -15% 0px", threshold: 0 },
+    );
+    io.observe(triggerEl);
+    return () => io.disconnect();
+  }, [stamp]);
 
   useGSAP(
     () => {
@@ -130,6 +168,17 @@ export function SectionHeading({
           className="ghost-numeral absolute -top-[3.2rem] left-0 text-[7rem] sm:-top-[4.5rem] sm:text-[10rem] lg:-top-[5.5rem] lg:text-[12rem]"
         >
           {numeral}
+        </span>
+      ) : null}
+      {stamp ? (
+        <span
+          ref={stampRef}
+          data-stamp
+          aria-hidden="true"
+          className="dossier-stamp font-mono"
+          style={{ "--stamp-rot": stampTilt } as React.CSSProperties}
+        >
+          {stamp}
         </span>
       ) : null}
       <div className="relative">

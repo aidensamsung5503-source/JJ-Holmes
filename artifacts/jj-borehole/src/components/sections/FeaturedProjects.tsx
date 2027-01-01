@@ -7,6 +7,7 @@ import { SectionHeading } from "./SectionHeading";
 import { scrollToId, gsap, prefersReducedMotion } from "@/lib/smooth-scroll";
 import { workPhotos } from "@/lib/work-photos";
 import { useGSAP } from "@gsap/react";
+import "@/styles/dossier.css";
 
 const base = import.meta.env.BASE_URL;
 
@@ -58,7 +59,7 @@ const projects: Project[] = [
     date: "Dec 2026",
     footerRight: "Handover walkthrough done",
     image: `${base}images/work/booster-line.jpg`,
-    alt: "Booster pump with pressure controller, blue filter housing and copper manifold",
+    alt: "Booster pump with pressure controller and gauge, blue filter housing and copper manifold feeding black distribution piping",
     focal: "50% 38%",
     span: "lg:col-span-7",
     aspect: "aspect-[4/3]",
@@ -79,7 +80,7 @@ const projects: Project[] = [
     date: "Dec 2026",
     footerRight: "Protection-first install",
     image: `${base}images/work/iprotect-db.jpg`,
-    alt: "iPROTECT controller and distribution board mounted on a wall above blue pipework",
+    alt: "Wall-mounted iPROTECT pump-protection controller and distribution board on one wall, above blue and grey pipework",
     focal: "50% 30%",
     span: "lg:col-span-5",
     aspect: "aspect-[5/6]",
@@ -121,7 +122,7 @@ const projects: Project[] = [
     date: "Dec 2026",
     footerRight: "Trench routed clean",
     image: `${base}images/work/tank-tower.jpg`,
-    alt: "Elevated steel tank stand carrying a green storage tank with a fresh pipework trench",
+    alt: "Elevated steel tank stand carrying a green storage tank, with a fresh pipework trench across the lawn",
     focal: "50% 32%",
     span: "lg:col-span-7",
     aspect: "aspect-[4/3]",
@@ -134,11 +135,11 @@ function BeforeAfter({ aspect = "aspect-[16/10]" }: { aspect?: string }) {
   const [pos, setPos] = useState(55);
   const before = {
     src: `${base}images/work/platform-formwork.jpg`,
-    alt: "Slab formwork with rebar mesh prepared for the tank platform",
+    alt: "Slab formwork with rebar mesh and spacers prepared for the tank platform",
   };
   const after = {
     src: `${base}images/work/tanks-passage.jpg`,
-    alt: "Tanks and treatment vessels set on the finished platform",
+    alt: "Two storage tanks and a bank of blue treatment vessels set on the finished platform, booster pump at the foreground",
     focal: "50% 55%",
   };
   return (
@@ -164,11 +165,14 @@ function BeforeAfter({ aspect = "aspect-[16/10]" }: { aspect?: string }) {
         className="absolute inset-y-0 w-0.5 bg-white/80"
         style={{ left: `${pos}%` }}
       />
+      {/* Short labels on small screens so the two chips never overlap. */}
       <span className="absolute left-4 top-4 rounded-full bg-black/55 px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-white backdrop-blur-sm">
-        Before · slab + formwork
+        <span className="sm:hidden">Before</span>
+        <span className="hidden sm:inline">Before · slab + formwork</span>
       </span>
       <span className="absolute right-4 top-4 rounded-full bg-black/55 px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-white backdrop-blur-sm">
-        After · tanks + treatment
+        <span className="sm:hidden">After</span>
+        <span className="hidden sm:inline">After · tanks + treatment</span>
       </span>
       <input
         type="range"
@@ -215,6 +219,37 @@ export function FeaturedProjects() {
       window.removeEventListener("resize", syncArrows);
     };
   }, [syncArrows]);
+
+  /* ---- darkroom develop (dossier.css) ----
+     Field photos sit unexposed (grayscale + slight brightness dip) until
+     ~20% of the frame enters the viewport; then they develop to full
+     colour over 700ms — once, never re-triggered. The before/after
+     slider is excluded (it must stay truthful) and the lightbox portal
+     image is a separate element, so it always renders full colour. */
+  useEffect(() => {
+    const section = root.current;
+    if (!section) return;
+    const prints = Array.from(section.querySelectorAll<HTMLElement>("[data-develop]"));
+    if (!prints.length) return;
+
+    if (prefersReducedMotion()) {
+      prints.forEach((el) => el.classList.add("is-developed"));
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-developed");
+          io.unobserve(entry.target); // once: true — no re-trigger
+        }
+      },
+      { threshold: 0.2 },
+    );
+    prints.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   const scrollRail = (dir: 1 | -1) => {
     const rail = railRef.current;
@@ -375,7 +410,7 @@ export function FeaturedProjects() {
               data-card
               className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card will-change-transform ${project.span}`}
             >
-              <div className={`relative overflow-hidden ${project.aspect}`}>
+              <div data-develop className={`relative overflow-hidden ${project.aspect}`}>
                 <img
                   src={project.image}
                   alt={project.alt}
@@ -509,6 +544,7 @@ export function FeaturedProjects() {
                 key={photo.src}
                 type="button"
                 data-strip-tile
+                data-develop
                 onClick={(e) => {
                   openerRef.current = e.currentTarget;
                   setOpen(i);
@@ -531,11 +567,11 @@ export function FeaturedProjects() {
                 </picture>
                 <span
                   aria-hidden="true"
-                  className="absolute left-2.5 top-2.5 rounded-full bg-black/55 px-2 py-0.5 font-mono text-[0.62rem] tracking-[0.12em] text-white/90 backdrop-blur-sm"
+                  className="absolute left-2.5 top-2.5 z-[2] rounded-full bg-black/55 px-2 py-0.5 font-mono text-[0.62rem] tracking-[0.12em] text-white/90 backdrop-blur-sm"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-3 pt-10 text-left font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.85)] opacity-0 transition duration-300 group-hover:opacity-100">
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] bg-gradient-to-t from-black/90 via-black/50 to-transparent p-3 pt-10 text-left font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.85)] opacity-0 transition duration-300 group-hover:opacity-100">
                   {photo.caption}
                 </span>
               </button>

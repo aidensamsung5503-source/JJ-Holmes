@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/Hero";
 import { FilmBreak } from "@/components/sections/FilmBreak";
 import { BrandMoment } from "@/components/sections/BrandMoment";
 import { HudLabels } from "@/components/chrome/Hud";
+import { TelemetryRail } from "@/components/chrome/TelemetryRail";
 import { TickerBand, PhotoBand } from "@/components/chrome/Bands";
 import { Stats } from "@/components/sections/Stats";
 import { Services } from "@/components/sections/Services";
@@ -24,6 +25,7 @@ export default function Home() {
       <WaterField />
       <div className="grain-overlay" aria-hidden="true" />
       <HudLabels />
+      <TelemetryRail />
       <Navbar />
       <Hero />
       <TickerBand />

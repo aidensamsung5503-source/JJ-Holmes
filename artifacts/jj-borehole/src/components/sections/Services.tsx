@@ -149,6 +149,7 @@ export function Services() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
             numeral="01"
+            stamp="SABS 10299"
             eyebrow="Core disciplines"
             title={
               <span id="services-heading">

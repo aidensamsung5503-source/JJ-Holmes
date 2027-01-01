@@ -58,6 +58,7 @@ export function Faq() {
           <div>
             <SectionHeading
               numeral="05"
+              stamp="SABS 10299"
               eyebrow="Technical FAQ"
               title={<span id="faq-heading">Straight answers, before you spend.</span>}
               description="The questions we are asked most often on site. If yours is not here, call and speak to an engineer — not a call centre."

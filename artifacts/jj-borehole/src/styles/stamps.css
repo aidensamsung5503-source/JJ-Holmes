@@ -1,0 +1,132 @@
+/* ==================================================================
+   stamps.css — dossier rubber stamps (SectionHeading `stamp` prop).
+
+   A rotated mono label that THUMPS in once, like an inspector's stamp
+   coming down on a field docket. Decorative only (aria-hidden): every
+   stamp REPEATS a claim that already exists in the section's own copy
+   (owner-verified facts: SABS 10299 / DWS registered — see AGENTS.md §1).
+
+   Layout-safe by construction: absolutely positioned over the heading's
+   top-right margin, transform/opacity motion only — zero reflow when
+   it appears.
+
+   Palette: the existing aqua accent (data/verification role) on the
+   existing midnight field. No new colours.
+   ================================================================== */
+
+.dossier-stamp {
+  /* resting rotation per stamp — set inline from SectionHeading,
+     kept inside the -4deg to -7deg dossier family */
+  --stamp-rot: -5deg;
+
+  position: absolute;
+  /* sits across the margin band ABOVE the title line: clear of the
+     eyebrow text (which is short) and of the title's first line */
+  top: -1.75rem;
+  right: 0;
+  z-index: 2;
+
+  display: inline-block;
+  padding: 0.42rem 0.78rem 0.36rem;
+
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  /* ink: aqua, slightly translucent like real stamp ink on the page */
+  color: hsl(187 85% 68% / 0.94);
+  text-shadow: 0 0 1.5px hsl(var(--accent-aqua) / 0.3);
+
+  border: 1.5px solid hsl(var(--accent-aqua) / 0.72);
+  border-radius: 3px;
+
+  /* a whisper of ink pad behind the glyphs so it holds on the field */
+  background: hsl(240 45% 8% / 0.42);
+  box-shadow: 0 0 14px hsl(var(--accent-aqua) / 0.12);
+
+  pointer-events: none;
+  user-select: none;
+
+  /* pre-reveal state — the thump lands from slightly larger + less
+     tilted, then settles (transform/opacity ONLY, 350ms ease-out) */
+  opacity: 0;
+  transform: rotate(calc(var(--stamp-rot) + 2.2deg)) scale(1.15);
+  transform-origin: 62% 40%;
+  will-change: transform, opacity;
+}
+
+/* inner ring — the classic double-struck stamp border, very slightly
+   mis-registered like a hand-pressed stamp */
+.dossier-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 2px 2.5px 2.5px 2px;
+  border: 1px solid hsl(var(--accent-aqua) / 0.32);
+  border-radius: 1.5px;
+  pointer-events: none;
+}
+
+/* ink tooth — the site's grain texture, localised to the stamp face */
+.dossier-stamp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  pointer-events: none;
+}
+
+/* the thump — one-shot class added by IntersectionObserver in
+   SectionHeading (once, never re-triggers). Small delay so the stamp
+   lands just after the heading's own words sharpen. */
+.dossier-stamp.is-stamped {
+  animation: stamp-thump 350ms cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+@keyframes stamp-thump {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--stamp-rot) + 2.2deg)) scale(1.15);
+  }
+  /* impact — presses slightly past, like the stamp hitting the page */
+  55% {
+    opacity: 1;
+    transform: rotate(var(--stamp-rot)) scale(0.97);
+  }
+  /* tiny rebound off the paper */
+  78% {
+    opacity: 1;
+    transform: rotate(var(--stamp-rot)) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--stamp-rot)) scale(1);
+  }
+}
+
+/* compact on phones: smaller ink, and pushed fully above the heading
+   so it never grazes the eyebrow text on narrow viewports */
+@media (max-width: 639px) {
+  .dossier-stamp {
+    top: -1.9rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.15em;
+    padding: 0.32rem 0.58rem 0.28rem;
+  }
+}
+
+/* reduced motion: no thump — the stamp is fully static, fully visible */
+@media (prefers-reduced-motion: reduce) {
+  .dossier-stamp {
+    opacity: 1;
+    transform: rotate(var(--stamp-rot));
+    animation: none;
+    will-change: auto;
+  }
+}

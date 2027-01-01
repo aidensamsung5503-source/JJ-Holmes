@@ -6,6 +6,20 @@ import { usePageMeta } from "@/lib/use-page-meta";
 import NotFound from "@/pages/not-found";
 
 /**
+ * The article's real topic, named in the WhatsApp prefill so the message
+ * that reaches the team is honest and in-context. Derived from the
+ * slugs that exist in src/lib/journal.ts — no invented subjects.
+ */
+function articleTopic(slug: string): string {
+  const topics: Record<string, string> = {
+    "borehole-yield-testing": "borehole yield testing",
+    "solar-pump-array-sizing": "solar pump array sizing",
+    "borehole-rehabilitation-roi": "borehole rehabilitation",
+  };
+  return topics[slug] ?? "one of your journal articles";
+}
+
+/**
  * A technical-journal article as a real, indexable page.
  * Body content is the same honest field note shown on the home page —
  * rendered here with Article structured data for search.
@@ -87,7 +101,10 @@ export default function JournalArticle() {
           </p>
         </header>
 
-        <div className="mt-10 space-y-5 border-t border-border pt-8">
+        {/* Body measure ≈ 65 characters. Inter's ch ("0" advance) is wide,
+            so 65ch alone (~40rem at this size) never binds — the 31.5rem
+            companion is the operative ~65-character cap for this face. */}
+        <div className="mx-auto mt-10 max-w-[min(65ch,31.5rem)] space-y-5 border-t border-border pt-8">
           {article.body.map((paragraph, index) => (
             <p key={index} className="text-[1.02rem] leading-[1.75] text-foreground/85">
               {paragraph}
@@ -95,11 +112,22 @@ export default function JournalArticle() {
           ))}
         </div>
 
-        <footer className="mt-10 border-t border-border pt-6">
-          <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted-foreground">
-            Questions about your borehole? WhatsApp the team — an engineer answers, not a call centre.
-          </p>
-        </footer>
+        {/* One in-context CTA where the field note ends — the prefill names
+            the article's real topic so the engineer gets the context. */}
+        <p className="mx-auto mt-9 max-w-[min(65ch,31.5rem)] border-l-2 border-primary/40 pl-4 text-[0.9375rem] leading-relaxed text-foreground/85">
+          Working through this on your own system?{" "}
+          <a
+            href={`https://wa.me/27697823969?text=${encodeURIComponent(
+              `Hi JJ Holmes, I read your article about ${articleTopic(article.slug)} — I have a question about my borehole.`,
+            )}`}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
+          >
+            WhatsApp the team
+          </a>{" "}
+          — an engineer answers, not a call centre.
+        </p>
 
         <nav aria-label="More field notes" className="mt-10 border-t border-border pt-8">
           <h2 className="font-display text-[1.15rem] font-bold tracking-tight text-foreground">

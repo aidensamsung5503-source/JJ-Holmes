@@ -1,0 +1,74 @@
+/* ==================================================================
+   dossier.css — "Darkroom develop" for the Our Work photography.
+   Imported from FeaturedProjects.tsx (scoped to this section only:
+   hero, scene and the before/after drag-compare stay untouched).
+
+   How it reads: field photographs load unexposed — grayscale with a
+   slight brightness dip — and develop to full colour the first time
+   ~20% of the frame enters the viewport. One-shot: the section's
+   IntersectionObserver writes .is-developed and never removes it.
+   The lightbox (a separate portal image) always renders full colour.
+
+   Frame treatment: the existing 1px border stays the print edge; a
+   1px inner hairline + four corner registration ticks (pseudo-
+   elements) make each photo read as a developed print. No radius,
+   no shadows added. Filter only — layout never shifts.
+   ================================================================== */
+
+/* --- unexposed → developed (filter interpolates across the list) --- */
+[data-develop] {
+  filter: grayscale(1) contrast(1.05) brightness(0.94);
+  transition: filter 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-develop].is-developed {
+  filter: grayscale(0) contrast(1) brightness(1);
+}
+
+/* --- film-frame: print margin hairline --- */
+[data-develop]::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 1;
+  border: 1px solid hsl(0 0% 100% / 0.12);
+  pointer-events: none;
+}
+
+/* --- film-frame: corner registration ticks (four Ls, 1px arms) --- */
+[data-develop]::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(hsl(0 0% 100% / 0.32), hsl(0 0% 100% / 0.32)),
+    linear-gradient(hsl(0 0% 100% / 0.32), hsl(0 0% 100% / 0.32)),
+    linear-gradient(hsl(0 0% 100% / 0.32), hsl(0 0% 100% / 0.32)),
+    linear-gradient(hsl(0 0% 100% / 0.32), hsl(0 0% 100% / 0.32)),
+    linear-gradient(hsl(0 0% 100% / 0.32), hsl(0 0% 100% / 0.32)),
+    linear-gradient(hsl(0 0% 100% / 0.32), hsl(0 0% 100% / 0.32)),
+    linear-gradient(hsl(0 0% 100% / 0.32), hsl(0 0% 100% / 0.32)),
+    linear-gradient(hsl(0 0% 100% / 0.32), hsl(0 0% 100% / 0.32));
+  background-repeat: no-repeat;
+  background-size:
+    7px 1px, 1px 7px, /* top-left L */
+    7px 1px, 1px 7px, /* top-right L */
+    7px 1px, 1px 7px, /* bottom-right L */
+    7px 1px, 1px 7px; /* bottom-left L */
+  background-position:
+    left top, left top,
+    right top, right top,
+    right bottom, right bottom,
+    left bottom, left bottom;
+}
+
+/* --- reduced motion: prints arrive fully developed, no transition --- */
+@media (prefers-reduced-motion: reduce) {
+  [data-develop],
+  [data-develop].is-developed {
+    filter: none;
+    transition: none;
+  }
+}
