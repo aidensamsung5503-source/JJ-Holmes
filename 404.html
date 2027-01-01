@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Off map | JJ Holmes Borehole Pumps</title>
+    <meta name="theme-color" content="#172026" />
+    <link rel="icon" type="image/png" href="/JJ-Holmes/favicon.png" sizes="256x256 192x192 128x128 64x64 48x48" />
+    <style>
+      /* OFF MAP — the site's dark HUD language, self-contained (inline
+         styles only; the only external refs are the site's own favicon
+         and display font on the same origin). */
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background:
+          radial-gradient(1100px 540px at 78% -10%, hsl(187 70% 42% / 0.07), transparent 62%),
+          linear-gradient(180deg, hsl(213 36% 5.5%), hsl(215 40% 7.5%));
+        color: hsl(213 25% 88%);
+        font-family: "JetBrains Mono", "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* HUD survey grid */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(hsl(210 45% 70% / 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, hsl(210 45% 70% / 0.05) 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: radial-gradient(85% 75% at 50% 42%, #000 25%, transparent 100%);
+        mask-image: radial-gradient(85% 75% at 50% 42%, #000 25%, transparent 100%);
+      }
+      main {
+        position: relative;
+        width: 100%;
+        max-width: 780px;
+        padding: 48px 28px;
+      }
+      .hud-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: hsl(213 16% 52%);
+      }
+      .hud-top b { color: hsl(187 85% 62%); font-weight: 700; }
+      h1 {
+        margin: 0.28em 0 0.08em;
+        font-family: "Clash Display", "Inter", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: clamp(3.6rem, 15vw, 7.6rem);
+        line-height: 0.95;
+        letter-spacing: -0.015em;
+        color: hsl(213 32% 96%);
+      }
+      .coords {
+        margin: 0;
+        font-size: 11.5px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: hsl(187 60% 55%);
+      }
+      .line {
+        margin: 0.9rem 0 0;
+        font-size: 15px;
+        line-height: 1.7;
+        color: hsl(213 22% 76%);
+      }
+      .reroute {
+        margin: 0.35rem 0 0;
+        font-size: 12.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: hsl(213 16% 55%);
+        overflow-wrap: anywhere;
+      }
+      .cursor {
+        display: inline-block;
+        margin-left: 2px;
+        color: hsl(187 85% 62%);
+        animation: blink 1.1s steps(1) infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+      .cta-row { margin-top: 36px; }
+      .cta {
+        display: inline-block;
+        padding: 15px 24px;
+        border: 1px solid hsl(187 85% 62% / 0.55);
+        border-radius: 3px;
+        color: hsl(187 85% 68%);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+      }
+      .cta:hover { background-color: hsl(187 85% 62% / 0.1); }
+      .cta:focus-visible { outline: 2px solid hsl(187 85% 62%); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor { animation: none; }
+        .cta { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="hud-top">
+        <span>JJ Holmes · Borehole Pumps</span>
+        <span>Grid <b>404</b></span>
+      </div>
+      <h1>OFF MAP</h1>
+      <p class="coords">Err 404 · Coordinate unresolved</p>
+      <p class="line">No page at these coordinates.</p>
+      <p class="reroute" id="reroute" hidden></p>
+      <p class="cta-row">
+        <a class="cta" href="/JJ-Holmes/">&#8592; Back to base</a>
+      </p>
+    </main>
+    <script>
+      /* GitHub Pages has no server-side rewrites: any client-side route
+         (/privacy, /terms) lands here. PRESERVED MECHANISM — same
+         sessionStorage key and save condition as before (App.tsx restores
+         the URL before React renders); the page now shows the OFF MAP
+         document for a beat, then reroutes. */
+      (function () {
+        var base = "/JJ-Holmes/";
+        var path = location.pathname + location.search;
+        var isBase = location.pathname.replace(/\/+$/, "") === base.replace(/\/+$/, "");
+        var note = document.getElementById("reroute");
+        if (!isBase) {
+          try {
+            sessionStorage.setItem("spa-redirect", path);
+          } catch (e) {}
+          if (note) {
+            note.hidden = false;
+            note.textContent = "Rerouting \u2192 " + path;
+            var cursor = document.createElement("span");
+            cursor.className = "cursor";
+            cursor.setAttribute("aria-hidden", "true");
+            cursor.textContent = "\u25AE";
+            note.appendChild(cursor);
+          }
+        }
+        window.setTimeout(function () {
+          location.replace(base);
+        }, isBase ? 0 : 1800);
+      })();
+    </script>
+  </body>
+</html>
