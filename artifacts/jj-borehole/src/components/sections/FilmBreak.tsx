@@ -239,7 +239,7 @@ export function FilmBreak() {
             From the field
           </p>
           <p className="mt-3 font-serif-accent text-[1.35rem] leading-snug text-white/95 sm:text-[1.7rem]">
-            The strike — water coming up on a commissioned job · system nominal.
+            The strike — water coming up on a commissioned job. System nominal.
           </p>
         </div>
       </div>

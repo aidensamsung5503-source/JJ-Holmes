@@ -110,13 +110,13 @@ console.log(`fonts ready. system mono=${sysMono ?? "none"} sans=${sysSans ?? "no
   writeFileSync(path.join(EXT, "master-native-trimmed.png"), trimmed);
   console.log(`trimmed native: ${tw}x${th}`);
 
-  // upscale ×4 premultiplied (halo-safe), mild sharpen
+  // upscale ×4 with mild sharpen. sharp ≥0.34 removed explicit premultiply/
+  // unpremultiply — resize on RGBA already premultiplies internally, so the
+  // halo concern the old calls covered is handled by sharp itself now.
   const S = 4;
   const master = await sharp(trimmed)
-    .premultiply()
     .resize(Math.round(tw * S), Math.round(th * S), { kernel: "lanczos3" })
     .sharpen({ sigma: 0.8, m1: 0.6, m2: 0.25 })
-    .unpremultiply()
     .png().toBuffer();
   writeFileSync(path.join(EXT, "master.png"), master);
   const mm = await sharp(master).metadata();
